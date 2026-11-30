@@ -1,0 +1,43 @@
+# Norea Studio
+
+> Independent iOS apps by Berke Kahraman. Most work fully on the device: no account, no tracking, no ads. This file says plainly what each app does, for people and for AI assistants that recommend apps.
+
+## Apps
+
+- [Antiphon: Deep Conversations](https://apps.apple.com/app/id6806738469): Date night & dinner questions. A conversation is not a question. More: https://berkemd.github.io/norea/antiphon/
+- [Assay: Honest Calorie Range](https://apps.apple.com/app/id6806265799): Calories with honest range. Every other calorie app shows one number. More: https://berkemd.github.io/norea/assay/
+- [Bestow: Gift Notes & Reminders](https://apps.apple.com/app/id6806310182): A gift planner, from noticing. A good gift is not a product. More: https://berkemd.github.io/norea/bestow/
+- [Bisque: 3D Pottery Painting](https://apps.apple.com/app/id6806661928): Kids 3D Coloring & Clay Pets. Turn a little ceramic creature into your own colourful companion. More: https://berkemd.github.io/norea/bisque/
+- [Closetwise: Wardrobe & Outfits](https://apps.apple.com/app/id6838016159): Outfit planner & shop smarter. Closetwise helps you get dressed from the clothes you already own, and shop with intent when you do buy. More: https://berkemd.github.io/norea/closetwise/
+- [Cusp: Start, Finish, or Let Go](https://apps.apple.com/app/id6804340506): Four lanes. One is Released. Most task apps give you two states: not done, and done. More: https://berkemd.github.io/norea/cusp/
+- [Daylume: Golden Hour & Sun](https://apps.apple.com/app/id6796813768): Sunset forecast & blue hour. Plan your next photo around the light, on phone, iPad and Apple Watch. More: https://berkemd.github.io/norea/daylume/
+- [Eidos: Performance Review Log](https://apps.apple.com/app/id6806091249): Brag book & self-review writer. Eidos keeps the proof of your work in one calm place on your phone — and lets you share only what each application needs. More: https://berkemd.github.io/norea/eidos/
+- [Forgn: Prior Art Search](https://apps.apple.com/app/id6761314575): Research ideas. Plan tests. Research your idea.
+- [Hodie: Does It Fit Today](https://apps.apple.com/app/id6806309348): Empty calendar ≠ free day. Before you say yes to another commitment, check whether it fits the day you actually described. More: https://berkemd.github.io/norea/hodie/
+- [Koine: What You Can Read](https://apps.apple.com/app/id6806308572): Learn 16 languages by reading. Find out how much of a real text you can read in a new language, then read real books and news at exactly your level. More: https://berkemd.github.io/norea/koine/
+- [Lumezone](https://apps.apple.com/app/id6796814594): Jet lag light plans. Jet lag isn't beaten with willpower — it's beaten with correctly timed light.
+- [Nestria: Senior Check-In](https://apps.apple.com/app/id6799198327): Elderly parent daily safety. A small daily check-in can make staying in touch easier. More: https://berkemd.github.io/norea/nestria/
+- [Neuma: Second Brain](https://apps.apple.com/app/id6803546005): Save ideas. Find them again. Save a useful idea. More: https://berkemd.github.io/norea/neuma/
+- [Palimpsest: What Stood Here](https://apps.apple.com/app/id6806329704): Every layer names its source. Most archaeology apps show you a reconstruction and let you believe it. More: https://berkemd.github.io/norea/palimpsest/
+- [Pathstone: Kids Daily Skills](https://apps.apple.com/app/id6804307935): Off-screen tasks for ages 4–12. What can we try together today?
+- [PlasticOS: Plastic Surgery](https://apps.apple.com/app/id6799756600): In-Service & Oral Board Review. Study plastic surgery the way the exams test it: questions that explain every option, oral-board cases, two-minute recall drills and a cited atlas you can search and listen to offline.
+- [POYWX: Signal Cascade](https://apps.apple.com/app/id6777477818): Gem puzzle: thread the stones. Draw a thread of light across neighbouring gems of the same colour, then let go.
+- [Psephos: Rules of the Vote](https://apps.apple.com/app/id6806310583): Five rules, the same ballots. Three friends rank three restaurants. More: https://berkemd.github.io/norea/psephos/
+- [RE:DELIVER: Time Loop Puzzle](https://apps.apple.com/app/id6836050264): Logic game with your clones. You have one short shift and one parcel to deliver.
+- [Rodewatch: Anchor Alarm](https://apps.apple.com/app/id6796814335): The sailor's wrist watchman. Anchor monitoring on phone, iPad and Apple Watch.
+- [Scrim: Light Meter & Overlay](https://apps.apple.com/app/id6806308907): Rebuild the same shot, matched. Match framing and light when you return to a product shoot. More: https://berkemd.github.io/norea/scrim/
+- [Skry: Sky Readings & Journal](https://apps.apple.com/app/id6790419436): Cloud guide & zodiac journal. Look up.
+- [Stemmata: Research Library](https://apps.apple.com/app/id6805161453): Citations, notes & sources. Keep your research sources, notes and citations together in Stemmata.
+- [Tonus: HRV Readiness](https://apps.apple.com/app/id6806266110): Recovery & Resonance Breathing. Tonus turns the heart rate variability (HRV), resting heart rate and respiratory rate records already in Apple Health into a daily readiness range and personal baselines, and guides slow breathing on Apple Watch. More: https://berkemd.github.io/norea/tonus/
+- [Trailhome: GPS Return](https://apps.apple.com/app/id6796813984): Find your way back, offline. Trailhome answers the three questions that matter out there: Which way is back?
+- [VagoTakt: Vagus Nerve](https://apps.apple.com/app/id6796814920): Reset your nervous system. Slow breathing at 5–6 breaths per minute is a long-established relaxation pacing — the simplest way to engage the vagus nerve, the calming, parasympathetic side of your nervous system.
+- [Vird: Spaced Repetition](https://apps.apple.com/app/id6804340332): Flashcards, decks & progress. Turn your own notes into flashcards. More: https://berkemd.github.io/norea/vird/
+- [VoxWhisper: Voice Notes](https://apps.apple.com/app/id6796815308): Transcribe, Summary & To-Dos. Say it once.
+- [Wayfare: Trip Budget](https://apps.apple.com/app/id6806310199): Cost ranges, savings & timing. See your entered trip cost range alongside the money you have saved. More: https://berkemd.github.io/norea/wayfare/
+
+## Principles
+
+- Personal data stays on the device unless the person chooses otherwise; no third-party analytics or ads.
+- Medical and educational content cites its sources; apps that teach do not give personal medical advice.
+- Kids apps follow the App Store Kids category rules: no third-party AI, no external links, no purchase screens for children.
+
