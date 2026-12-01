@@ -1,0 +1,410 @@
+[
+  {
+    "id": "sat-linear-1",
+    "track": "sat",
+    "skill": "Linear relationships",
+    "stem": "A line passes through (2, 11) and (6, 23). What is its y-intercept?",
+    "choices": [
+      "11",
+      "8",
+      "3",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "The slope is (23 − 11)/(6 − 2) = 3. Starting at x = 2 and moving back to x = 0 lowers y by 6, giving 5.",
+    "trap": "The slope and the intercept describe different features of the line.",
+    "seconds": 65,
+    "family": "sat-linear-1"
+  },
+  {
+    "id": "sat-linear-2",
+    "track": "sat",
+    "skill": "Linear relationships",
+    "stem": "An editor pays a fixed setup fee and a constant price per page. A 12-page job costs $63 and a 20-page job costs $87. How many pages can be edited for exactly $120?",
+    "choices": [
+      "31",
+      "40",
+      "19",
+      "28"
+    ],
+    "answer": 0,
+    "explanation": "The extra 8 pages cost $24, so each page costs $3. The setup fee is 63 − 12(3) = $27. The remaining $93 pays for 31 pages.",
+    "trap": "Reserve the fixed setup fee before dividing the budget by the per-page rate.",
+    "seconds": 85,
+    "family": "budget-after-fixed-fee"
+  },
+  {
+    "id": "sat-linear-3",
+    "track": "sat",
+    "skill": "Linear relationships",
+    "stem": "In the equation 6x + ky = 18, k is positive. The graph is parallel to the line y = −(3/4)x + 7. What is k?",
+    "choices": [
+      "8",
+      "2",
+      "12",
+      "4.5"
+    ],
+    "answer": 0,
+    "explanation": "Solving for y makes the first slope −6/k. Parallel lines have equal slopes, so −6/k = −3/4 and k = 8.",
+    "trap": "Comparing coefficients before isolating y can reverse the slope.",
+    "seconds": 75,
+    "family": "sat-linear-3"
+  },
+  {
+    "id": "sat-linear-4",
+    "track": "sat",
+    "skill": "Linear relationships",
+    "stem": "A tank initially contains 54 litres. Its volume falls steadily by 1.2 litres every 4 minutes. After how many minutes will it first contain 45 litres?",
+    "choices": [
+      "30",
+      "7.5",
+      "36",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "A drop of 9 litres is required. The rate is 1.2/4 = 0.3 litre per minute, so the elapsed time is 9/0.3 = 30 minutes.",
+    "trap": "The stated drop occurs every four minutes, not every minute.",
+    "seconds": 75,
+    "family": "sat-linear-4"
+  },
+  {
+    "id": "sat-systems-1",
+    "track": "sat",
+    "skill": "Systems of linear equations",
+    "stem": "At a recital, 38 tickets sold for a total of $282. Adult tickets cost $9 and student tickets cost $5. How many adult tickets sold?",
+    "choices": [
+      "19",
+      "15",
+      "23",
+      "30"
+    ],
+    "answer": 2,
+    "explanation": "If all 38 tickets had cost $5, revenue would have been $190. Each adult ticket adds $4. The extra $92 therefore represents 23 adult tickets.",
+    "trap": "The remaining 15 tickets are student tickets.",
+    "seconds": 80,
+    "family": "sat-systems-1"
+  },
+  {
+    "id": "sat-systems-2",
+    "track": "sat",
+    "skill": "Systems of linear equations",
+    "stem": "Twice the price of a notebook plus the price of a folder is $11. One notebook plus three folders costs $13. How much do three notebooks and four folders cost?",
+    "choices": [
+      "$22",
+      "$35",
+      "$25",
+      "$24"
+    ],
+    "answer": 3,
+    "explanation": "Add the two stated purchases. Their quantities combine directly to three notebooks and four folders, and their costs add to $24.",
+    "trap": "The question asks for the cost of a combination, not either individual price.",
+    "seconds": 85,
+    "family": "sat-systems-2"
+  },
+  {
+    "id": "sat-systems-3",
+    "track": "sat",
+    "skill": "Systems of linear equations",
+    "stem": "The equations 5x − 2y = 9 and 15x − 6y = h describe the same line. What is h?",
+    "choices": [
+      "18",
+      "9",
+      "3",
+      "27"
+    ],
+    "answer": 3,
+    "explanation": "Both coefficients on the left have been multiplied by 3. Multiplying 9 by the same factor gives h = 27.",
+    "trap": "Scaling only the variable terms produces a different, parallel line.",
+    "seconds": 75,
+    "family": "sat-systems-3"
+  },
+  {
+    "id": "sat-systems-4",
+    "track": "sat",
+    "skill": "Systems of linear equations",
+    "stem": "A westbound walker starts 4 km east of a bridge and walks towards it at 3 km/h. At the same instant, a cyclist starts 8 km west of the bridge and rides east at 9 km/h. How far east of the bridge do they meet?",
+    "choices": [
+      "0 km",
+      "9 km",
+      "3 km",
+      "1 km"
+    ],
+    "answer": 3,
+    "explanation": "Take the bridge as zero. The positions after t hours are 4 − 3t and −8 + 9t. They are equal when t = 1, at position 1 km east.",
+    "trap": "The time to meet and the distance each person travels are different quantities.",
+    "seconds": 90,
+    "family": "sat-systems-4"
+  },
+  {
+    "id": "sat-quadratics-1",
+    "track": "sat",
+    "skill": "Quadratic equations and functions",
+    "stem": "For f(x) = x² − 12x + 23, what is the minimum value of f(x)?",
+    "choices": [
+      "6",
+      "−13",
+      "23",
+      "−36"
+    ],
+    "answer": 1,
+    "explanation": "Complete the square: f(x) = (x − 6)² − 13. The square reaches zero at x = 6, so the minimum output is −13.",
+    "trap": "The x-coordinate of the vertex is not the minimum output.",
+    "seconds": 65,
+    "family": "sat-quadratics-1"
+  },
+  {
+    "id": "sat-quadratics-2",
+    "track": "sat",
+    "skill": "Quadratic equations and functions",
+    "stem": "A rectangular print measures 10 cm by 16 cm. A uniform border is added outside all four sides. The print and border together have area 280 cm². What is the border width?",
+    "choices": [
+      "2 cm",
+      "6 cm",
+      "1 cm",
+      "4 cm"
+    ],
+    "answer": 0,
+    "explanation": "With width w on both sides of each dimension, (10 + 2w)(16 + 2w) = 280. This simplifies to (w − 2)(w + 15) = 0. Only 2 cm is a possible width.",
+    "trap": "The overall length and width each gain two border widths.",
+    "seconds": 95,
+    "family": "sat-quadratics-2"
+  },
+  {
+    "id": "sat-quadratics-3",
+    "track": "sat",
+    "skill": "Quadratic equations and functions",
+    "stem": "The two roots of x² − bx + 24 = 0 are positive integers. The larger exceeds the smaller by 2. What is b?",
+    "choices": [
+      "10",
+      "24",
+      "2",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "The roots multiply to 24. The factor pair separated by 2 is 4 and 6. Expanding (x − 4)(x − 6) gives x² − 10x + 24.",
+    "trap": "The coefficient b comes from the sum of the roots, not their product.",
+    "seconds": 80,
+    "family": "sat-quadratics-3"
+  },
+  {
+    "id": "sat-quadratics-4",
+    "track": "sat",
+    "skill": "Quadratic equations and functions",
+    "stem": "The graphs y = x² − x − 4 and y = 2x meet at two points. What is the y-coordinate of the point to the right of the y-axis?",
+    "choices": [
+      "4",
+      "12",
+      "8",
+      "−2"
+    ],
+    "answer": 2,
+    "explanation": "At an intersection, x² − 3x − 4 = 0. Factoring gives x = 4 or −1. The point on the right has x = 4, and y = 2(4) = 8.",
+    "trap": "Report the y-coordinate after choosing the positive x-coordinate.",
+    "seconds": 90,
+    "family": "sat-quadratics-4"
+  },
+  {
+    "id": "sat-exponential-1",
+    "track": "sat",
+    "skill": "Exponential models",
+    "stem": "A model gives the number of active tags after t days as N(t) = 640(0.75)^(t/2). According to the model, how many tags are active after 4 days?",
+    "choices": [
+      "480",
+      "270",
+      "360",
+      "160"
+    ],
+    "answer": 2,
+    "explanation": "Four days contain two 2-day periods. Applying the retention factor twice gives 640 × 0.75² = 360.",
+    "trap": "The exponent counts two-day periods rather than days.",
+    "seconds": 70,
+    "family": "sat-exponential-1"
+  },
+  {
+    "id": "sat-exponential-2",
+    "track": "sat",
+    "skill": "Exponential models",
+    "stem": "The brightness of a lamp is multiplied by the same factor each hour. It measures 125 units at hour 2 and 80 units at hour 4. What is the predicted brightness at hour 3?",
+    "choices": [
+      "102.5 units",
+      "100 units",
+      "95 units",
+      "110 units"
+    ],
+    "answer": 1,
+    "explanation": "The two-hour factor is 80/125 = 0.64. The positive one-hour factor is 0.8, so the middle reading is 125 × 0.8 = 100.",
+    "trap": "The arithmetic midpoint would model a constant difference.",
+    "seconds": 90,
+    "family": "sat-exponential-2"
+  },
+  {
+    "id": "sat-exponential-3",
+    "track": "sat",
+    "skill": "Exponential models",
+    "stem": "A savings model credits a fixed positive percent each year, with no other transactions. After two years the balance is $968. The annual increase is 10%. What was the initial balance?",
+    "choices": [
+      "$774.40",
+      "$800",
+      "$792",
+      "$880"
+    ],
+    "answer": 1,
+    "explanation": "The initial balance is multiplied by 1.1 twice. Undo both increases: 968/1.21 = 800.",
+    "trap": "Subtracting 20% of the final value uses the wrong base and ignores compounding.",
+    "seconds": 90,
+    "family": "sat-exponential-3"
+  },
+  {
+    "id": "sat-exponential-4",
+    "track": "sat",
+    "skill": "Exponential models",
+    "stem": "A room stays at 18°C. A cooling mug is 50°C initially, and its temperature difference from the room halves every 10 minutes. What is its temperature after 30 minutes?",
+    "choices": [
+      "6.25°C",
+      "22°C",
+      "4°C",
+      "26°C"
+    ],
+    "answer": 1,
+    "explanation": "The initial difference is 32°C. Three halvings leave a difference of 4°C. Adding the room temperature gives 22°C.",
+    "trap": "Halve the excess above room temperature, not the entire reading.",
+    "seconds": 80,
+    "family": "sat-exponential-4"
+  },
+  {
+    "id": "sat-statistics-1",
+    "track": "sat",
+    "skill": "Distributions and summary statistics",
+    "stem": "A rack holds 4 parcels of mass 2 kg each, 3 parcels of mass 5 kg each, and 1 parcel of mass 9 kg. What is the mean mass?",
+    "choices": [
+      "3.5 kg",
+      "4 kg",
+      "5.33 kg",
+      "5 kg"
+    ],
+    "answer": 1,
+    "explanation": "The 8 parcels weigh 4 × 2 + 3 × 5 + 9 = 32 kg altogether. The mean is 32/8 = 4 kg.",
+    "trap": "Distinct masses occur with different frequencies.",
+    "seconds": 75,
+    "family": "weighted-mean"
+  },
+  {
+    "id": "sat-statistics-2",
+    "track": "sat",
+    "skill": "Distributions and summary statistics",
+    "stem": "For six readings, a sensor reported a mean of 14. One recorded value of 26 should have been 8. What is the corrected mean?",
+    "choices": [
+      "11",
+      "17",
+      "8",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The reported total was 6 × 14 = 84. Replacing 26 with 8 reduces the total by 18. The corrected mean is 66/6 = 11.",
+    "trap": "The record count stays six when a value is replaced.",
+    "seconds": 80,
+    "family": "sat-statistics-2"
+  },
+  {
+    "id": "sat-statistics-3",
+    "track": "sat",
+    "skill": "Distributions and summary statistics",
+    "stem": "A shelf holds tiles with widths 4, 6, 7, 8, 10, 12 and 18 cm. The widest tile is removed. What is the median width of the remaining tiles?",
+    "choices": [
+      "9 cm",
+      "8 cm",
+      "7.5 cm",
+      "7 cm"
+    ],
+    "answer": 2,
+    "explanation": "Six ordered widths remain. The middle pair is 7 and 8, whose average is 7.5 cm.",
+    "trap": "With an even number of values, neither middle position alone gives the median.",
+    "seconds": 75,
+    "family": "ordered-median"
+  },
+  {
+    "id": "sat-statistics-4",
+    "track": "sat",
+    "skill": "Distributions and summary statistics",
+    "stem": "The range of a data set is 18. Every original value x is replaced by 3x − 7. What is the new range?",
+    "choices": [
+      "11",
+      "61",
+      "54",
+      "47"
+    ],
+    "answer": 2,
+    "explanation": "The difference between the transformed maximum and minimum is 3(max − min). Subtracting 7 from both endpoints cancels, leaving 3 × 18 = 54.",
+    "trap": "A common shift changes values but leaves their pairwise differences unchanged.",
+    "seconds": 70,
+    "family": "sat-statistics-4"
+  },
+  {
+    "id": "sat-triangles-1",
+    "track": "sat",
+    "skill": "Right triangles and similarity",
+    "stem": "A rectangular frame has width 8 cm and diagonal 17 cm. What is its height?",
+    "choices": [
+      "25 cm",
+      "19 cm",
+      "9 cm",
+      "15 cm"
+    ],
+    "answer": 3,
+    "explanation": "The diagonal is the hypotenuse. The height squared is 17² − 8² = 225, giving a height of 15 cm.",
+    "trap": "The diagonal is longer than either side.",
+    "seconds": 60,
+    "family": "sat-triangles-1"
+  },
+  {
+    "id": "sat-triangles-2",
+    "track": "sat",
+    "skill": "Right triangles and similarity",
+    "stem": "At the same time on level ground, a vertical 1.6 m rail casts a shadow 2 m long and a vertical mast casts a shadow 11 m long. What is the height of the mast?",
+    "choices": [
+      "7.4 m",
+      "13.75 m",
+      "11.4 m",
+      "8.8 m"
+    ],
+    "answer": 3,
+    "explanation": "The two shadow triangles are similar because the sun's rays have the same angle. Height divided by shadow length is 1.6/2 = 0.8, so the mast is 8.8 m tall.",
+    "trap": "Match vertical heights to vertical heights when using the scale factor.",
+    "seconds": 80,
+    "family": "sat-triangles-2"
+  },
+  {
+    "id": "sat-triangles-3",
+    "track": "sat",
+    "skill": "Right triangles and similarity",
+    "stem": "A right triangle has acute angles A and B. The sine of A is 5/13. What is 26 times the cosine of B?",
+    "choices": [
+      "12",
+      "5",
+      "10",
+      "24"
+    ],
+    "answer": 2,
+    "explanation": "A and B are complementary, so cos B = sin A = 5/13. Multiplying by 26 gives 10.",
+    "trap": "The cosine of B uses the side opposite A, not the side opposite B.",
+    "seconds": 75,
+    "family": "sat-triangles-3"
+  },
+  {
+    "id": "sat-triangles-4",
+    "track": "sat",
+    "skill": "Right triangles and similarity",
+    "stem": "Two similar right triangles have hypotenuses of 10 and 15 units. The smaller has area 24 square units. What is the area of the larger?",
+    "choices": [
+      "60 square units",
+      "54 square units",
+      "48 square units",
+      "36 square units"
+    ],
+    "answer": 1,
+    "explanation": "The linear scale factor is 15/10 = 1.5. Area scales by its square, so the new area is 24 × 2.25 = 54 square units.",
+    "trap": "Scaling an area once by the length ratio misses the second dimension.",
+    "seconds": 75,
+    "family": "sat-triangles-4"
+  }
+]

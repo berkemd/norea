@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Print a two-piece fit coupon and find a sliding clearance on your own FDM printer."
+    />
+    <title>Find the sliding fit · Aralık 01 · Fit bench</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #142d29;
+        --forest: #195344;
+        --sand: #f4f1e8;
+        --line: #bdc6b9;
+        --bronze: #9b5638;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fffefa;
+        color: var(--ink);
+        font:
+          1rem/1.55 "Atkinson Hyperlegible Next",
+          system-ui,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1040px;
+        margin: auto;
+        padding: 0 clamp(16px, 4vw, 48px);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 1px solid var(--line);
+        min-height: 66px;
+      }
+      header strong {
+        font-size: 1.03rem;
+      }
+      a {
+        color: var(--forest);
+        text-underline-offset: 3px;
+      }
+      header a {
+        padding: 0.65em 0;
+      }
+      section {
+        margin: 40px 0;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.08;
+      }
+      h1 {
+        font-size: clamp(2.8rem, 7vw, 5.1rem);
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: clamp(1.85rem, 4vw, 2.8rem);
+        letter-spacing: -0.025em;
+      }
+      p {
+        max-width: 65ch;
+        margin-top: 0.7rem;
+      }
+      small,
+      figcaption {
+        font-size: 0.9rem;
+      }
+      figcaption {
+        padding: 0.6em 0;
+        color: #44564a;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: clamp(16px, 4vw, 60px);
+        align-items: center;
+      }
+      .hero img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 16px;
+        background: var(--sand);
+      }
+      .hero p {
+        margin: 16px 0;
+        font-size: 1.06rem;
+      }
+      .downloads {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .downloads a {
+        padding: 11px 17px;
+        border: 1px solid var(--forest);
+        border-radius: 8px;
+        display: inline-block;
+        text-decoration: none;
+        font-weight: 650;
+        color: var(--forest);
+      }
+      .downloads a:first-child {
+        background: var(--forest);
+        color: white;
+      }
+      .specs {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 25px;
+        border-block: 1px solid var(--line);
+        padding-block: 24px;
+      }
+      .specs h2 {
+        font-size: 1.65rem;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.4rem 1rem;
+        margin: 1em 0 0;
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      dt {
+        color: #43574b;
+      }
+      form {
+        padding: clamp(15px, 4vw, 32px);
+        margin-top: 16px;
+        border-radius: 16px;
+        background: var(--sand);
+      }
+      fieldset {
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding: 0 0 12px;
+        margin: 0 0 12px;
+      }
+      legend {
+        padding: 0 10px 0 0;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      label {
+        display: inline-flex;
+        gap: 6px;
+        padding: 7px 12px 7px 8px;
+        margin: 0 4px 4px 0;
+        align-items: center;
+        min-height: 44px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      label:has(:checked) {
+        border-color: var(--forest);
+        background: #dceae0;
+      }
+      input {
+        accent-color: var(--forest);
+      }
+      :focus-visible {
+        outline: 3px solid #a65322;
+        outline-offset: 3px;
+      }
+      button {
+        font: inherit;
+        min-height: 44px;
+        color: var(--forest);
+        background: transparent;
+        border: 1px solid var(--forest);
+        padding: 5px 14px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .feedback {
+        background: var(--forest);
+        color: white;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 0 0 12px;
+        line-height: 1.45;
+      }
+      .feedback p {
+        display: none;
+        margin: 0;
+      }
+      .feedback .pending {
+        display: block;
+      }
+      form:has(#y1:checked) .pending,
+      form:has(#n1:checked):has(#y2:checked) .pending,
+      form:has(#n1:checked):has(#n2:checked):has(#y3:checked) .pending,
+      form:has(#n1:checked):has(#n2:checked):has(#n3:checked) .pending {
+        display: none;
+      }
+      form:has(#y1:checked) .r1,
+      form:has(#n1:checked):has(#y2:checked) .r2,
+      form:has(#n1:checked):has(#n2:checked):has(#y3:checked) .r3,
+      form:has(#n1:checked):has(#n2:checked):has(#n3:checked) .none {
+        display: block;
+      }
+      form:has(#y1:checked):has(#n2:checked) .feedback p,
+      form:has(#y1:checked):has(#n3:checked) .feedback p,
+      form:has(#y2:checked):has(#n3:checked) .feedback p {
+        display: none;
+      }
+      form:has(#y1:checked):has(#n2:checked) .feedback .conflict,
+      form:has(#y1:checked):has(#n3:checked) .feedback .conflict,
+      form:has(#y2:checked):has(#n3:checked) .feedback .conflict {
+        display: block;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        padding-bottom: 38px;
+        font-size: 0.9rem;
+        color: #44564a;
+      }
+      .instructions {
+        padding-left: 1.3rem;
+        max-width: 68ch;
+      }
+      .instructions li {
+        margin: 0.45em 0;
+      }
+      @media (max-width: 700px) {
+        .hero,
+        .specs {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          gap: 18px;
+        }
+        section {
+          margin: 28px 0;
+        }
+        .specs {
+          gap: 16px;
+        }
+        .hero figure {
+          max-width: 500px;
+        }
+        .downloads a {
+          flex: 1;
+          text-align: center;
+        }
+      }
+      @media (max-width: 370px) {
+        dl {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        dd {
+          text-align: left;
+          margin-bottom: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Aralık 01 · Fit bench</strong
+      ><a href="tr.html" lang="tr" hreflang="tr">Türkçe</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Find the sliding fit</h1>
+          <p>
+            Print one coupon and one key. Try three groove widths and use the
+            first smooth fit to choose a clearance for your printer and
+            material.
+          </p>
+          <div class="downloads">
+            <a href="fit-coupon.stl" download>Coupon STL</a
+            ><a href="fit-key.stl" download>Key STL</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            src="coupon.png"
+            width="880"
+            height="448"
+            alt="Rendered coupon with opposed grooves and the narrow test key suspended above the middle pair."
+          />
+          <figcaption>
+            Model view. The closed short end marks the start of the slot
+            sequence.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="specs">
+        <article>
+          <h2>Fit coupon</h2>
+          <dl>
+            <dt>Print dimensions</dt>
+            <dd>32 × 65 × 9 mm</dd>
+            <dt>Solid mesh volume</dt>
+            <dd>7.437 cm³</dd>
+            <dt>Reference slice</dt>
+            <dd>45 layers · 40m 19s · 7.70 g</dd>
+          </dl>
+        </article>
+        <article>
+          <h2>Test key</h2>
+          <dl>
+            <dt>Print dimensions</dt>
+            <dd>61 × 8 × 2 mm</dd>
+            <dt>Solid mesh volume</dt>
+            <dd>0.859 cm³</dd>
+            <dt>Reference slice</dt>
+            <dd>10 layers · 5m 53s · 1.10 g</dd>
+          </dl>
+        </article>
+      </section>
+      <section>
+        <h2>Print and try the pair</h2>
+        <ol class="instructions">
+          <li>
+            Load both STL files as millimetres at 100%. Keep the broad faces
+            flat on the bed. Slice each part for your own printer.
+          </li>
+          <li>
+            Let the parts cool. Turn the key upright, straight edge down. Lower
+            its ends into a facing pair of grooves. Start 8 mm from the closed
+            end, then try the pairs at 17 and 26 mm.
+          </li>
+          <li>
+            A smooth fit reaches the floor by hand and lifts straight out
+            easily. Keep both pieces at the same print settings for comparisons.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Read your fit</h2>
+        <p>
+          Enter what you felt on your cooled print, starting from the closed
+          end.
+        </p>
+        <form>
+          <fieldset>
+            <legend>Slot 1 · 0.15 mm per side</legend>
+            <label
+              ><input id="y1" name="slot1" type="radio" />Slides smoothly</label
+            ><label><input id="n1" name="slot1" type="radio" />Binds</label>
+          </fieldset>
+          <fieldset>
+            <legend>Slot 2 · 0.25 mm per side</legend>
+            <label
+              ><input id="y2" name="slot2" type="radio" />Slides smoothly</label
+            ><label><input id="n2" name="slot2" type="radio" />Binds</label>
+          </fieldset>
+          <fieldset>
+            <legend>Slot 3 · 0.35 mm per side</legend>
+            <label
+              ><input id="y3" name="slot3" type="radio" />Slides smoothly</label
+            ><label><input id="n3" name="slot3" type="radio" />Binds</label>
+          </fieldset>
+          <div class="feedback" role="status" aria-live="polite">
+            <p class="pending">
+              Start by checking the narrowest slot near the closed end. Record
+              the earlier slots before selecting a wider fit.
+            </p>
+            <p class="r1">
+              Your first smooth fit is slot 1. Use 0.15 mm of nominal clearance
+              per face for this key and profile. The designed groove is 2.30 mm
+              wide.
+            </p>
+            <p class="r2">
+              Your first smooth fit is slot 2. Use 0.25 mm of nominal clearance
+              per face for this key and profile. The designed groove is 2.50 mm
+              wide.
+            </p>
+            <p class="r3">
+              Your first smooth fit is slot 3. Use 0.35 mm of nominal clearance
+              per face for this key and profile. The designed groove is 2.70 mm
+              wide.
+            </p>
+            <p class="none">
+              All three slots bind. Check millimetres, 100% scaling and
+              first-layer flare. Inspect the cooled edges before repeating the
+              pair.
+            </p>
+            <p class="conflict">
+              A wider slot binds after a narrower one passed. Check both ends
+              for debris, check the slot order and retest before using a
+              clearance.
+            </p>
+          </div>
+          <button type="reset">Reset observations</button>
+        </form>
+      </section>
+      <section>
+        <h2>Reference printer profile</h2>
+        <p>
+          PrusaSlicer 2.9.7 · Original Prusa i3 MK3S/MK3S+ · Prusament PLA. Each
+          STL was sliced separately with a 0.4 mm nozzle, 0.20 mm layers, three
+          perimeters, four top and bottom layers, 15% infill and supports off.
+          The times and filament masses above are slicer estimates. A physical
+          fit depends on your print.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <strong>Personal print permission</strong>
+      <p>
+        You may download fit-coupon.stl and fit-key.stl, slice them for your own
+        printer and make personal, noncommercial test prints. This permission
+        covers these two files and their personal test prints only.
+        Redistribution and commercial use require separate permission.
+      </p>
+    </footer>
+  </body>
+</html>

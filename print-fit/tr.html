@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="İki parçalı geçme kuponunu yazdırıp kendi FDM yazıcında kayan boşluğu bul."
+    />
+    <title>Geçme boşluğunu seç · Aralık 01 · Geçme tezgâhı</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #142d29;
+        --forest: #195344;
+        --sand: #f4f1e8;
+        --line: #bdc6b9;
+        --bronze: #9b5638;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fffefa;
+        color: var(--ink);
+        font:
+          1rem/1.55 "Atkinson Hyperlegible Next",
+          system-ui,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 1040px;
+        margin: auto;
+        padding: 0 clamp(16px, 4vw, 48px);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        border-bottom: 1px solid var(--line);
+        min-height: 66px;
+      }
+      header strong {
+        font-size: 1.03rem;
+      }
+      a {
+        color: var(--forest);
+        text-underline-offset: 3px;
+      }
+      header a {
+        padding: 0.65em 0;
+      }
+      section {
+        margin: 40px 0;
+      }
+      h1,
+      h2,
+      p,
+      figure {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.08;
+      }
+      h1 {
+        font-size: clamp(2.8rem, 7vw, 5.1rem);
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: clamp(1.85rem, 4vw, 2.8rem);
+        letter-spacing: -0.025em;
+      }
+      p {
+        max-width: 65ch;
+        margin-top: 0.7rem;
+      }
+      small,
+      figcaption {
+        font-size: 0.9rem;
+      }
+      figcaption {
+        padding: 0.6em 0;
+        color: #44564a;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.05fr;
+        gap: clamp(16px, 4vw, 60px);
+        align-items: center;
+      }
+      .hero img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 16px;
+        background: var(--sand);
+      }
+      .hero p {
+        margin: 16px 0;
+        font-size: 1.06rem;
+      }
+      .downloads {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .downloads a {
+        padding: 11px 17px;
+        border: 1px solid var(--forest);
+        border-radius: 8px;
+        display: inline-block;
+        text-decoration: none;
+        font-weight: 650;
+        color: var(--forest);
+      }
+      .downloads a:first-child {
+        background: var(--forest);
+        color: white;
+      }
+      .specs {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 25px;
+        border-block: 1px solid var(--line);
+        padding-block: 24px;
+      }
+      .specs h2 {
+        font-size: 1.65rem;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.4rem 1rem;
+        margin: 1em 0 0;
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      dt {
+        color: #43574b;
+      }
+      form {
+        padding: clamp(15px, 4vw, 32px);
+        margin-top: 16px;
+        border-radius: 16px;
+        background: var(--sand);
+      }
+      fieldset {
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding: 0 0 12px;
+        margin: 0 0 12px;
+      }
+      legend {
+        padding: 0 10px 0 0;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      label {
+        display: inline-flex;
+        gap: 6px;
+        padding: 7px 12px 7px 8px;
+        margin: 0 4px 4px 0;
+        align-items: center;
+        min-height: 44px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      label:has(:checked) {
+        border-color: var(--forest);
+        background: #dceae0;
+      }
+      input {
+        accent-color: var(--forest);
+      }
+      :focus-visible {
+        outline: 3px solid #a65322;
+        outline-offset: 3px;
+      }
+      button {
+        font: inherit;
+        min-height: 44px;
+        color: var(--forest);
+        background: transparent;
+        border: 1px solid var(--forest);
+        padding: 5px 14px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .feedback {
+        background: var(--forest);
+        color: white;
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 0 0 12px;
+        line-height: 1.45;
+      }
+      .feedback p {
+        display: none;
+        margin: 0;
+      }
+      .feedback .pending {
+        display: block;
+      }
+      form:has(#y1:checked) .pending,
+      form:has(#n1:checked):has(#y2:checked) .pending,
+      form:has(#n1:checked):has(#n2:checked):has(#y3:checked) .pending,
+      form:has(#n1:checked):has(#n2:checked):has(#n3:checked) .pending {
+        display: none;
+      }
+      form:has(#y1:checked) .r1,
+      form:has(#n1:checked):has(#y2:checked) .r2,
+      form:has(#n1:checked):has(#n2:checked):has(#y3:checked) .r3,
+      form:has(#n1:checked):has(#n2:checked):has(#n3:checked) .none {
+        display: block;
+      }
+      form:has(#y1:checked):has(#n2:checked) .feedback p,
+      form:has(#y1:checked):has(#n3:checked) .feedback p,
+      form:has(#y2:checked):has(#n3:checked) .feedback p {
+        display: none;
+      }
+      form:has(#y1:checked):has(#n2:checked) .feedback .conflict,
+      form:has(#y1:checked):has(#n3:checked) .feedback .conflict,
+      form:has(#y2:checked):has(#n3:checked) .feedback .conflict {
+        display: block;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+        padding-bottom: 38px;
+        font-size: 0.9rem;
+        color: #44564a;
+      }
+      .instructions {
+        padding-left: 1.3rem;
+        max-width: 68ch;
+      }
+      .instructions li {
+        margin: 0.45em 0;
+      }
+      @media (max-width: 700px) {
+        .hero,
+        .specs {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          gap: 18px;
+        }
+        section {
+          margin: 28px 0;
+        }
+        .specs {
+          gap: 16px;
+        }
+        .hero figure {
+          max-width: 500px;
+        }
+        .downloads a {
+          flex: 1;
+          text-align: center;
+        }
+      }
+      @media (max-width: 370px) {
+        dl {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        dd {
+          text-align: left;
+          margin-bottom: 7px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Aralık 01 · Geçme tezgâhı</strong
+      ><a href="index.html" lang="en" hreflang="en">English</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Geçme boşluğunu seç</h1>
+          <p>
+            Bir kupon ve bir dil yazdır. Üç yuva genişliğini dene. İlk rahat
+            geçiş, kendi yazıcın ve malzemen için kullanabileceğin boşluğu
+            gösterir.
+          </p>
+          <div class="downloads">
+            <a href="fit-coupon.stl" download>Kupon STL</a
+            ><a href="fit-key.stl" download>Test dili STL</a>
+          </div>
+        </div>
+        <figure>
+          <img
+            src="coupon.png"
+            width="880"
+            height="448"
+            alt="Karşılıklı yuvaları olan kuponun ve orta yuva üzerinde duran ince test dilinin model görünümü."
+          />
+          <figcaption>
+            Model görünümü. Yuva sırası, kapalı kısa uçtan başlar.
+          </figcaption>
+        </figure>
+      </section>
+      <section class="specs">
+        <article>
+          <h2>Geçme kuponu</h2>
+          <dl>
+            <dt>Baskı ölçüleri</dt>
+            <dd>32 × 65 × 9 mm</dd>
+            <dt>Katı ağ hacmi</dt>
+            <dd>7,437 cm³</dd>
+            <dt>Referans dilimleme</dt>
+            <dd>45 katman · 40 dk 19 sn · 7,70 g</dd>
+          </dl>
+        </article>
+        <article>
+          <h2>Test dili</h2>
+          <dl>
+            <dt>Baskı ölçüleri</dt>
+            <dd>61 × 8 × 2 mm</dd>
+            <dt>Katı ağ hacmi</dt>
+            <dd>0,859 cm³</dd>
+            <dt>Referans dilimleme</dt>
+            <dd>10 katman · 5 dk 53 sn · 1,10 g</dd>
+          </dl>
+        </article>
+      </section>
+      <section>
+        <h2>Parçaları yazdır ve dene</h2>
+        <ol class="instructions">
+          <li>
+            İki STL dosyasını milimetre ve %100 ölçekle aç. Geniş düz yüzleri
+            tablaya yatır. Her parçayı kendi yazıcın için dilimle.
+          </li>
+          <li>
+            Parçalar soğuduğunda dili dik tut ve düz kenarını aşağı çevir. İki
+            ucunu karşılıklı yuvalara indir. Kapalı uçtan 8 mm uzaktaki yuvadan
+            başla, sonra 17 ve 26 mm konumlarına geç.
+          </li>
+          <li>
+            Rahat geçişte dil elle tabana iner ve dik çekildiğinde kolayca
+            çıkar. Karşılaştırma için iki parçayı aynı baskı ayarlarıyla üret.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Deneme sonucunu bul</h2>
+        <p>
+          Soğuyan baskıda gözlediğin sonucu kapalı uçtan başlayarak işaretle.
+        </p>
+        <form>
+          <fieldset>
+            <legend>1. yuva · yüz başına 0,15 mm</legend>
+            <label
+              ><input id="y1" name="slot1" type="radio" />Rahat kayıyor</label
+            ><label><input id="n1" name="slot1" type="radio" />Sıkışıyor</label>
+          </fieldset>
+          <fieldset>
+            <legend>2. yuva · yüz başına 0,25 mm</legend>
+            <label
+              ><input id="y2" name="slot2" type="radio" />Rahat kayıyor</label
+            ><label><input id="n2" name="slot2" type="radio" />Sıkışıyor</label>
+          </fieldset>
+          <fieldset>
+            <legend>3. yuva · yüz başına 0,35 mm</legend>
+            <label
+              ><input id="y3" name="slot3" type="radio" />Rahat kayıyor</label
+            ><label><input id="n3" name="slot3" type="radio" />Sıkışıyor</label>
+          </fieldset>
+          <div class="feedback" role="status" aria-live="polite">
+            <p class="pending">
+              Kapalı uca en yakın, en dar yuvayı dene. Daha geniş bir boşluk
+              seçmeden önce önceki yuvaların sonucunu gir.
+            </p>
+            <p class="r1">
+              Rahat kayan ilk yuva 1. Bu dil ve profil için yüz başına 0,15 mm
+              nominal boşluk kullan. Bu yuvanın tasarım genişliği 2,30 mm.
+            </p>
+            <p class="r2">
+              Rahat kayan ilk yuva 2. Bu dil ve profil için yüz başına 0,25 mm
+              nominal boşluk kullan. Bu yuvanın tasarım genişliği 2,50 mm.
+            </p>
+            <p class="r3">
+              Rahat kayan ilk yuva 3. Bu dil ve profil için yüz başına 0,35 mm
+              nominal boşluk kullan. Bu yuvanın tasarım genişliği 2,70 mm.
+            </p>
+            <p class="none">
+              Üç yuva da sıkışıyor. Milimetre birimini, %100 ölçeği ve ilk
+              katman taşmasını kontrol et. İki parçayı yeniden basmadan önce
+              soğuyan kenarları incele.
+            </p>
+            <p class="conflict">
+              Daha dar bir yuvada kayan dil daha geniş yuvada sıkışmış. Boşluk
+              seçmeden önce yuva sırasını kontrol et, iki uçta çapak olup
+              olmadığına bak ve yeniden dene.
+            </p>
+          </div>
+          <button type="reset">Gözlemleri temizle</button>
+        </form>
+      </section>
+      <section>
+        <h2>Referans yazıcı profili</h2>
+        <p>
+          PrusaSlicer 2.9.7 · Original Prusa i3 MK3S/MK3S+ · Prusament PLA. Her
+          STL 0,4 mm nozul, 0,20 mm katman, üç duvar, dört üst ve alt katman,
+          %15 dolgu ve desteksiz ayarla ayrı dilimlendi. Süre ve filament
+          kütlesi dilimleyici tahminidir. Gerçek geçme, aldığın baskıya
+          bağlıdır.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <strong>Kişisel deneme baskısı izni</strong>
+      <p>
+        fit-coupon.stl ve fit-key.stl dosyalarını indirebilir, kendi yazıcın
+        için dilimleyebilir ve kişisel, ticari olmayan deneme baskıları
+        alabilirsin. İzin yalnız bu iki dosyayı ve kişisel deneme baskılarını
+        kapsar. Yeniden dağıtım ve ticari kullanım ayrı izin gerektirir.
+      </p>
+    </footer>
+  </body>
+</html>
