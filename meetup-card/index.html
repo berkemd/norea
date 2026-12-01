@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Buluşma Kartı</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          16px/1.5 "Avenir Next",
+          Avenir,
+          system-ui,
+          sans-serif;
+        color: #132923;
+        background: #f4f2e9;
+        --muted: #455d53;
+        --green: #133f31;
+        --line: #b7c3b5;
+      }
+      body {
+        margin: 0;
+      }
+      header,
+      main {
+        width: min(1060px, calc(100% - 40px));
+        margin: auto;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        font-weight: 750;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mark {
+        width: 18px;
+        height: 18px;
+        border: 5px solid var(--green);
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+      }
+      button,
+      select,
+      input,
+      textarea {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      #language {
+        padding: 7px 12px;
+        background: #fffdf6;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: inherit;
+      }
+      main {
+        padding: 34px 0 64px;
+      }
+      .intro {
+        margin-bottom: 28px;
+      }
+      .intro p {
+        color: var(--muted);
+        margin: 8px 0;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          normal clamp(36px, 6vw, 64px) / 1.04 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+      }
+      h2 {
+        font-size: 20px;
+        line-height: 1.2;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+        gap: clamp(24px, 5vw, 70px);
+        align-items: start;
+      }
+      form {
+        display: grid;
+        gap: 16px;
+      }
+      label:not(.check) {
+        display: grid;
+        gap: 5px;
+        font-weight: 650;
+      }
+      input:not([type="checkbox"]),
+      textarea,
+      select:not(#language) {
+        width: 100%;
+        min-width: 0;
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: #132923;
+        background: #fffef8;
+        border: 1px solid #899c8e;
+      }
+      textarea {
+        resize: vertical;
+      }
+      input::placeholder,
+      textarea::placeholder {
+        color: #627269;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .hint {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      fieldset {
+        margin: 0;
+        border: 0;
+        padding: 0;
+      }
+      legend {
+        font-weight: 700;
+        margin: 0 0 7px;
+      }
+      .check {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        cursor: pointer;
+      }
+      .check input {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        margin-top: 4px;
+        accent-color: var(--green);
+      }
+      #sponsorFields {
+        display: grid;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      aside {
+        min-width: 0;
+      }
+      aside h2 {
+        margin: 0 0 10px;
+      }
+      .card {
+        padding: clamp(22px, 4vw, 42px);
+        color: #f9f8e9;
+        background: var(--green);
+        border-radius: 20px;
+        overflow-wrap: anywhere;
+      }
+      .card small,
+      .card dt {
+        color: #c7e7b5;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        font: 700 12px/1.4 system-ui;
+      }
+      .card h3 {
+        font:
+          normal clamp(30px, 4vw, 48px) / 1.08 Georgia,
+          serif;
+        margin: 12px 0;
+      }
+      .card dl {
+        margin: 20px 0 0;
+      }
+      .card dt {
+        border-top: 1px solid #5e806e;
+        padding: 14px 0 3px;
+      }
+      .card dd {
+        margin: 0 0 12px;
+        white-space: pre-wrap;
+        font-size: 18px;
+      }
+      .card .slot {
+        margin: 18px 0 0;
+        border-top: 1px dashed #a8bfa8;
+        padding-top: 12px;
+      }
+      .slot p {
+        white-space: pre-wrap;
+      }
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 16px 0 8px;
+      }
+      .actions button {
+        border-radius: 9px;
+        padding: 10px 16px;
+        border: 1px solid var(--green);
+        background: transparent;
+        color: var(--green);
+        font-weight: 700;
+      }
+      .actions .primary {
+        background: var(--green);
+        color: #fff;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #aa5412;
+        outline-offset: 3px;
+      }
+      #status {
+        min-height: 1.5em;
+        margin-top: 8px;
+      }
+      #downloadLink {
+        color: var(--green);
+      }
+      @media (max-width: 720px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        header,
+        main {
+          width: calc(100% - 32px);
+        }
+        header {
+          padding: 14px 0;
+        }
+        main {
+          padding: 24px 0;
+        }
+        .row {
+          gap: 8px;
+        }
+        .intro {
+          margin-bottom: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span
+        ><span data-i="brand"></span>
+      </div>
+      <select id="language" aria-label="Dil / Language">
+        <option value="tr">Türkçe</option>
+        <option value="en">English</option>
+      </select>
+    </header>
+    <main>
+      <div class="intro">
+        <h1 data-i="heading"></h1>
+        <p data-i="intro"></p>
+      </div>
+      <div class="layout">
+        <form id="editor">
+          <label
+            ><span data-i="event"></span
+            ><input id="eventName" required maxlength="80" data-ph="eventPh"
+          /></label>
+          <div class="row">
+            <label
+              ><span data-i="date"></span
+              ><input
+                id="date"
+                type="date"
+                required
+                min="0001-01-01"
+                max="9999-12-30" /></label
+            ><label
+              ><span data-i="time"></span><input id="time" type="time" required
+            /></label>
+          </div>
+          <label
+            ><span data-i="point"></span
+            ><textarea
+              id="point"
+              rows="2"
+              required
+              maxlength="180"
+              data-ph="pointPh"
+            ></textarea>
+          </label>
+          <label
+            ><span data-i="backup"></span
+            ><textarea
+              id="backup"
+              rows="2"
+              required
+              maxlength="180"
+              data-ph="backupPh"
+            ></textarea>
+          </label>
+          <label
+            ><span data-i="delay"></span
+            ><select id="delay">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="15" selected>15</option>
+              <option value="30">30</option>
+              <option value="45">45</option>
+              <option value="60">60</option>
+            </select></label
+          >
+          <fieldset>
+            <legend data-i="sponsorOpt"></legend>
+            <label class="check"
+              ><input id="sponsorOn" type="checkbox" /><span
+                data-i="sponsorCheck"
+              ></span
+            ></label>
+            <div id="sponsorFields" hidden>
+              <label
+                ><span data-i="sponsorName"></span
+                ><input id="sponsorName" maxlength="64" /></label
+              ><label
+                ><span data-i="sponsorNote"></span
+                ><textarea id="sponsorNote" rows="2" maxlength="120"></textarea>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+        <aside>
+          <h2 data-i="preview"></h2>
+          <article class="card">
+            <small data-i="brand"></small>
+            <h3 id="cardTitle"></h3>
+            <dl id="details"></dl>
+            <div id="slot" class="slot" hidden>
+              <small data-i="sponsor"></small>
+              <p id="slotDetail"></p>
+            </div>
+          </article>
+          <div class="actions">
+            <button
+              type="button"
+              class="primary"
+              id="exportBtn"
+              data-i="export"
+            ></button
+            ><button type="button" id="shareBtn" data-i="share" hidden></button>
+          </div>
+          <button type="button" id="textBtn" data-i="textExport"></button>
+          <p class="hint" data-i="shareHint"></p>
+          <p id="status" role="status"></p>
+          <a
+            id="downloadLink"
+            hidden
+            data-i="openImage"
+            target="_blank"
+            rel="noopener"
+          ></a>
+        </aside>
+      </div>
+    </main>
+    <script>
+      "use strict";
+      const copy = {
+        tr: {
+          brand: "Buluşma Kartı",
+          heading: "Nerede buluşuyoruz?",
+          intro:
+            "Kalabalıkta birbirinizi bulmak için buluşma yerini ve yedek planı tek kartta paylaşın.",
+          event: "Etkinlik veya grup",
+          eventPh: "Örn. Cumartesi konseri",
+          date: "Etkinlik tarihi",
+          time: "Yerel saat",
+          point: "Buluşma noktası",
+          pointPh: "Örn. Ana girişteki kırmızı saat kulesinin önü",
+          backup: "Yedek buluşma noktası",
+          backupPh: "Örn. Kuzey kapısındaki danışma masası",
+          delay: "Yedek noktada kaç dakika sonra buluşulacak?",
+          minutes: "dk",
+          sponsorOpt: "Mekân sponsorluğu (isteğe bağlı)",
+          sponsorCheck: "Mekân bu kart için sponsor adını ve mesajını sağladı.",
+          sponsorName: "Mekânın sağladığı sponsor adı",
+          sponsorNote: "Mekânın sağladığı mesaj",
+          sponsor: "Mekân sponsoru",
+          preview: "Kart önizlemesi",
+          export: "Kartı PNG olarak kaydet",
+          share: "Kartı paylaş",
+          shareHint:
+            "Görseli veya okunabilir metni gruba gönderin. Alıcılar dosyayı çevrimdışı açabilir. Saatler etkinlik yerinin yerel saatidir.",
+          openImage: "Görseli aç",
+          openText: "Metin dosyasını aç",
+          textExport: "Metin dosyasını kaydet",
+          textShare: "Metni paylaş",
+          textReady: "Metin dosyası hazır.",
+          textFailed: "Metin dışa aktarılamadı. Yeniden deneyin.",
+          primaryRow: "İlk buluşma",
+          backupRow: "Buluşamazsak",
+          emptyTitle: "Etkinlik adı",
+          emptyPoint: "Buluşma noktası",
+          emptyBackup: "Yedek nokta",
+          emptyTime: "Tarih ve saat",
+          saved: "Görsel hazır. İndirme başlamadıysa görseli açıp kaydedin.",
+          sent: "Paylaşım tamamlandı.",
+          failed: "Görsel oluşturulamadı. Lütfen yeniden deneyin.",
+          shareFailed: "Paylaşım açılamadı. PNG olarak kaydedebilirsiniz.",
+          whitespace: "Bu alanı doldurun.",
+          local: "Etkinlik yerinin yerel saati",
+          minuteWord: "dakika",
+        },
+        en: {
+          brand: "Meetup Card",
+          heading: "Where shall we meet?",
+          intro:
+            "Share a meeting point and a backup plan on one card so your group can find each other in a crowd.",
+          event: "Event or group",
+          eventPh: "e.g. Saturday concert",
+          date: "Event date",
+          time: "Local time",
+          point: "Meeting point",
+          pointPh: "e.g. Under the red clock at the main entrance",
+          backup: "Backup meeting point",
+          backupPh: "e.g. Information desk at the north gate",
+          delay: "How many minutes later should everyone meet at the backup?",
+          minutes: "min",
+          sponsorOpt: "Venue sponsorship (optional)",
+          sponsorCheck:
+            "The venue supplied a sponsor name and message for this card.",
+          sponsorName: "Sponsor name supplied by the venue",
+          sponsorNote: "Message supplied by the venue",
+          sponsor: "Venue sponsor",
+          preview: "Card preview",
+          export: "Save card as PNG",
+          share: "Share card",
+          shareHint:
+            "Send the image or readable text to your group. Recipients can open the file offline. All times are local to the venue.",
+          openImage: "Open image",
+          openText: "Open text file",
+          textExport: "Save text file",
+          textShare: "Share text",
+          textReady: "Text file ready.",
+          textFailed: "Could not export the text. Please try again.",
+          primaryRow: "First meeting",
+          backupRow: "If we miss each other",
+          emptyTitle: "Event name",
+          emptyPoint: "Meeting point",
+          emptyBackup: "Backup point",
+          emptyTime: "Date and time",
+          saved:
+            "Image ready. If the download did not start, open the image and save it.",
+          sent: "Card shared.",
+          failed: "Could not create the image. Please try again.",
+          shareFailed: "Sharing could not open. You can save the PNG instead.",
+          whitespace: "Please fill in this field.",
+          local: "Venue local time",
+          minuteWord: "minutes",
+        },
+      };
+      const el = (id) => document.getElementById(id);
+      let language = "tr",
+        exportURL = null;
+      function t(key) {
+        return copy[language][key];
+      }
+      function clearImage() {
+        if (exportURL) {
+          URL.revokeObjectURL(exportURL);
+          exportURL = null;
+        }
+        el("downloadLink").hidden = true;
+        el("status").textContent = "";
+      }
+      function value(id) {
+        return el(id).value.trim().replace(/\s+/gu, " ");
+      }
+      function dates() {
+        if (!value("date") || !value("time") || !el("date").validity.valid)
+          return null;
+        // UTC arithmetic on the entered wall clock keeps venue dates independent of the device's timezone.
+        const start = new Date(value("date") + "T" + value("time") + ":00Z");
+        if (!Number.isFinite(start.getTime())) return null;
+        const format = new Intl.DateTimeFormat(
+          language === "tr" ? "tr-TR" : "en-GB",
+          {
+            timeZone: "UTC",
+            day: "numeric",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+          },
+        );
+        return [
+          start,
+          new Date(start.getTime() + Number(value("delay")) * 60000),
+        ].map((d) => format.format(d));
+      }
+      function model() {
+        const times = dates();
+        return {
+          title: value("eventName") || t("emptyTitle"),
+          rows: [
+            [
+              t("primaryRow"),
+              times?.[0] || t("emptyTime"),
+              value("point") || t("emptyPoint"),
+            ],
+            [
+              t("backupRow"),
+              times?.[1] || t("emptyTime"),
+              value("backup") || t("emptyBackup"),
+            ],
+          ],
+          sponsor:
+            el("sponsorOn").checked &&
+            value("sponsorName") &&
+            value("sponsorNote")
+              ? [value("sponsorName"), value("sponsorNote")]
+              : null,
+        };
+      }
+      function refresh() {
+        clearImage();
+        el("sponsorFields").hidden = !el("sponsorOn").checked;
+        for (const id of ["sponsorName", "sponsorNote"]) {
+          el(id).disabled = !el("sponsorOn").checked;
+          el(id).required = el("sponsorOn").checked;
+        }
+        for (const id of [
+          "eventName",
+          "point",
+          "backup",
+          "sponsorName",
+          "sponsorNote",
+        ]) {
+          let field = el(id);
+          field.setCustomValidity(
+            field.required && !value(id) ? t("whitespace") : "",
+          );
+        }
+        const card = model();
+        el("cardTitle").textContent = card.title;
+        el("details").replaceChildren(
+          ...card.rows.flatMap(([label, time, point]) => {
+            const dt = document.createElement("dt"),
+              dd = document.createElement("dd");
+            dt.textContent = label;
+            dd.textContent = time + "\n" + point;
+            return [dt, dd];
+          }),
+        );
+        el("slot").hidden = !card.sponsor;
+        el("slotDetail").textContent = card.sponsor?.join(" · ") || "";
+      }
+      function translate() {
+        document.documentElement.lang = language;
+        document.title = t("brand");
+        document
+          .querySelectorAll("[data-i]")
+          .forEach((n) => (n.textContent = t(n.dataset.i)));
+        document
+          .querySelectorAll("[data-ph]")
+          .forEach((n) => (n.placeholder = t(n.dataset.ph)));
+        for (const opt of el("delay").options)
+          opt.textContent = opt.value + " " + t("minuteWord");
+        refresh();
+      }
+      function wrap(ctx, text, width) {
+        const lines = [];
+        for (const paragraph of text.split(/\r?\n/)) {
+          let line = "";
+          for (const word of paragraph.trim().split(/\s+/)) {
+            const next = line ? line + " " + word : word;
+            if (ctx.measureText(next).width <= width) {
+              line = next;
+              continue;
+            }
+            if (line) {
+              lines.push(line);
+              line = "";
+            }
+            for (const letter of word) {
+              if (line && ctx.measureText(line + letter).width > width) {
+                lines.push(line);
+                line = "";
+              }
+              line += letter;
+            }
+          }
+          lines.push(line);
+        }
+        return lines;
+      }
+      function makeImage() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 960;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw Error("canvas");
+        const modelData = model();
+        let y = 68;
+        const items = [];
+        const add = (str, font, color, step) => {
+          ctx.font = font;
+          for (const line of wrap(ctx, str, 824)) {
+            items.push({ line, font, color, y });
+            y += step;
+          }
+        };
+        const divider = () => {
+          y += 10;
+          items.push({ divider: true, y });
+          y += 28;
+        };
+        add(t("brand"), "bold 24px sans-serif", "#c7e7b5", 37);
+        add(modelData.title, "56px Georgia, serif", "#fffef2", 68);
+        for (const [label, date, point] of modelData.rows) {
+          divider();
+          add(label, "bold 27px sans-serif", "#c7e7b5", 41);
+          add(date, "bold 37px sans-serif", "#fffef2", 48);
+          add(point, "35px sans-serif", "#fffef2", 48);
+        }
+        if (modelData.sponsor) {
+          divider();
+          add(t("sponsor"), "bold 24px sans-serif", "#c7e7b5", 38);
+          add(modelData.sponsor.join(" · "), "29px sans-serif", "#fffef2", 41);
+        }
+        y += 20;
+        add(t("local"), "24px sans-serif", "#c7e7b5", 36);
+        canvas.height = y + 45;
+        ctx.fillStyle = "#133f31";
+        ctx.fillRect(0, 0, 960, canvas.height);
+        ctx.textBaseline = "top";
+        for (const item of items) {
+          if (item.divider) {
+            ctx.fillStyle = "#739482";
+            ctx.fillRect(68, item.y, 824, 2);
+            continue;
+          }
+          ctx.font = item.font;
+          ctx.fillStyle = item.color;
+          ctx.fillText(item.line, 68, item.y);
+        }
+        return canvas;
+      }
+      function shareable(file) {
+        try {
+          return (
+            typeof navigator.share === "function" &&
+            navigator.canShare?.({ files: [file] })
+          );
+        } catch {
+          return false;
+        }
+      }
+      function pngFile(canvas) {
+        // Produce the file synchronously so the OS share sheet retains its user gesture.
+        const binary = atob(canvas.toDataURL("image/png").split(",")[1]);
+        return new File(
+          [Uint8Array.from(binary, (c) => c.charCodeAt(0))],
+          "meetup-" + value("date") + ".png",
+          { type: "image/png" },
+        );
+      }
+      function plainCard() {
+        const card = model();
+        const blocks = [
+          card.title,
+          t("local"),
+          ...card.rows.map((row) => row.join("\n")),
+        ];
+        if (card.sponsor)
+          blocks.push([t("sponsor"), ...card.sponsor].join("\n"));
+        return blocks.join("\n\n") + "\n";
+      }
+      function offerFile(file, label, startDownload) {
+        exportURL = URL.createObjectURL(file);
+        const link = el("downloadLink");
+        link.href = exportURL;
+        link.textContent = t(label);
+        link.hidden = false;
+        if (!startDownload) return;
+        const download = document.createElement("a");
+        download.href = exportURL;
+        download.download = file.name;
+        document.body.append(download);
+        download.click();
+        download.remove();
+      }
+      async function exportText() {
+        if (!el("editor").reportValidity()) return;
+        clearImage();
+        try {
+          const text = plainCard();
+          const file = new File([text], "meetup-" + value("date") + ".txt", {
+            type: "text/plain;charset=utf-8",
+          });
+          offerFile(file, "openText", true);
+          el("status").textContent = t("textReady");
+        } catch {
+          el("status").textContent = t("textFailed");
+        }
+      }
+      async function exportCard(share) {
+        if (!el("editor").reportValidity()) return;
+        clearImage();
+        try {
+          const file = pngFile(makeImage());
+          if (share && shareable(file)) {
+            offerFile(file, "openImage", false);
+            try {
+              await navigator.share({ files: [file], title: model().title });
+              el("status").textContent = t("sent");
+            } catch (e) {
+              if (e.name !== "AbortError")
+                el("status").textContent = t("shareFailed");
+            }
+            return;
+          }
+          offerFile(file, "openImage", true);
+          el("status").textContent = t("saved");
+        } catch {
+          el("status").textContent = t("failed");
+        }
+      }
+      el("language").addEventListener("change", () => {
+        language = el("language").value;
+        translate();
+      });
+      el("editor").addEventListener("input", refresh);
+      el("editor").addEventListener("submit", (e) => {
+        e.preventDefault();
+        exportCard(false);
+      });
+      el("textBtn").addEventListener("click", () => exportText());
+      el("exportBtn").addEventListener("click", () => exportCard(false));
+      el("shareBtn").addEventListener("click", () => exportCard(true));
+      el("shareBtn").hidden = !shareable(
+        new File([], "card.png", { type: "image/png" }),
+      );
+      translate();
+    </script>
+  </body>
+</html>

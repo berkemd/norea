@@ -52,3 +52,23 @@
 /daylume/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/prooflane/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-HufSiVqs/2+gkYOPNGmOIRrS+TnkQ706ty2KFLeuFbQ='; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/meetup-card/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-8jIUiKTrDGseYjyCMgjwkQ+z3dagYG5Q3BPFfbg9uoo='; style-src 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/dental-scan/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-nFfYlH4oTWqZNbYI56tySWHOsJP9Jc0YGWjgkcPbkCg=' 'sha256-sV8+9S2J4Y+wSEMuH6qH3nEWHOv1S1tXOj2zq0B/yew='; style-src 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/canine-ct/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-I+BAjcl5KhqDe2iSOT4zexTZT7eefcl9QCx4uYtnVnw='; style-src 'unsafe-inline'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/field-tools/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; style-src 'self'; base-uri 'none'; frame-ancestors 'none'

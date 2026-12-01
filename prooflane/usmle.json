@@ -1,0 +1,514 @@
+[
+  {
+    "id": "usmle-001",
+    "track": "usmle",
+    "skill": "Disease frequency",
+    "stem": "A nephrology registry follows 240 adults for one year. At entry, 40 already have the kidney finding under study. Among the others, 18 develop it. Everyone completes follow-up. What is the one-year risk of a first finding among those initially eligible?",
+    "choices": [
+      "9%",
+      "7.5%",
+      "16.7%",
+      "24.2%"
+    ],
+    "answer": 0,
+    "explanation": "The risk set begins with 200 people free of the finding. Eighteen new findings among them gives 18/200 = 0.09.",
+    "trap": "“7.5%” — This divides new findings by all 240 registrants. “16.7%” — This uses the 40 findings already present at entry. “24.2%” — This counts both existing and new findings among all registrants.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-002",
+    "track": "usmle",
+    "skill": "Disease frequency",
+    "stem": "A hearing registry enrolls workers on different dates. During 720 person-years while workers are free of measured hearing loss, 36 first episodes are recorded. Which figure belongs on the registry's incidence-rate axis?",
+    "choices": [
+      "5 episodes per 100 person-years",
+      "5% of workers per year",
+      "36 episodes per 100 workers",
+      "20 episodes per 100 person-years"
+    ],
+    "answer": 0,
+    "explanation": "Divide the 36 first episodes by 720 person-years at risk, then multiply by 100. The denominator measures time under observation.",
+    "trap": "“5% of workers per year” — A percentage of people requires a population with a defined follow-up period. “36 episodes per 100 workers” — This uses the event count without the observed person-time. “20 episodes per 100 person-years” — 720/36 gives 20 person-years per episode, the inverse of the rate.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-003",
+    "track": "usmle",
+    "skill": "Disease frequency",
+    "stem": "A town with a stable population establishes a registry for a rare chronic neurologic condition. New diagnoses per year stay constant. After a change in supportive care, people live longer with the condition. Case ascertainment and migration are unchanged. What pattern should planners expect after several years?",
+    "choices": [
+      "An unchanged case count because incidence is stable",
+      "More residents living with the condition",
+      "More new diagnoses per year",
+      "A smaller proportion of residents with the condition"
+    ],
+    "answer": 1,
+    "explanation": "Longer duration means that more previously diagnosed residents remain in the pool of existing cases while new cases continue to enter.",
+    "trap": "“An unchanged case count because incidence is stable” — A stock of existing cases depends on how long individuals remain in it. “More new diagnoses per year” — The scenario fixes the rate of new diagnoses. “A smaller proportion of residents with the condition” — Longer survival keeps cases in the pool for longer.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-004",
+    "track": "usmle",
+    "skill": "Disease frequency",
+    "stem": "At noon, a hospital counts 25 occupied beds whose patients have a pressure injury among 500 occupied beds. Eight of those injuries first appeared that morning. Which measure does 25/500 describe?",
+    "choices": [
+      "Case fatality",
+      "Injury incidence rate",
+      "Morning incidence proportion",
+      "Point prevalence at noon"
+    ],
+    "answer": 3,
+    "explanation": "Every occupied bed contributes once at a specified moment, and the numerator includes injury regardless of onset.",
+    "trap": "“Case fatality” — This requires deaths among people with the condition. “Injury incidence rate” — A rate of onset needs person-time at risk. “Morning incidence proportion” — This would count new injuries among people initially free of injury.",
+    "seconds": 65
+  },
+  {
+    "id": "usmle-005",
+    "track": "usmle",
+    "skill": "Measures of association",
+    "stem": "A cohort tracks a persistent forearm symptom for six months in laboratory staff without the symptom at entry. It develops in 18 of 120 staff using one bench layout and 12 of 240 using another. What is the risk ratio for the first layout compared with the second?",
+    "choices": [
+      "1.5",
+      "0.10",
+      "3.0",
+      "0.33"
+    ],
+    "answer": 2,
+    "explanation": "The two risks are 18/120 = 0.15 and 12/240 = 0.05. Their ratio is 3.0 over the same follow-up.",
+    "trap": "“1.5” — Dividing event counts ignores the unequal group sizes. “0.10” — Subtracting the risks gives an absolute difference. “0.33” — This reverses the comparison groups.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-006",
+    "track": "usmle",
+    "skill": "Measures of association",
+    "stem": "An archive study samples 80 people with a tendon lesion and 80 controls from the same source population. Previous repetitive work appears in 48 lesion records and 24 control records. What is the exposure odds ratio?",
+    "choices": [
+      "0.29",
+      "3.5",
+      "2.0",
+      "1.5"
+    ],
+    "answer": 1,
+    "explanation": "Exposure odds among cases are 48/32. Among controls they are 24/56. Dividing the two odds yields 3.5.",
+    "trap": "“0.29” — This is approximately the reciprocal odds ratio. “2.0” — This divides exposure proportions rather than odds. “1.5” — This is the exposure odds for cases alone.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-007",
+    "track": "usmle",
+    "skill": "Measures of association",
+    "stem": "A randomized appointment-reminder trial reports 14 missed visits per 100 scheduled participants with standard reminders and 9 per 100 with new reminders. Each participant has one visit. What absolute decrease would these risks imply per 1,000 comparable participants?",
+    "choices": [
+      "90 fewer missed visits",
+      "Approximately 357 fewer missed visits",
+      "50 fewer missed visits",
+      "5 fewer missed visits"
+    ],
+    "answer": 2,
+    "explanation": "The risk falls by 5 percentage points. Applying 0.05 to 1,000 scheduled participants yields 50 fewer missed visits.",
+    "trap": "“90 fewer missed visits” — Ninety is the expected number still missed with new reminders. “Approximately 357 fewer missed visits” — This applies the relative reduction to all participants instead of the baseline risk. “5 fewer missed visits” — Five fewer applies to 100 participants.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-008",
+    "track": "usmle",
+    "skill": "Measures of association",
+    "stem": "Two follow-up programs each cut the risk of a missed laboratory recheck in half. The baseline chance of missing a recheck is 8% at clinic A and 2% at clinic B. With 1,000 participants at each clinic, which result follows from those estimates?",
+    "choices": [
+      "Clinic B avoids 30 more missed rechecks",
+      "The clinics avoid the same number",
+      "Clinic A avoids 60 more missed rechecks",
+      "Clinic A avoids 30 more missed rechecks than clinic B"
+    ],
+    "answer": 3,
+    "explanation": "The absolute decreases are 4 and 1 percentage points, giving 40 and 10 avoided misses per 1,000. Their difference is 30.",
+    "trap": "“Clinic B avoids 30 more missed rechecks” — The larger absolute decrease occurs where baseline risk is higher. “The clinics avoid the same number” — The same relative decrease acts on unequal baseline risks. “Clinic A avoids 60 more missed rechecks” — Sixty is the difference in baseline misses before either program.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-009",
+    "track": "usmle",
+    "skill": "Diagnostic test interpretation",
+    "stem": "An imaging marker is compared with a reference assessment in every participant.\n\nReference group | Marker positive | Total\nCondition present | 68 | 80\nCondition absent | 24 | 120\n\nWhat is the sensitivity?",
+    "choices": [
+      "15%",
+      "80%",
+      "Approximately 74%",
+      "85%"
+    ],
+    "answer": 3,
+    "explanation": "Sensitivity asks how many with the reference condition have a positive marker. It is 68/80.",
+    "trap": "“15%” — 12/80 is the false-negative proportion among people with the condition. “80%” — 96/120 is specificity. “Approximately 74%” — 68/92 is positive predictive value.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-010",
+    "track": "usmle",
+    "skill": "Diagnostic test interpretation",
+    "stem": "Two research sites use the same binary marker and reference assessment. Sensitivity and specificity are identical across sites, both strictly between 0 and 1. Site A has a higher prevalence of the condition. Compared with site B, what is expected for site A?",
+    "choices": [
+      "A higher false-positive rate among people without the condition",
+      "A higher proportion of true cases among positive marker results",
+      "A higher sensitivity among people with the condition",
+      "A lower proportion of true cases among positive results"
+    ],
+    "answer": 1,
+    "explanation": "Higher pretest probability increases positive predictive value when test sensitivity and specificity stay fixed.",
+    "trap": "“A higher false-positive rate among people without the condition” — That rate is one minus specificity, which is fixed. “A higher sensitivity among people with the condition” — Sensitivity is fixed by the premise. “A lower proportion of true cases among positive results” — This reverses the effect of higher prevalence on positive predictive value.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-011",
+    "track": "usmle",
+    "skill": "Diagnostic test interpretation",
+    "stem": "A validation study of a balance sensor reports 80% sensitivity and 90% specificity for a prespecified impairment. In a research cohort with pretest odds of 1 with impairment to 4 without it, what probability follows a positive sensor result?",
+    "choices": [
+      "20%",
+      "80%",
+      "Approximately 67%",
+      "Approximately 89%"
+    ],
+    "answer": 2,
+    "explanation": "The positive likelihood ratio is 0.80/0.10 = 8. Multiply pretest odds of 1/4 by 8 to get odds of 2, which corresponds to probability 2/3.",
+    "trap": "“20%” — This converts the pretest odds to the pretest probability only. “80%” — This is sensitivity, a probability conditional on impairment. “Approximately 89%” — 8/9 would convert the likelihood ratio itself to a probability.",
+    "seconds": 90
+  },
+  {
+    "id": "usmle-012",
+    "track": "usmle",
+    "skill": "Diagnostic test interpretation",
+    "stem": "A marker is called positive above a threshold. Investigators raise the threshold. All reference labels and marker readings stay fixed. Several participants from each reference group who used to test positive now test negative. What changes?",
+    "choices": [
+      "Sensitivity falls and specificity stays fixed",
+      "Both sensitivity and specificity rise",
+      "Sensitivity falls and specificity rises",
+      "Sensitivity rises and specificity falls"
+    ],
+    "answer": 2,
+    "explanation": "Among true cases some positives become false negatives. Among noncases some false positives become true negatives.",
+    "trap": "“Sensitivity falls and specificity stays fixed” — Some noncases cross the threshold, increasing true negatives. “Both sensitivity and specificity rise” — The newly missed cases reduce sensitivity. “Sensitivity rises and specificity falls” — That is the direction expected when lowering this threshold.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-013",
+    "track": "usmle",
+    "skill": "Research design",
+    "stem": "During one annual health fair, participants report commute time and complete a sleep questionnaire. Each person is measured once. The researcher compares the proportions reporting short sleep across commute categories. Which design is this?",
+    "choices": [
+      "Cross-sectional study",
+      "Prospective cohort study",
+      "Case-control study",
+      "Ecological study"
+    ],
+    "answer": 0,
+    "explanation": "The exposure and outcome are assessed at one encounter for each individual. The comparison estimates a prevalence association.",
+    "trap": "“Prospective cohort study” — There is no follow-up of people initially at risk. “Case-control study” — Enrollment did not depend on sleep status. “Ecological study” — The individual participant is the unit of measurement.",
+    "seconds": 60
+  },
+  {
+    "id": "usmle-014",
+    "track": "usmle",
+    "skill": "Research design",
+    "stem": "In 2026 an investigator extracts a complete roster of symptom-free machine operators from 2018, groups them by the noise recorded at their workstations in 2018, and obtains their hearing outcomes through 2024 from archived examinations. Which design fits?",
+    "choices": [
+      "Prospective cohort study",
+      "Case-control study",
+      "Cross-sectional study",
+      "Retrospective cohort study"
+    ],
+    "answer": 3,
+    "explanation": "A defined historical population is grouped by past exposure. Subsequent outcomes had already occurred when the investigation began.",
+    "trap": "“Prospective cohort study” — The outcome period had ended before the researcher assembled the study. “Case-control study” — The roster was assembled independently of eventual outcomes. “Cross-sectional study” — Workstation exposure and subsequent outcomes refer to distinct times.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-015",
+    "track": "usmle",
+    "skill": "Research design",
+    "stem": "A hospital wants to compare two methods of presenting a discharge checklist. Staff on each ward share a single display, so the investigator randomly assigns entire wards to one version. Which unit was randomized?",
+    "choices": [
+      "Individual staff member",
+      "Discharge encounter",
+      "Patient",
+      "Ward"
+    ],
+    "answer": 3,
+    "explanation": "The assigned intervention follows the ward's display. Patients within a ward share the same allocation.",
+    "trap": "“Individual staff member” — Staff within a ward use its assigned display. “Discharge encounter” — There is no new random draw for each discharge. “Patient” — Patients inherit the ward assignment.",
+    "seconds": 65
+  },
+  {
+    "id": "usmle-016",
+    "track": "usmle",
+    "skill": "Research design",
+    "stem": "A research network selects people with a rare imaging finding and controls from the same source population. It then reads earlier exposure records with identical procedures in both groups. Which quantity can be estimated directly using this sampling plan alone?",
+    "choices": [
+      "The exposure odds ratio for cases versus controls",
+      "The cumulative risk among all exposed people",
+      "The population prevalence of the imaging finding",
+      "The incidence rate among controls"
+    ],
+    "answer": 0,
+    "explanation": "The design fixes the numbers of cases and controls. The sampled groups still support an exposure odds ratio.",
+    "trap": "“The cumulative risk among all exposed people” — The population denominator of exposed people is unavailable. “The population prevalence of the imaging finding” — The sampled case fraction depends on the investigators' choices. “The incidence rate among controls” — Controls do not supply person-time at risk for that rate.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-017",
+    "track": "usmle",
+    "skill": "Bias and confounding",
+    "stem": "Participants with newly diagnosed wrist pain and unaffected coworkers are asked to recall tool use over the previous year. After receiving their diagnosis, cases search old calendars to reconstruct exposures. Controls answer from memory. Which threat most directly follows?",
+    "choices": [
+      "Lead-time bias",
+      "Differential recall of exposure",
+      "Randomization failure",
+      "Loss to follow-up"
+    ],
+    "answer": 1,
+    "explanation": "The outcome group influences how thoroughly past exposure is reconstructed. This can create a systematic difference in the measured exposure.",
+    "trap": "“Lead-time bias” — The issue is how exposures are remembered, rather than when disease is detected. “Randomization failure” — The investigator never assigned tool use. “Loss to follow-up” — The described difference occurs at the exposure interview.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-018",
+    "track": "usmle",
+    "skill": "Bias and confounding",
+    "stem": "A hospital archive links time spent in a high-noise unit to later hearing loss. Age affects unit assignment and independently predicts hearing loss. Age precedes the assignment. Which analysis most directly addresses this threat using the measured variables?",
+    "choices": [
+      "Include only people who developed hearing loss",
+      "Increase the sample without measuring age",
+      "Compare exposure groups within age strata",
+      "Replace each person's age with the overall mean"
+    ],
+    "answer": 2,
+    "explanation": "Age can mix the effect of age with the exposure association. Within-stratum comparisons hold age more nearly constant.",
+    "trap": "“Include only people who developed hearing loss” — This discards the outcome contrast needed for risks in the cohort. “Increase the sample without measuring age” — Larger samples can make a confounded estimate more precise. “Replace each person's age with the overall mean” — Giving everyone the same age removes the information needed for adjustment.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-019",
+    "track": "usmle",
+    "skill": "Bias and confounding",
+    "stem": "An opt-in screening program detects a slowly progressive disorder earlier. Median survival measured from diagnosis increases, but age at death and disease-specific mortality in the eligible population remain unchanged. Which feature can explain the longer measured survival?",
+    "choices": [
+      "Shortening the preclinical interval by changing the disease course",
+      "Postponing deaths by the same interval",
+      "Reducing the number of disease-specific deaths",
+      "Moving the start of the survival clock earlier"
+    ],
+    "answer": 3,
+    "explanation": "An earlier diagnosis lengthens the diagnosis-to-death interval even when the date of death is unchanged. This is lead-time bias.",
+    "trap": "“Shortening the preclinical interval by changing the disease course” — The observation can arise from the timing of detection alone. “Postponing deaths by the same interval” — The observed age at death has not shifted. “Reducing the number of disease-specific deaths” — Population disease-specific mortality is unchanged.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-020",
+    "track": "usmle",
+    "skill": "Bias and confounding",
+    "stem": "A fatigue cohort relies on wearable sensors mailed back at month six. People whose fatigue worsens are less likely to return the sensor. This dependence on worsening is strongest in one exposure group. Which feature threatens the comparison of change among responders?",
+    "choices": [
+      "Random measurement noise alone",
+      "Outcome-related attrition that differs by exposure",
+      "Confounding eliminated by six months of observation",
+      "Ecological inference"
+    ],
+    "answer": 1,
+    "explanation": "Restricting analysis to people who return sensors can leave groups with different selective losses of worsening cases.",
+    "trap": "“Random measurement noise alone” — The probability of missing the outcome depends on both worsening and exposure group. “Confounding eliminated by six months of observation” — A fixed assessment time does not recover systematically missing measurements. “Ecological inference” — The study collects individual-level measurements.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-021",
+    "track": "usmle",
+    "skill": "Interpreting trials",
+    "stem": "An appointment trial randomly assigns patients to an automated reminder or a staff call. Some assigned to calls request an automated reminder instead. Outcome data are complete for everyone. Which analysis estimates the effect of assigning the reminder strategies?",
+    "choices": [
+      "Move each person into the group actually received",
+      "Keep only participants who attended their appointment",
+      "Compare the groups as originally assigned",
+      "Exclude everyone who switched"
+    ],
+    "answer": 2,
+    "explanation": "An intention-to-treat comparison retains the groups created at allocation, including people who crossed over.",
+    "trap": "“Move each person into the group actually received” — Switching can depend on preferences associated with follow-up. “Keep only participants who attended their appointment” — Attendance is the outcome and would determine inclusion. “Exclude everyone who switched” — Selecting adherent participants can disrupt comparability.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-022",
+    "track": "usmle",
+    "skill": "Interpreting trials",
+    "stem": "A coordinator recruits participants while the next assignment is visible on a spreadsheet. She sometimes delays enrollment until a preferred assignment is next. Which design change most directly prevents this behavior?",
+    "choices": [
+      "Use more equal-sized groups at analysis",
+      "Ask participants to forget their assignment",
+      "Hide the assignment from the outcome reader",
+      "Conceal the next assignment until enrollment is final"
+    ],
+    "answer": 3,
+    "explanation": "Allocation concealment prevents foreknowledge of the next assignment during recruitment.",
+    "trap": "“Use more equal-sized groups at analysis” — Balancing counts cannot undo selective enrollment. “Ask participants to forget their assignment” — Participant awareness after assignment is a different problem. “Hide the assignment from the outcome reader” — This acts after assignment and does not protect recruitment.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-023",
+    "track": "usmle",
+    "skill": "Interpreting trials",
+    "stem": "A trial compares two specimen-labeling workflows. The endpoint is the proportion mislabeled, so lower is better. The prespecified noninferiority margin for new minus standard is +3 percentage points. The estimated difference is +1 point with a 95% confidence interval from −1 to +2 points. Using this interval and margin, what does the result support?",
+    "choices": [
+      "Inferiority because the estimate is +1",
+      "Noninferiority is supported. Superiority remains unresolved.",
+      "Superiority because the interval includes −1",
+      "Failure of noninferiority because the interval crosses zero"
+    ],
+    "answer": 1,
+    "explanation": "The upper bound of +2 is below the permitted worsening of +3. The interval includes zero and also permits some worsening.",
+    "trap": "“Inferiority because the estimate is +1” — An estimate above zero with an interval spanning zero does not establish inferiority. “Superiority because the interval includes −1” — Superiority would require the entire interval to favor the new workflow. “Failure of noninferiority because the interval crosses zero” — The relevant boundary for noninferiority is the margin of +3.",
+    "seconds": 90
+  },
+  {
+    "id": "usmle-024",
+    "track": "usmle",
+    "skill": "Interpreting trials",
+    "stem": "Researchers randomize 12 outpatient practices to one of two appointment systems. Their report treats all 1,800 patient outcomes as independent. Attendance is positively correlated within practices and practice sizes are similar. What is the likely effect of ignoring the clustering on the interval estimate?",
+    "choices": [
+      "The interval will tend to be too narrow",
+      "The interval is unchanged because assignments were random",
+      "The point estimate must become exactly zero",
+      "The interval is too wide because each practice adds independent data"
+    ],
+    "answer": 0,
+    "explanation": "Patients in the same practice partly share information. Ignoring positive within-practice correlation typically underestimates the standard error.",
+    "trap": "“The interval is unchanged because assignments were random” — Cluster randomization does not make patient outcomes within a practice independent. “The point estimate must become exactly zero” — Ignoring clustering affects the uncertainty calculation without forcing the estimate to zero. “The interval is too wide because each practice adds independent data” — Positive correlation reduces independent information relative to a patient-level calculation.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-025",
+    "track": "usmle",
+    "skill": "Statistical inference",
+    "stem": "A cohort estimates a risk ratio of 1.40 for a symptom, with a two-sided 95% confidence interval of 0.95 to 2.06. Under the matching two-sided test at the 5% level, which statement is justified?",
+    "choices": [
+      "The interval permits both the null ratio and an appreciable increase",
+      "A difference is significant because the estimate exceeds 1",
+      "The null hypothesis has a 95% probability of being true",
+      "The data establish equivalence"
+    ],
+    "answer": 0,
+    "explanation": "The ratio's null value is 1. The interval spans 1 and extends above 2, so the estimate is compatible with a range of effects.",
+    "trap": "“A difference is significant because the estimate exceeds 1” — The point estimate alone does not show how much sampling uncertainty remains. “The null hypothesis has a 95% probability of being true” — A frequentist interval does not assign a probability to this hypothesis. “The data establish equivalence” — Equivalence requires a prespecified margin and appropriate interval assessment.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-026",
+    "track": "usmle",
+    "skill": "Statistical inference",
+    "stem": "A preregistered study tests the null hypothesis that two recording methods yield equal mean scores. Its two-sided p value is 0.03. Which description gives the frequentist interpretation under the study model?",
+    "choices": [
+      "If the null and model assumptions hold, results at least this extreme have probability 0.03",
+      "The new method changes the mean by 3%",
+      "There is a 3% probability that the null is true",
+      "A repeat study has a 97% chance of finding a difference"
+    ],
+    "answer": 0,
+    "explanation": "The probability refers to the tail area of the specified test statistic under the null model.",
+    "trap": "“The new method changes the mean by 3%” — A p value does not give an effect size. “There is a 3% probability that the null is true” — This reverses the conditional probability. “A repeat study has a 97% chance of finding a difference” — Replication probability requires additional assumptions about the true effect.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-027",
+    "track": "usmle",
+    "skill": "Statistical inference",
+    "stem": "A laboratory estimates a mean calibration error using 64 independent, identically distributed readings. A second plan increases the sample to 256 readings under the same conditions. If the population standard deviation is unchanged, what happens to the theoretical standard error of the mean?",
+    "choices": [
+      "It stays the same",
+      "It becomes one quarter as large",
+      "It becomes half as large",
+      "It doubles"
+    ],
+    "answer": 2,
+    "explanation": "Standard error is proportional to 1 divided by the square root of sample size. A fourfold increase in sample size halves the standard error.",
+    "trap": "“It stays the same” — The population standard deviation stays fixed while the uncertainty of the mean changes. “It becomes one quarter as large” — That scaling applies to the variance of the mean. “It doubles” — More independent readings reduce the standard error.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-028",
+    "track": "usmle",
+    "skill": "Statistical inference",
+    "stem": "A proposal specifies alpha = 0.05 and 80% power for a particular true difference in mean symptom score. Suppose this particular difference really exists and all design assumptions hold. Across repetitions, what proportion would fail to reject the null?",
+    "choices": [
+      "20%",
+      "80%",
+      "5%",
+      "95%"
+    ],
+    "answer": 0,
+    "explanation": "Power is the probability of rejecting the null for the specified alternative. The complementary type II error probability is 1 − 0.80 = 0.20.",
+    "trap": "“80%” — This is the probability of rejecting the null for this alternative. “5%” — Alpha applies when the null hypothesis is true. “95%” — This complements alpha under the null instead of complementing power under the alternative.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-029",
+    "track": "usmle",
+    "skill": "Reading distributions and curves",
+    "stem": "Five anonymized turnaround times, in hours, are 2, 3, 3, 4, and 18. An audit corrects the last value to 28. Which change follows?",
+    "choices": [
+      "The mean rises by 10 hours and the median stays at 3 hours",
+      "The mean rises by 2 hours and the median stays at 3 hours",
+      "The mean is unchanged and the median rises by 2 hours",
+      "Both measures rise by 2 hours"
+    ],
+    "answer": 1,
+    "explanation": "The total increases by 10 hours across five records. The middle observation in the sorted list remains 3.",
+    "trap": "“The mean rises by 10 hours and the median stays at 3 hours” — Ten is the change in the total, before division by five. “The mean is unchanged and the median rises by 2 hours” — The largest observation changed while the middle value did not. “Both measures rise by 2 hours” — A change to the largest value leaves the middle observation in place.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-030",
+    "track": "usmle",
+    "skill": "Reading distributions and curves",
+    "stem": "A time-to-first-readmission plot starts with 10 participants. At week 2, two have a first readmission. At week 3, two others leave observation without an event. At week 4, one of those remaining has a first readmission. What Kaplan–Meier estimate of remaining readmission-free applies immediately after week 4?",
+    "choices": [
+      "Approximately 83%",
+      "Approximately 67%",
+      "70%",
+      "50%"
+    ],
+    "answer": 1,
+    "explanation": "At week 2 the factor is 8/10. At week 4 six remain at risk, so the next factor is 5/6. Their product is 2/3. Censoring reduces the later risk set.",
+    "trap": "“Approximately 83%” — Five sixths is the second conditional probability alone. “70%” — Counting only three observed events among the original ten ignores when censoring occurred. “50%” — Counting everyone lost to follow-up as having a readmission leaves five of ten.",
+    "seconds": 95
+  },
+  {
+    "id": "usmle-031",
+    "track": "usmle",
+    "skill": "Reading distributions and curves",
+    "stem": "A scatterplot of symptom score against walking time is clearly U-shaped, with similar numbers of observations on the two arms. The reported Pearson correlation is near zero. Which reading of the two displays is best?",
+    "choices": [
+      "The data must have been entered in reverse order",
+      "There is no relationship of any form",
+      "The U-shape establishes that walking time causes a change in symptoms",
+      "The association is nonlinear"
+    ],
+    "answer": 3,
+    "explanation": "As walking time increases, scores first fall and then rise. Opposite slopes can cancel in a summary of linear association.",
+    "trap": "“The data must have been entered in reverse order” — Reordering paired records leaves their correlation unchanged. “There is no relationship of any form” — Pearson correlation summarizes linear co-variation. “The U-shape establishes that walking time causes a change in symptoms” — The plot alone does not establish causal direction or remove confounding.",
+    "seconds": 75
+  },
+  {
+    "id": "usmle-032",
+    "track": "usmle",
+    "skill": "Reading distributions and curves",
+    "stem": "A report gives annual visit risks by age group.\n\nAge group | Clinic A | Clinic B\nYounger | 4% | 5%\nOlder | 12% | 15%\n\nA standard population is 75% younger and 25% older. What are the directly standardized risks?",
+    "choices": [
+      "8.0% at A and 10.0% at B",
+      "10.0% at A and 12.5% at B",
+      "6.0% at A and 7.5% at B",
+      "4.0% at A and 5.0% at B"
+    ],
+    "answer": 2,
+    "explanation": "Apply the same weights to each pair of age-specific risks. A gives 0.75 × 4% + 0.25 × 12% = 6%. B gives 0.75 × 5% + 0.25 × 15% = 7.5%.",
+    "trap": "“8.0% at A and 10.0% at B” — These are unweighted averages that assume equal age groups. “10.0% at A and 12.5% at B” — These values reverse the younger and older weights. “4.0% at A and 5.0% at B” — These values omit the older group.",
+    "seconds": 90
+  }
+]

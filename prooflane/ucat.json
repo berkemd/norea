@@ -1,0 +1,1634 @@
+[
+  {
+    "id": "ucat-percent-1",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "stem": "Parcel checks at one depot:\nApril — 800 checked, 40 returned\nMay — 1,200 checked, 48 returned\nBy what percentage did the return rate fall from April to May?",
+    "choices": [
+      "20%",
+      "16.7%",
+      "25%",
+      "1%"
+    ],
+    "answer": 0,
+    "explanation": "The return rates are 40/800 = 5% and 48/1,200 = 4%. The fall of 1 percentage point is 1/5 of the April rate, or 20%.",
+    "trap": "Raw return counts rose while the rate fell. Use the initial rate as the denominator.",
+    "seconds": 45,
+    "family": "ucat-percent-1"
+  },
+  {
+    "id": "ucat-percent-2",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "stem": "A shop's Saturday receipt for a desk lamp shows £51 after a 15% discount. The same lamp was previously sold without a discount. What was its previous price?",
+    "choices": [
+      "£66",
+      "£58.65",
+      "£60",
+      "£43.35"
+    ],
+    "answer": 2,
+    "explanation": "The £51 receipt represents 85% of the original price. Dividing £51 by 0.85 gives £60.",
+    "trap": "Adding 15% to the discounted price uses a smaller base.",
+    "seconds": 40,
+    "family": "ucat-percent-2"
+  },
+  {
+    "id": "ucat-percent-3",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "stem": "A theatre started with 2,000 mailing-list entries. A spring campaign increased the list by 12%. In summer, 5% of the entries then on the list were removed. How many entries remained?",
+    "choices": [
+      "2,240",
+      "2,128",
+      "1,900",
+      "2,140"
+    ],
+    "answer": 1,
+    "explanation": "The spring total was 2,000 × 1.12 = 2,240. Summer removed 112 entries, leaving 2,128.",
+    "trap": "The summer removal is a percentage of the expanded list.",
+    "seconds": 45,
+    "family": "ucat-percent-3"
+  },
+  {
+    "id": "ucat-percent-4",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "stem": "A club has 96 paid-up members out of 160 members. No current member leaves or changes status. How many new paid-up members must join for the paid-up share to reach exactly 68%?",
+    "choices": [
+      "32",
+      "40",
+      "20",
+      "13"
+    ],
+    "answer": 1,
+    "explanation": "Every new paid-up member raises both counts. Set (96 + n)/(160 + n) = 0.68. This gives 0.32n = 12.8 and n = 40.",
+    "trap": "Adding new members changes the denominator as well as the paid-up count.",
+    "seconds": 55,
+    "family": "ucat-percent-4"
+  },
+  {
+    "id": "ucat-capacity-1",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "stem": "A label printer makes 24 labels per minute. Each shipping carton needs 6 labels. How many complete cartons can be labelled during 35 minutes of uninterrupted printing?",
+    "choices": [
+      "84",
+      "140",
+      "840",
+      "210"
+    ],
+    "answer": 1,
+    "explanation": "The printer produces 24 × 35 = 840 labels. At 6 labels per carton, these cover 140 complete cartons.",
+    "trap": "The requested unit is cartons, not individual labels.",
+    "seconds": 40,
+    "family": "ucat-capacity-1"
+  },
+  {
+    "id": "ucat-capacity-2",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "stem": "A workshop processes every item through two stages in order. Cutting has 2 machines at 18 items per hour each. Packing has 3 desks at 10 items per hour each. With continuous work already in progress at both stages, what is the maximum sustained finished output in 4 hours?",
+    "choices": [
+      "144 items",
+      "264 items",
+      "120 items",
+      "72 items"
+    ],
+    "answer": 2,
+    "explanation": "Cutting can supply 36 items per hour, but packing finishes only 30. Sustained output is limited to 30 per hour, giving 120 items in four hours.",
+    "trap": "Capacities add within a stage. Across consecutive stages the slower total controls output.",
+    "seconds": 50,
+    "family": "ucat-capacity-2"
+  },
+  {
+    "id": "ucat-capacity-3",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "stem": "Two vans operate independently. Van A completes one run every 45 minutes carrying 8 crates. Van B completes one run every 60 minutes carrying 10 crates. Both begin their first run at 09:00. By 11:00, how many crates have arrived on completed runs?",
+    "choices": [
+      "40 crates",
+      "44 crates",
+      "36 crates",
+      "28 crates"
+    ],
+    "answer": 2,
+    "explanation": "In 120 minutes A completes two whole runs and B completes two. Delivered crates total 2 × 8 + 2 × 10 = 36.",
+    "trap": "A partly completed run has delivered none of its crates by the deadline.",
+    "seconds": 50,
+    "family": "ucat-capacity-3"
+  },
+  {
+    "id": "ucat-capacity-4",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "stem": "A tank contains 75 litres at 10:00. Water flows in at 18 litres per minute, while a drain removes 6 litres per minute. The drain closes at 10:05 and inflow continues. At what time does the volume first reach 225 litres?",
+    "choices": [
+      "10:10",
+      "10:08",
+      "10:15",
+      "10:12"
+    ],
+    "answer": 0,
+    "explanation": "For five minutes the net inflow is 12 L/min, adding 60 L. At 10:05 the tank holds 135 L. The remaining 90 L takes 5 minutes at 18 L/min.",
+    "trap": "After the drain closes, the second interval uses inlet flow alone.",
+    "seconds": 50,
+    "family": "ucat-capacity-4"
+  },
+  {
+    "id": "ucat-ratio-1",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "stem": "A craft box contains blue, green and white beads in the ratio 3:5:4. There are 96 beads in total. How many are green?",
+    "choices": [
+      "60",
+      "24",
+      "40",
+      "32"
+    ],
+    "answer": 2,
+    "explanation": "The 12 ratio parts represent 96 beads, so one part is 8 beads. Green accounts for 5 × 8 = 40 beads.",
+    "trap": "Five parts is a share of twelve parts, not a share of the other colours alone.",
+    "seconds": 35,
+    "family": "ratio-share"
+  },
+  {
+    "id": "ucat-ratio-2",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "stem": "A café has 12 litres of a fruit drink that is 25% juice by volume. It adds 8 litres of another drink that is 50% juice. Assuming volumes add, what percentage of the mixture is juice?",
+    "choices": [
+      "40%",
+      "37.5%",
+      "30%",
+      "35%"
+    ],
+    "answer": 3,
+    "explanation": "The two drinks provide 3 L and 4 L of juice. Together they make 20 L, so juice accounts for 7/20 = 35%.",
+    "trap": "A simple average would give both container sizes equal weight.",
+    "seconds": 50,
+    "family": "ucat-ratio-2"
+  },
+  {
+    "id": "ucat-ratio-3",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "stem": "A grant of £48,000 is divided between training and equipment in the ratio 5:3. Equipment money is then split between tools and repairs in the ratio 2:1. How much money is set aside for repairs?",
+    "choices": [
+      "£12,000",
+      "£8,000",
+      "£16,000",
+      "£6,000"
+    ],
+    "answer": 3,
+    "explanation": "Equipment receives 3/8 of £48,000, which is £18,000. Repairs receive 1/3 of that amount, or £6,000.",
+    "trap": "The tools-to-repairs ratio applies only inside the equipment allocation.",
+    "seconds": 50,
+    "family": "ucat-ratio-3"
+  },
+  {
+    "id": "ucat-ratio-4",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "stem": "A hall has 42 folding chairs and 30 stacking chairs. Only stacking chairs may be brought in. How many must be added to make the ratio of folding to stacking chairs exactly 7:6?",
+    "choices": [
+      "12",
+      "7",
+      "6",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "The 42 folding chairs correspond to 7 parts, so one part is 6 chairs. The target stacking count is 6 × 6 = 36. Add 6 to the current 30.",
+    "trap": "The target ratio gives the final stacking count, not how many to add.",
+    "seconds": 45,
+    "family": "add-to-target-ratio"
+  },
+  {
+    "id": "ucat-tariffs-1",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "stem": "A cycle locker costs £2.40 for the first two hours together and £0.90 for every further hour or part of an hour. What does a single stay of 4 hours 10 minutes cost?",
+    "choices": [
+      "£4.20",
+      "£5.10",
+      "£4.35",
+      "£6.00"
+    ],
+    "answer": 1,
+    "explanation": "After the first two hours, 2 hours 10 minutes remain. These are three chargeable hours. The bill is £2.40 + 3 × £0.90 = £5.10.",
+    "trap": "The final partial hour incurs a full additional charge.",
+    "seconds": 45,
+    "family": "ucat-tariffs-1"
+  },
+  {
+    "id": "ucat-tariffs-2",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "stem": "Two copying plans charge per month. Plan A charges £18 plus £0.04 per page. Plan B has no fixed charge and costs £0.10 per page. What is the smallest whole number of pages for which A is cheaper?",
+    "choices": [
+      "301 pages",
+      "180 pages",
+      "300 pages",
+      "299 pages"
+    ],
+    "answer": 0,
+    "explanation": "A saves £0.06 in variable cost per page. At 300 pages this exactly offsets the £18 fee. A becomes strictly cheaper on page 301.",
+    "trap": "Equal total cost at 300 pages does not yet satisfy ‘cheaper’.",
+    "seconds": 50,
+    "family": "ucat-tariffs-2"
+  },
+  {
+    "id": "ucat-tariffs-3",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "stem": "A visitor exchanges £240. The desk first deducts a fixed £4 fee, then pays €1.12 for each remaining pound. How many euros does the visitor receive?",
+    "choices": [
+      "€264.80",
+      "€264.32",
+      "€273.28",
+      "€268.80"
+    ],
+    "answer": 1,
+    "explanation": "Only £236 is converted. Multiplying 236 by €1.12 per pound gives €264.32.",
+    "trap": "Deduct the fee in the currency in which the desk charges it.",
+    "seconds": 45,
+    "family": "ucat-tariffs-3"
+  },
+  {
+    "id": "ucat-tariffs-4",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "stem": "A printer needs at least 41 sheets of a special card. Packs of 12 cost £7 and packs of 5 cost £3. Packs can be mixed, and unused sheets have no value. What is the lowest total cost?",
+    "choices": [
+      "£28",
+      "£25",
+      "£23",
+      "£24"
+    ],
+    "answer": 3,
+    "explanation": "Three large packs and one small pack give exactly 41 sheets for £24. With 0, 1 or 2 large packs the cheapest sufficient orders cost £27, £25 and £26. Four large packs already cost £28.",
+    "trap": "The pack with the lowest price per sheet can leave a costly surplus.",
+    "seconds": 60,
+    "family": "ucat-tariffs-4"
+  },
+  {
+    "id": "ucat-schedules-1",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "stem": "An evening bus leaves at 23:38 and reaches its destination at 00:17 the next day. The timetable includes a 6-minute stop. How many minutes is the bus moving?",
+    "choices": [
+      "27 minutes",
+      "39 minutes",
+      "33 minutes",
+      "45 minutes"
+    ],
+    "answer": 2,
+    "explanation": "Departure to midnight takes 22 minutes and midnight to arrival takes 17 more. Subtract the 6-minute stop from the 39-minute journey.",
+    "trap": "The printed arrival time already includes the stop.",
+    "seconds": 40,
+    "family": "ucat-schedules-1"
+  },
+  {
+    "id": "ucat-schedules-2",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "stem": "A visitor reaches East Station at 09:32 and needs at least 6 minutes to change platforms. Services are:\nDeparture → arrival at Bay\n09:36 → 10:04\n09:39 → 10:11\n09:44 → 10:08\nWhat is the earliest time the visitor can reach Bay?",
+    "choices": [
+      "10:08",
+      "10:04",
+      "10:11",
+      "10:10"
+    ],
+    "answer": 0,
+    "explanation": "The visitor can board from 09:38 onwards. Of the two eligible services, the later departure arrives sooner, at 10:08.",
+    "trap": "Select the earliest arrival among feasible departures.",
+    "seconds": 55,
+    "family": "ucat-schedules-2"
+  },
+  {
+    "id": "ucat-schedules-3",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "stem": "A studio in Zone W is 3 hours behind Zone E throughout the day. A live session starts at 16:35 in Zone E and lasts 95 minutes. At what local time does it finish in Zone W?",
+    "choices": [
+      "14:10",
+      "15:10",
+      "18:10",
+      "21:10"
+    ],
+    "answer": 1,
+    "explanation": "At the start it is 13:35 in Zone W. Adding 1 hour 35 minutes gives 15:10.",
+    "trap": "Being behind means subtracting the zone difference from the stated clock time.",
+    "seconds": 50,
+    "family": "ucat-schedules-3"
+  },
+  {
+    "id": "ucat-schedules-4",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "stem": "A technician works 08:45–12:15 and 13:00–16:50. Of the time within those two shifts, 55 minutes is spent on administration. How many minutes remain for workshop tasks?",
+    "choices": [
+      "430 minutes",
+      "385 minutes",
+      "440 minutes",
+      "340 minutes"
+    ],
+    "answer": 1,
+    "explanation": "The shifts are 210 and 230 minutes, a total of 440. Subtract the 55 minutes of administration to obtain 385 minutes.",
+    "trap": "The lunch gap is already excluded when the two shifts are summed.",
+    "seconds": 45,
+    "family": "ucat-schedules-4"
+  },
+  {
+    "id": "ucat-grouped-1",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "stem": "Books repaired on Friday:\nEast team: 4 staff, 52 books\nWest team: 6 staff, 108 books\nAcross the two teams together, how many books were repaired per staff member?",
+    "choices": [
+      "16 books",
+      "15 books",
+      "18 books",
+      "15.5 books"
+    ],
+    "answer": 0,
+    "explanation": "Combine the 160 repaired books and divide by the combined staff of 10. This gives 16 books per staff member.",
+    "trap": "The average of the two team rates weights the smaller team too heavily.",
+    "seconds": 40,
+    "family": "weighted-mean"
+  },
+  {
+    "id": "ucat-grouped-2",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "stem": "Customer waiting times in minutes were: 2 min — 5 customers; 4 min — 8 customers; 7 min — 4 customers; 10 min — 3 customers. One customer is selected at random from those who waited more than 2 minutes. What is the probability, to the nearest whole percent, that they waited at least 7 minutes?",
+    "choices": [
+      "35%",
+      "47%",
+      "53%",
+      "40%"
+    ],
+    "answer": 1,
+    "explanation": "Excluding the 5 shortest waits leaves 15 eligible customers. Seven waited 7 or 10 minutes. The fraction 7/15 rounds to 47%.",
+    "trap": "The qualifying condition changes the denominator from 20 to 15.",
+    "seconds": 55,
+    "family": "conditional-frequency-share"
+  },
+  {
+    "id": "ucat-grouped-3",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "stem": "A station counted 180 entries in the morning and 240 in the afternoon. Its daily total was 540. Exactly three quarters of the remaining entries were in the evening, with the rest at night. How many entries were at night?",
+    "choices": [
+      "120",
+      "90",
+      "135",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "The unassigned count is 540 − 180 − 240 = 120. One quarter of 120 is 30 night entries.",
+    "trap": "Apply the split to the remaining entries, not to the full-day total.",
+    "seconds": 50,
+    "family": "ucat-grouped-3"
+  },
+  {
+    "id": "ucat-grouped-4",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "stem": "A small cinema listed tickets sold per screening last week:\n18 tickets — 2 screenings\n24 tickets — 3 screenings\n30 tickets — 4 screenings\n50 tickets — 1 screening\nWhat was the median number of tickets sold per screening?",
+    "choices": [
+      "27.8",
+      "27",
+      "24",
+      "30"
+    ],
+    "answer": 1,
+    "explanation": "There are 10 screenings. In sorted order, the fifth has 24 sales and the sixth has 30. Their average is 27.",
+    "trap": "The most frequent sales count is the mode. The median uses the middle screening positions.",
+    "seconds": 45,
+    "family": "ordered-median"
+  },
+  {
+    "id": "ucat-percent-table1-1",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "relative-count-change",
+    "stem": "Bookbinding classes\nPeriod | Places | Bookings\nEarly | 120 | 72\nLate | 160 | 128\n\nBy what percentage did the number of bookings rise? Round to one decimal place if needed.",
+    "choices": [
+      "43.8%",
+      "56%",
+      "77.8%",
+      "33.3%"
+    ],
+    "answer": 2,
+    "explanation": "Bookings rose by 56, from 72 to 128. Dividing the increase by 72 gives 77.8%.",
+    "trap": "Use the early booking count as the baseline.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table1-2",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "rate-point-difference",
+    "stem": "Bookbinding classes\nPeriod | Places | Bookings\nEarly | 120 | 72\nLate | 160 | 128\n\nHow many percentage points higher was the late booking rate than the early booking rate?",
+    "choices": [
+      "33.3 percentage points",
+      "80 percentage points",
+      "20 percentage points",
+      "60 percentage points"
+    ],
+    "answer": 2,
+    "explanation": "The booking rates were 60% and 80%. Their difference is 20 percentage points.",
+    "trap": "A difference between two rates is measured in percentage points.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table1-3",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "pooled-unoccupied-share",
+    "stem": "Bookbinding classes\nPeriod | Places | Bookings\nEarly | 120 | 72\nLate | 160 | 128\n\nWhat percentage of all places across the two periods remained unbooked? Round to one decimal place if needed.",
+    "choices": [
+      "71.4%",
+      "40%",
+      "20%",
+      "28.6%"
+    ],
+    "answer": 3,
+    "explanation": "There were 80 unbooked places out of 280 places in total, giving 28.6%.",
+    "trap": "Pool the counts before dividing, since capacities differ.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table1-4",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "fixed-capacity-quota",
+    "stem": "Bookbinding classes\nPeriod | Places | Bookings\nEarly | 120 | 72\nLate | 160 | 128\n\nHow many more late bookings are needed for at least 90% of the late places to be booked?",
+    "choices": [
+      "32",
+      "144",
+      "29",
+      "16"
+    ],
+    "answer": 3,
+    "explanation": "The late period needs 144 bookings. Subtract its existing 128 to obtain 16 additional bookings.",
+    "trap": "The capacity stays fixed as bookings arrive.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table2-1",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "relative-count-change",
+    "stem": "River tours\nPeriod | Places | Bookings\nEarly | 200 | 140\nLate | 240 | 192\n\nBy what percentage did the number of bookings rise? Round to one decimal place if needed.",
+    "choices": [
+      "52%",
+      "20%",
+      "27.1%",
+      "37.1%"
+    ],
+    "answer": 3,
+    "explanation": "Bookings rose by 52, from 140 to 192. Dividing the increase by 140 gives 37.1%.",
+    "trap": "Use the early booking count as the baseline.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table2-2",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "rate-point-difference",
+    "stem": "River tours\nPeriod | Places | Bookings\nEarly | 200 | 140\nLate | 240 | 192\n\nHow many percentage points higher was the late booking rate than the early booking rate?",
+    "choices": [
+      "10 percentage points",
+      "80 percentage points",
+      "70 percentage points",
+      "14.3 percentage points"
+    ],
+    "answer": 0,
+    "explanation": "The booking rates were 70% and 80%. Their difference is 10 percentage points.",
+    "trap": "A difference between two rates is measured in percentage points.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table2-3",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "pooled-unoccupied-share",
+    "stem": "River tours\nPeriod | Places | Bookings\nEarly | 200 | 140\nLate | 240 | 192\n\nWhat percentage of all places across the two periods remained unbooked? Round to one decimal place if needed.",
+    "choices": [
+      "24.5%",
+      "20%",
+      "75.5%",
+      "30%"
+    ],
+    "answer": 0,
+    "explanation": "There were 108 unbooked places out of 440 places in total, giving 24.5%.",
+    "trap": "Pool the counts before dividing, since capacities differ.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table2-4",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "fixed-capacity-quota",
+    "stem": "River tours\nPeriod | Places | Bookings\nEarly | 200 | 140\nLate | 240 | 192\n\nHow many more late bookings are needed for at least 90% of the late places to be booked?",
+    "choices": [
+      "24",
+      "48",
+      "216",
+      "44"
+    ],
+    "answer": 0,
+    "explanation": "The late period needs 216 bookings. Subtract its existing 192 to obtain 24 additional bookings.",
+    "trap": "The capacity stays fixed as bookings arrive.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table3-1",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "relative-count-change",
+    "stem": "Studio sessions\nPeriod | Places | Bookings\nEarly | 150 | 102\nLate | 180 | 153\n\nBy what percentage did the number of bookings rise? Round to one decimal place if needed.",
+    "choices": [
+      "20%",
+      "50%",
+      "33.3%",
+      "51%"
+    ],
+    "answer": 1,
+    "explanation": "Bookings rose by 51, from 102 to 153. Dividing the increase by 102 gives 50%.",
+    "trap": "Use the early booking count as the baseline.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table3-2",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "rate-point-difference",
+    "stem": "Studio sessions\nPeriod | Places | Bookings\nEarly | 150 | 102\nLate | 180 | 153\n\nHow many percentage points higher was the late booking rate than the early booking rate?",
+    "choices": [
+      "85 percentage points",
+      "17 percentage points",
+      "25 percentage points",
+      "68 percentage points"
+    ],
+    "answer": 1,
+    "explanation": "The booking rates were 68% and 85%. Their difference is 17 percentage points.",
+    "trap": "A difference between two rates is measured in percentage points.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table3-3",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "pooled-unoccupied-share",
+    "stem": "Studio sessions\nPeriod | Places | Bookings\nEarly | 150 | 102\nLate | 180 | 153\n\nWhat percentage of all places across the two periods remained unbooked? Round to one decimal place if needed.",
+    "choices": [
+      "32%",
+      "77.3%",
+      "15%",
+      "22.7%"
+    ],
+    "answer": 3,
+    "explanation": "There were 75 unbooked places out of 330 places in total, giving 22.7%.",
+    "trap": "Pool the counts before dividing, since capacities differ.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-percent-table3-4",
+    "track": "ucat",
+    "skill": "Percentage changes and baselines",
+    "family": "fixed-capacity-quota",
+    "stem": "Studio sessions\nPeriod | Places | Bookings\nEarly | 150 | 102\nLate | 180 | 153\n\nHow many more late bookings are needed for at least 90% of the late places to be booked?",
+    "choices": [
+      "9",
+      "162",
+      "27",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "The late period needs 162 bookings. Subtract its existing 153 to obtain 9 additional bookings.",
+    "trap": "The capacity stays fixed as bookings arrive.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table1-1",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "net-output-after-stoppage",
+    "stem": "Badge printing\nLine | Units/hour | Shift min | Stopped min\nA | 120 | 90 | 15\nB | 60 | 120 | 10\nThe lines work independently at constant rates. The dispatch target is 305 units.\n\nHow many units does line A finish during its shift?",
+    "choices": [
+      "30",
+      "150",
+      "152",
+      "180"
+    ],
+    "answer": 1,
+    "explanation": "A runs for 75 minutes at 2 units per minute, producing 150 units.",
+    "trap": "Stopped minutes are included in the shift length.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table1-2",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "aggregate-production-shortfall",
+    "stem": "Badge printing\nLine | Units/hour | Shift min | Stopped min\nA | 120 | 90 | 15\nB | 60 | 120 | 10\nThe lines work independently at constant rates. The dispatch target is 305 units.\n\nAfter both shifts, how many more units are needed to meet the dispatch target?",
+    "choices": [
+      "260",
+      "195",
+      "155",
+      "45"
+    ],
+    "answer": 3,
+    "explanation": "The lines finish 150 and 110 units. The target of 305 exceeds their combined output by 45.",
+    "trap": "Both lines contribute to the same dispatch.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table1-3",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "integer-extra-runtime",
+    "stem": "Badge printing\nLine | Units/hour | Shift min | Stopped min\nA | 120 | 90 | 15\nB | 60 | 120 | 10\nThe lines work independently at constant rates. The dispatch target is 305 units.\n\nOnly line B can run overtime. How many whole minutes of uninterrupted overtime must be scheduled to meet or exceed the target?",
+    "choices": [
+      "46 minutes",
+      "44 minutes",
+      "45 minutes",
+      "15 minutes"
+    ],
+    "answer": 2,
+    "explanation": "The shortfall is 45 units. B can finish 1 per minute, so the smallest sufficient whole-minute block is 45 minutes.",
+    "trap": "Round up when a partial last minute is needed.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table1-4",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "choose-downtime-investment",
+    "stem": "Badge printing\nLine | Units/hour | Shift min | Stopped min\nA | 120 | 90 | 15\nB | 60 | 120 | 10\nThe lines work independently at constant rates. The dispatch target is 305 units.\n\nA technician can prevent all stopped time on one line. How many more units would be gained by fixing A than by fixing B?",
+    "choices": [
+      "10",
+      "20",
+      "40",
+      "30"
+    ],
+    "answer": 1,
+    "explanation": "Recovering A's downtime gains 30 units. Recovering B's gains 10. The difference is 20.",
+    "trap": "Compare the recovered output, since the lines have different speeds.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table2-1",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "net-output-after-stoppage",
+    "stem": "Ticket cutting\nLine | Units/hour | Shift min | Stopped min\nA | 180 | 75 | 15\nB | 120 | 90 | 5\nThe lines work independently at constant rates. The dispatch target is 390 units.\n\nHow many units does line A finish during its shift?",
+    "choices": [
+      "180",
+      "225",
+      "45",
+      "183"
+    ],
+    "answer": 0,
+    "explanation": "A runs for 60 minutes at 3 units per minute, producing 180 units.",
+    "trap": "Stopped minutes are included in the shift length.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table2-2",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "aggregate-production-shortfall",
+    "stem": "Ticket cutting\nLine | Units/hour | Shift min | Stopped min\nA | 180 | 75 | 15\nB | 120 | 90 | 5\nThe lines work independently at constant rates. The dispatch target is 390 units.\n\nAfter both shifts, how many more units are needed to meet the dispatch target?",
+    "choices": [
+      "40",
+      "210",
+      "220",
+      "350"
+    ],
+    "answer": 0,
+    "explanation": "The lines finish 180 and 170 units. The target of 390 exceeds their combined output by 40.",
+    "trap": "Both lines contribute to the same dispatch.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table2-3",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "integer-extra-runtime",
+    "stem": "Ticket cutting\nLine | Units/hour | Shift min | Stopped min\nA | 180 | 75 | 15\nB | 120 | 90 | 5\nThe lines work independently at constant rates. The dispatch target is 390 units.\n\nOnly line B can run overtime. How many whole minutes of uninterrupted overtime must be scheduled to meet or exceed the target?",
+    "choices": [
+      "8 minutes",
+      "21 minutes",
+      "19 minutes",
+      "20 minutes"
+    ],
+    "answer": 3,
+    "explanation": "The shortfall is 40 units. B can finish 2 per minute, so the smallest sufficient whole-minute block is 20 minutes.",
+    "trap": "Round up when a partial last minute is needed.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table2-4",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "choose-downtime-investment",
+    "stem": "Ticket cutting\nLine | Units/hour | Shift min | Stopped min\nA | 180 | 75 | 15\nB | 120 | 90 | 5\nThe lines work independently at constant rates. The dispatch target is 390 units.\n\nA technician can prevent all stopped time on one line. How many more units would be gained by fixing A than by fixing B?",
+    "choices": [
+      "35",
+      "55",
+      "10",
+      "45"
+    ],
+    "answer": 0,
+    "explanation": "Recovering A's downtime gains 45 units. Recovering B's gains 10. The difference is 35.",
+    "trap": "Compare the recovered output, since the lines have different speeds.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table3-1",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "net-output-after-stoppage",
+    "stem": "Parcel labelling\nLine | Units/hour | Shift min | Stopped min\nA | 240 | 60 | 10\nB | 180 | 80 | 10\nThe lines work independently at constant rates. The dispatch target is 460 units.\n\nHow many units does line A finish during its shift?",
+    "choices": [
+      "240",
+      "40",
+      "204",
+      "200"
+    ],
+    "answer": 3,
+    "explanation": "A runs for 50 minutes at 4 units per minute, producing 200 units.",
+    "trap": "Stopped minutes are included in the shift length.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table3-2",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "aggregate-production-shortfall",
+    "stem": "Parcel labelling\nLine | Units/hour | Shift min | Stopped min\nA | 240 | 60 | 10\nB | 180 | 80 | 10\nThe lines work independently at constant rates. The dispatch target is 460 units.\n\nAfter both shifts, how many more units are needed to meet the dispatch target?",
+    "choices": [
+      "410",
+      "50",
+      "260",
+      "250"
+    ],
+    "answer": 1,
+    "explanation": "The lines finish 200 and 210 units. The target of 460 exceeds their combined output by 50.",
+    "trap": "Both lines contribute to the same dispatch.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table3-3",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "integer-extra-runtime",
+    "stem": "Parcel labelling\nLine | Units/hour | Shift min | Stopped min\nA | 240 | 60 | 10\nB | 180 | 80 | 10\nThe lines work independently at constant rates. The dispatch target is 460 units.\n\nOnly line B can run overtime. How many whole minutes of uninterrupted overtime must be scheduled to meet or exceed the target?",
+    "choices": [
+      "16 minutes",
+      "17 minutes",
+      "18 minutes",
+      "8 minutes"
+    ],
+    "answer": 1,
+    "explanation": "The shortfall is 50 units. B can finish 3 per minute, so the smallest sufficient whole-minute block is 17 minutes.",
+    "trap": "Round up when a partial last minute is needed.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-capacity-table3-4",
+    "track": "ucat",
+    "skill": "Throughput and capacity",
+    "family": "choose-downtime-investment",
+    "stem": "Parcel labelling\nLine | Units/hour | Shift min | Stopped min\nA | 240 | 60 | 10\nB | 180 | 80 | 10\nThe lines work independently at constant rates. The dispatch target is 460 units.\n\nA technician can prevent all stopped time on one line. How many more units would be gained by fixing A than by fixing B?",
+    "choices": [
+      "70",
+      "30",
+      "10",
+      "40"
+    ],
+    "answer": 2,
+    "explanation": "Recovering A's downtime gains 40 units. Recovering B's gains 30. The difference is 10.",
+    "trap": "Compare the recovered output, since the lines have different speeds.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table1-1",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "equalise-by-transfer",
+    "stem": "Poster stock\nSite | Red units | Blue units\nA | 48 | 46\nB | 32 | 59\n\nHow many red units must move from A to B so that the two sites have equal red stocks?",
+    "choices": [
+      "8",
+      "16",
+      "40",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "Moving one unit reduces the gap by two. The gap is 16, so 8 must move.",
+    "trap": "A transfer reduces one stock at the same time as it increases the other.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table1-2",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "add-to-target-ratio",
+    "stem": "Poster stock\nSite | Red units | Blue units\nA | 48 | 46\nB | 32 | 59\n\nOnly blue units may be added at A. How many must be added to make its red-to-blue ratio exactly 2:3?",
+    "choices": [
+      "72",
+      "2",
+      "26",
+      "118"
+    ],
+    "answer": 2,
+    "explanation": "With 48 red units, the target blue count is 72. Subtracting 46 gives 26.",
+    "trap": "The question asks for extra stock, not the final blue total.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table1-3",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "kit-limiting-stock",
+    "stem": "Poster stock\nSite | Red units | Blue units\nA | 48 | 46\nB | 32 | 59\n\nPooling both sites, how many complete packs of 2 red and 3 blue units can be assembled?",
+    "choices": [
+      "37",
+      "36",
+      "35",
+      "40"
+    ],
+    "answer": 2,
+    "explanation": "Red stock could fill 40 packs and blue stock could fill 35. Both colours are required, limiting output to 35 packs.",
+    "trap": "Total stock divided by five can hide a shortage of one colour.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table1-4",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "ratio-share",
+    "stem": "Poster stock\nSite | Red units | Blue units\nA | 48 | 46\nB | 32 | 59\n\nThe combined red stock is allocated to two partners in the ratio 2:3. How many red units does the first partner receive?",
+    "choices": [
+      "48",
+      "40",
+      "32",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "Together the sites have 80 red units. The first partner's two of five parts equal 32 units.",
+    "trap": "Use only the red column and divide according to both parts of the ratio.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table2-1",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "equalise-by-transfer",
+    "stem": "Enamel badge stock\nSite | Red units | Blue units\nA | 60 | 54\nB | 40 | 36\n\nHow many red units must move from A to B so that the two sites have equal red stocks?",
+    "choices": [
+      "10",
+      "20",
+      "50",
+      "30"
+    ],
+    "answer": 0,
+    "explanation": "Moving one unit reduces the gap by two. The gap is 20, so 10 must move.",
+    "trap": "A transfer reduces one stock at the same time as it increases the other.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table2-2",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "add-to-target-ratio",
+    "stem": "Enamel badge stock\nSite | Red units | Blue units\nA | 60 | 54\nB | 40 | 36\n\nOnly blue units may be added at A. How many must be added to make its red-to-blue ratio exactly 2:3?",
+    "choices": [
+      "90",
+      "6",
+      "36",
+      "144"
+    ],
+    "answer": 2,
+    "explanation": "With 60 red units, the target blue count is 90. Subtracting 54 gives 36.",
+    "trap": "The question asks for extra stock, not the final blue total.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table2-3",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "kit-limiting-stock",
+    "stem": "Enamel badge stock\nSite | Red units | Blue units\nA | 60 | 54\nB | 40 | 36\n\nPooling both sites, how many complete packs of 2 red and 3 blue units can be assembled?",
+    "choices": [
+      "31",
+      "30",
+      "50",
+      "38"
+    ],
+    "answer": 1,
+    "explanation": "Red stock could fill 50 packs and blue stock could fill 30. Both colours are required, limiting output to 30 packs.",
+    "trap": "Total stock divided by five can hide a shortage of one colour.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table2-4",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "ratio-share",
+    "stem": "Enamel badge stock\nSite | Red units | Blue units\nA | 60 | 54\nB | 40 | 36\n\nThe combined red stock is allocated to two partners in the ratio 2:3. How many red units does the first partner receive?",
+    "choices": [
+      "50",
+      "20",
+      "40",
+      "60"
+    ],
+    "answer": 2,
+    "explanation": "Together the sites have 100 red units. The first partner's two of five parts equal 40 units.",
+    "trap": "Use only the red column and divide according to both parts of the ratio.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table3-1",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "equalise-by-transfer",
+    "stem": "Ribbon stock (rolls)\nSite | Red units | Blue units\nA | 72 | 62\nB | 48 | 127\n\nHow many red units must move from A to B so that the two sites have equal red stocks?",
+    "choices": [
+      "24",
+      "60",
+      "12",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "Moving one unit reduces the gap by two. The gap is 24, so 12 must move.",
+    "trap": "A transfer reduces one stock at the same time as it increases the other.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table3-2",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "add-to-target-ratio",
+    "stem": "Ribbon stock (rolls)\nSite | Red units | Blue units\nA | 72 | 62\nB | 48 | 127\n\nOnly blue units may be added at A. How many must be added to make its red-to-blue ratio exactly 2:3?",
+    "choices": [
+      "108",
+      "170",
+      "10",
+      "46"
+    ],
+    "answer": 3,
+    "explanation": "With 72 red units, the target blue count is 108. Subtracting 62 gives 46.",
+    "trap": "The question asks for extra stock, not the final blue total.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table3-3",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "kit-limiting-stock",
+    "stem": "Ribbon stock (rolls)\nSite | Red units | Blue units\nA | 72 | 62\nB | 48 | 127\n\nPooling both sites, how many complete packs of 2 red and 3 blue units can be assembled?",
+    "choices": [
+      "60",
+      "59",
+      "61",
+      "63"
+    ],
+    "answer": 0,
+    "explanation": "Red stock could fill 60 packs and blue stock could fill 63. Both colours are required, limiting output to 60 packs.",
+    "trap": "Total stock divided by five can hide a shortage of one colour.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-ratio-table3-4",
+    "track": "ucat",
+    "skill": "Ratios and allocation",
+    "family": "ratio-share",
+    "stem": "Ribbon stock (rolls)\nSite | Red units | Blue units\nA | 72 | 62\nB | 48 | 127\n\nThe combined red stock is allocated to two partners in the ratio 2:3. How many red units does the first partner receive?",
+    "choices": [
+      "48",
+      "24",
+      "60",
+      "72"
+    ],
+    "answer": 0,
+    "explanation": "Together the sites have 120 red units. The first partner's two of five parts equal 48 units.",
+    "trap": "Use only the red column and divide according to both parts of the ratio.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table1-1",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "compare-plan-savings",
+    "stem": "Workshop bench hire\nPlan | Booking fee (£) | Per hour (£)\nA | 8 | 4\nB | 18 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nFor one 8-hour booking, how much money does plan B save compared with plan A?",
+    "choices": [
+      "£40.00",
+      "£6.00",
+      "£16.00",
+      "£34.00"
+    ],
+    "answer": 1,
+    "explanation": "Plan A costs £40.00. Plan B costs £34.00. Subtracting gives £6.00.",
+    "trap": "Include each plan's fixed fee.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table1-2",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "budget-after-fixed-fee",
+    "stem": "Workshop bench hire\nPlan | Booking fee (£) | Per hour (£)\nA | 8 | 4\nB | 18 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nWith a budget of £65.00, what is the greatest whole number of hours affordable in one plan A booking?",
+    "choices": [
+      "13",
+      "14",
+      "16",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "The hourly budget is £57.00. At £4.00 per hour it covers 14 whole hours.",
+    "trap": "The full next hour must fit inside the budget.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table1-3",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "separate-booking-fees",
+    "stem": "Workshop bench hire\nPlan | Booking fee (£) | Per hour (£)\nA | 8 | 4\nB | 18 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nTwo separate plan B bookings total 8 hours. What do the two bookings cost together?",
+    "choices": [
+      "£52.00",
+      "£68.00",
+      "£34.00",
+      "£16.00"
+    ],
+    "answer": 0,
+    "explanation": "Pay two booking fees totalling £36.00 plus £16.00 for the combined hours. Total £52.00.",
+    "trap": "The durations are already combined but the fees are charged twice.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table1-4",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "cap-variable-component",
+    "stem": "Workshop bench hire\nPlan | Booking fee (£) | Per hour (£)\nA | 8 | 4\nB | 18 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nUnder a promotion, only the hourly portion of plan A is capped at £30.00 per booking. What is charged for one 8-hour booking?",
+    "choices": [
+      "£40.00",
+      "£42.00",
+      "£30.00",
+      "£38.00"
+    ],
+    "answer": 3,
+    "explanation": "The hourly charge before the cap would be £32.00. Apply the £30.00 cap, then add the £8.00 fee, giving £38.00.",
+    "trap": "The fee remains payable on top of the capped hourly portion.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table2-1",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "compare-plan-savings",
+    "stem": "Camera hire\nPlan | Booking fee (£) | Per hour (£)\nA | 6 | 5\nB | 21 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nFor one 9-hour booking, how much money does plan B save compared with plan A?",
+    "choices": [
+      "£39.00",
+      "£12.00",
+      "£51.00",
+      "£27.00"
+    ],
+    "answer": 1,
+    "explanation": "Plan A costs £51.00. Plan B costs £39.00. Subtracting gives £12.00.",
+    "trap": "Include each plan's fixed fee.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table2-2",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "budget-after-fixed-fee",
+    "stem": "Camera hire\nPlan | Booking fee (£) | Per hour (£)\nA | 6 | 5\nB | 21 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nWith a budget of £78.00, what is the greatest whole number of hours affordable in one plan A booking?",
+    "choices": [
+      "28",
+      "14",
+      "15",
+      "13"
+    ],
+    "answer": 1,
+    "explanation": "The hourly budget is £72.00. At £5.00 per hour it covers 14 whole hours.",
+    "trap": "The full next hour must fit inside the budget.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table2-3",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "separate-booking-fees",
+    "stem": "Camera hire\nPlan | Booking fee (£) | Per hour (£)\nA | 6 | 5\nB | 21 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nTwo separate plan B bookings total 9 hours. What do the two bookings cost together?",
+    "choices": [
+      "£60.00",
+      "£18.00",
+      "£78.00",
+      "£39.00"
+    ],
+    "answer": 0,
+    "explanation": "Pay two booking fees totalling £42.00 plus £18.00 for the combined hours. Total £60.00.",
+    "trap": "The durations are already combined but the fees are charged twice.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table2-4",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "cap-variable-component",
+    "stem": "Camera hire\nPlan | Booking fee (£) | Per hour (£)\nA | 6 | 5\nB | 21 | 2\nEach separate booking incurs one fee. All durations are whole hours.\n\nUnder a promotion, only the hourly portion of plan A is capped at £35.00 per booking. What is charged for one 9-hour booking?",
+    "choices": [
+      "£35.00",
+      "£51.00",
+      "£41.00",
+      "£46.00"
+    ],
+    "answer": 2,
+    "explanation": "The hourly charge before the cap would be £45.00. Apply the £35.00 cap, then add the £6.00 fee, giving £41.00.",
+    "trap": "The fee remains payable on top of the capped hourly portion.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table3-1",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "compare-plan-savings",
+    "stem": "Recording booth hire\nPlan | Booking fee (£) | Per hour (£)\nA | 12 | 6\nB | 30 | 3\nEach separate booking incurs one fee. All durations are whole hours.\n\nFor one 10-hour booking, how much money does plan B save compared with plan A?",
+    "choices": [
+      "£12.00",
+      "£72.00",
+      "£30.00",
+      "£60.00"
+    ],
+    "answer": 0,
+    "explanation": "Plan A costs £72.00. Plan B costs £60.00. Subtracting gives £12.00.",
+    "trap": "Include each plan's fixed fee.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table3-2",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "budget-after-fixed-fee",
+    "stem": "Recording booth hire\nPlan | Booking fee (£) | Per hour (£)\nA | 12 | 6\nB | 30 | 3\nEach separate booking incurs one fee. All durations are whole hours.\n\nWith a budget of £89.00, what is the greatest whole number of hours affordable in one plan A booking?",
+    "choices": [
+      "12",
+      "14",
+      "11",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "The hourly budget is £77.00. At £6.00 per hour it covers 12 whole hours.",
+    "trap": "The full next hour must fit inside the budget.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table3-3",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "separate-booking-fees",
+    "stem": "Recording booth hire\nPlan | Booking fee (£) | Per hour (£)\nA | 12 | 6\nB | 30 | 3\nEach separate booking incurs one fee. All durations are whole hours.\n\nTwo separate plan B bookings total 10 hours. What do the two bookings cost together?",
+    "choices": [
+      "£90.00",
+      "£30.00",
+      "£120.00",
+      "£60.00"
+    ],
+    "answer": 0,
+    "explanation": "Pay two booking fees totalling £60.00 plus £30.00 for the combined hours. Total £90.00.",
+    "trap": "The durations are already combined but the fees are charged twice.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-tariffs-table3-4",
+    "track": "ucat",
+    "skill": "Costs and tariffs",
+    "family": "cap-variable-component",
+    "stem": "Recording booth hire\nPlan | Booking fee (£) | Per hour (£)\nA | 12 | 6\nB | 30 | 3\nEach separate booking incurs one fee. All durations are whole hours.\n\nUnder a promotion, only the hourly portion of plan A is capped at £45.00 per booking. What is charged for one 10-hour booking?",
+    "choices": [
+      "£63.00",
+      "£72.00",
+      "£45.00",
+      "£57.00"
+    ],
+    "answer": 3,
+    "explanation": "The hourly charge before the cap would be £60.00. Apply the £45.00 cap, then add the £12.00 fee, giving £57.00.",
+    "trap": "The fee remains payable on top of the capped hourly portion.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table1-1",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "minimum-trip-duration",
+    "stem": "Shuttle to Ferry Quay\nService | Leaves | Arrives\nA | 08:00 | 08:30\nB | 08:09 | 08:27\nC | 08:20 | 08:42\n\nHow many minutes does the fastest scheduled journey take?",
+    "choices": [
+      "30 minutes",
+      "18 minutes",
+      "22 minutes",
+      "42 minutes"
+    ],
+    "answer": 1,
+    "explanation": "The three journey times are 30, 18 and 22 minutes. The shortest is 18 minutes.",
+    "trap": "Earliest arrival and shortest journey are different comparisons.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table1-2",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "wait-for-eligible-service",
+    "stem": "Shuttle to Ferry Quay\nService | Leaves | Arrives\nA | 08:00 | 08:30\nB | 08:09 | 08:27\nC | 08:20 | 08:42\n\nA passenger is ready to board at 08:06. What is the shortest wait for a departure?",
+    "choices": [
+      "9 minutes",
+      "14 minutes",
+      "3 minutes",
+      "21 minutes"
+    ],
+    "answer": 2,
+    "explanation": "Service A has left. Service B leaves at 08:09, 3 minutes after the passenger is ready.",
+    "trap": "Waiting time ends at departure, not arrival.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table1-3",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "deadline-slack",
+    "stem": "Shuttle to Ferry Quay\nService | Leaves | Arrives\nA | 08:00 | 08:30\nB | 08:09 | 08:27\nC | 08:20 | 08:42\n\nA meeting starts at 08:45 at the arrival stop. If service C departs on schedule, what is the maximum delay in its arrival that still allows a passenger to reach the meeting on time?",
+    "choices": [
+      "25 minutes",
+      "18 minutes",
+      "22 minutes",
+      "3 minutes"
+    ],
+    "answer": 3,
+    "explanation": "Service C is due at 08:42. There are 3 minutes until the meeting at 08:45.",
+    "trap": "Use the scheduled arrival of the named service.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table1-4",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "earliest-revised-arrival",
+    "stem": "Shuttle to Ferry Quay\nService | Leaves | Arrives\nA | 08:00 | 08:30\nB | 08:09 | 08:27\nC | 08:20 | 08:42\n\nHeavy traffic delays service A's arrival by 15 minutes. All departures and the other arrivals stay on time. A passenger can board any service. What is the earliest arrival now possible?",
+    "choices": [
+      "08:30",
+      "08:45",
+      "08:27",
+      "08:42"
+    ],
+    "answer": 2,
+    "explanation": "The revised arrivals are 08:45, 08:27 and 08:42. Earliest is 08:27.",
+    "trap": "Update only the affected arrival and compare all three.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table2-1",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "minimum-trip-duration",
+    "stem": "Rail link to Market Hall\nService | Leaves | Arrives\nA | 09:20 | 09:57\nB | 09:35 | 10:11\nC | 09:44 | 10:06\n\nHow many minutes does the fastest scheduled journey take?",
+    "choices": [
+      "36 minutes",
+      "46 minutes",
+      "37 minutes",
+      "22 minutes"
+    ],
+    "answer": 3,
+    "explanation": "The three journey times are 37, 36 and 22 minutes. The shortest is 22 minutes.",
+    "trap": "Earliest arrival and shortest journey are different comparisons.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table2-2",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "wait-for-eligible-service",
+    "stem": "Rail link to Market Hall\nService | Leaves | Arrives\nA | 09:20 | 09:57\nB | 09:35 | 10:11\nC | 09:44 | 10:06\n\nA passenger is ready to board at 09:32. What is the shortest wait for a departure?",
+    "choices": [
+      "12 minutes",
+      "15 minutes",
+      "39 minutes",
+      "3 minutes"
+    ],
+    "answer": 3,
+    "explanation": "Service A has left. Service B leaves at 09:35, 3 minutes after the passenger is ready.",
+    "trap": "Waiting time ends at departure, not arrival.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table2-3",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "deadline-slack",
+    "stem": "Rail link to Market Hall\nService | Leaves | Arrives\nA | 09:20 | 09:57\nB | 09:35 | 10:11\nC | 09:44 | 10:06\n\nA meeting starts at 10:17 at the arrival stop. If service C departs on schedule, what is the maximum delay in its arrival that still allows a passenger to reach the meeting on time?",
+    "choices": [
+      "6 minutes",
+      "22 minutes",
+      "33 minutes",
+      "11 minutes"
+    ],
+    "answer": 3,
+    "explanation": "Service C is due at 10:06. There are 11 minutes until the meeting at 10:17.",
+    "trap": "Use the scheduled arrival of the named service.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table2-4",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "earliest-revised-arrival",
+    "stem": "Rail link to Market Hall\nService | Leaves | Arrives\nA | 09:20 | 09:57\nB | 09:35 | 10:11\nC | 09:44 | 10:06\n\nHeavy traffic delays service A's arrival by 15 minutes. All departures and the other arrivals stay on time. A passenger can board any service. What is the earliest arrival now possible?",
+    "choices": [
+      "10:12",
+      "09:57",
+      "10:06",
+      "10:21"
+    ],
+    "answer": 2,
+    "explanation": "The revised arrivals are 10:12, 10:11 and 10:06. Earliest is 10:06.",
+    "trap": "Update only the affected arrival and compare all three.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table3-1",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "minimum-trip-duration",
+    "stem": "Coach to the fair\nService | Leaves | Arrives\nA | 11:00 | 11:15\nB | 11:11 | 11:36\nC | 11:26 | 11:50\n\nHow many minutes does the fastest scheduled journey take?",
+    "choices": [
+      "15 minutes",
+      "25 minutes",
+      "50 minutes",
+      "24 minutes"
+    ],
+    "answer": 0,
+    "explanation": "The three journey times are 15, 25 and 24 minutes. The shortest is 15 minutes.",
+    "trap": "Earliest arrival and shortest journey are different comparisons.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table3-2",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "wait-for-eligible-service",
+    "stem": "Coach to the fair\nService | Leaves | Arrives\nA | 11:00 | 11:15\nB | 11:11 | 11:36\nC | 11:26 | 11:50\n\nA passenger is ready to board at 11:08. What is the shortest wait for a departure?",
+    "choices": [
+      "18 minutes",
+      "28 minutes",
+      "3 minutes",
+      "11 minutes"
+    ],
+    "answer": 2,
+    "explanation": "Service A has left. Service B leaves at 11:11, 3 minutes after the passenger is ready.",
+    "trap": "Waiting time ends at departure, not arrival.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table3-3",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "deadline-slack",
+    "stem": "Coach to the fair\nService | Leaves | Arrives\nA | 11:00 | 11:15\nB | 11:11 | 11:36\nC | 11:26 | 11:50\n\nA meeting starts at 12:05 at the arrival stop. If service C departs on schedule, what is the maximum delay in its arrival that still allows a passenger to reach the meeting on time?",
+    "choices": [
+      "24 minutes",
+      "15 minutes",
+      "39 minutes",
+      "29 minutes"
+    ],
+    "answer": 1,
+    "explanation": "Service C is due at 11:50. There are 15 minutes until the meeting at 12:05.",
+    "trap": "Use the scheduled arrival of the named service.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-schedules-table3-4",
+    "track": "ucat",
+    "skill": "Timetables and elapsed time",
+    "family": "earliest-revised-arrival",
+    "stem": "Coach to the fair\nService | Leaves | Arrives\nA | 11:00 | 11:15\nB | 11:11 | 11:36\nC | 11:26 | 11:50\n\nHeavy traffic delays service A's arrival by 15 minutes. All departures and the other arrivals stay on time. A passenger can board any service. What is the earliest arrival now possible?",
+    "choices": [
+      "11:50",
+      "11:45",
+      "11:15",
+      "11:30"
+    ],
+    "answer": 3,
+    "explanation": "The revised arrivals are 11:30, 11:36 and 11:50. Earliest is 11:30.",
+    "trap": "Update only the affected arrival and compare all three.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table1-1",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "weighted-mean",
+    "stem": "Cycle repair waits\nWait in minutes | Visitors\n4 | 4\n8 | 6\n12 | 7\n20 | 3\nEach visitor appears in exactly one row.\n\nWhat was the mean wait across all visitors, in minutes? Round to one decimal place if needed.",
+    "choices": [
+      "11 minutes",
+      "10.4 minutes",
+      "44 minutes",
+      "12 minutes"
+    ],
+    "answer": 1,
+    "explanation": "Multiplying each wait by its frequency gives 208 visitor-minutes. Divide by 20 visitors for a mean of 10.4 minutes.",
+    "trap": "The rows represent different numbers of visitors.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table1-2",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "conditional-frequency-share",
+    "stem": "Cycle repair waits\nWait in minutes | Visitors\n4 | 4\n8 | 6\n12 | 7\n20 | 3\nEach visitor appears in exactly one row.\n\nAmong visitors who waited at least 8 minutes, what percentage waited exactly 20 minutes? Round to one decimal place if needed.",
+    "choices": [
+      "30%",
+      "62.5%",
+      "18.8%",
+      "15%"
+    ],
+    "answer": 2,
+    "explanation": "Of the 16 eligible visitors, 3 had the longest listed wait. Their share is 18.8%.",
+    "trap": "The denominator is the eligible visitors only.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table1-3",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "compensate-excess-time",
+    "stem": "Cycle repair waits\nWait in minutes | Visitors\n4 | 4\n8 | 6\n12 | 7\n20 | 3\nEach visitor appears in exactly one row.\n\nA centre offers £2 for each minute of waiting beyond 12 minutes per visitor. What is the total compensation for the group?",
+    "choices": [
+      "£48.00",
+      "£120.00",
+      "£24.00",
+      "£6.00"
+    ],
+    "answer": 0,
+    "explanation": "Only the 3 visitors in the last row exceed the threshold. Each has 8 excess minutes, yielding £48.00 in total.",
+    "trap": "Pay for excess minutes, not the full wait.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table1-4",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "fixed-capacity-quota",
+    "stem": "Cycle repair waits\nWait in minutes | Visitors\n4 | 4\n8 | 6\n12 | 7\n20 | 3\nEach visitor appears in exactly one row.\n\nFor this group the centre wanted at least 75% of visitors to wait no more than 8 minutes. How many visitors with longer waits would have needed a shorter wait to meet the target?",
+    "choices": [
+      "15",
+      "6",
+      "10",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "The target is 15 visitors within the limit. The first two rows account for 10, leaving 5 who would need shorter waits.",
+    "trap": "The group size stays unchanged when a wait is shortened.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table2-1",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "weighted-mean",
+    "stem": "Tool hire waits\nWait in minutes | Visitors\n2 | 3\n6 | 8\n10 | 6\n18 | 3\nEach visitor appears in exactly one row.\n\nWhat was the mean wait across all visitors, in minutes? Round to one decimal place if needed.",
+    "choices": [
+      "8.4 minutes",
+      "36 minutes",
+      "10 minutes",
+      "9 minutes"
+    ],
+    "answer": 0,
+    "explanation": "Multiplying each wait by its frequency gives 168 visitor-minutes. Divide by 20 visitors for a mean of 8.4 minutes.",
+    "trap": "The rows represent different numbers of visitors.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table2-2",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "conditional-frequency-share",
+    "stem": "Tool hire waits\nWait in minutes | Visitors\n2 | 3\n6 | 8\n10 | 6\n18 | 3\nEach visitor appears in exactly one row.\n\nAmong visitors who waited at least 6 minutes, what percentage waited exactly 18 minutes? Round to one decimal place if needed.",
+    "choices": [
+      "15%",
+      "52.9%",
+      "33.3%",
+      "17.6%"
+    ],
+    "answer": 3,
+    "explanation": "Of the 17 eligible visitors, 3 had the longest listed wait. Their share is 17.6%.",
+    "trap": "The denominator is the eligible visitors only.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table2-3",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "compensate-excess-time",
+    "stem": "Tool hire waits\nWait in minutes | Visitors\n2 | 3\n6 | 8\n10 | 6\n18 | 3\nEach visitor appears in exactly one row.\n\nA centre offers £2 for each minute of waiting beyond 10 minutes per visitor. What is the total compensation for the group?",
+    "choices": [
+      "£6.00",
+      "£24.00",
+      "£108.00",
+      "£48.00"
+    ],
+    "answer": 3,
+    "explanation": "Only the 3 visitors in the last row exceed the threshold. Each has 8 excess minutes, yielding £48.00 in total.",
+    "trap": "Pay for excess minutes, not the full wait.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table2-4",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "fixed-capacity-quota",
+    "stem": "Tool hire waits\nWait in minutes | Visitors\n2 | 3\n6 | 8\n10 | 6\n18 | 3\nEach visitor appears in exactly one row.\n\nFor this group the centre wanted at least 75% of visitors to wait no more than 6 minutes. How many visitors with longer waits would have needed a shorter wait to meet the target?",
+    "choices": [
+      "9",
+      "15",
+      "11",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "The target is 15 visitors within the limit. The first two rows account for 11, leaving 4 who would need shorter waits.",
+    "trap": "The group size stays unchanged when a wait is shortened.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table3-1",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "weighted-mean",
+    "stem": "Print collection waits\nWait in minutes | Visitors\n3 | 6\n7 | 4\n11 | 5\n19 | 5\nEach visitor appears in exactly one row.\n\nWhat was the mean wait across all visitors, in minutes? Round to one decimal place if needed.",
+    "choices": [
+      "10 minutes",
+      "11 minutes",
+      "9.8 minutes",
+      "40 minutes"
+    ],
+    "answer": 2,
+    "explanation": "Multiplying each wait by its frequency gives 196 visitor-minutes. Divide by 20 visitors for a mean of 9.8 minutes.",
+    "trap": "The rows represent different numbers of visitors.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table3-2",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "conditional-frequency-share",
+    "stem": "Print collection waits\nWait in minutes | Visitors\n3 | 6\n7 | 4\n11 | 5\n19 | 5\nEach visitor appears in exactly one row.\n\nAmong visitors who waited at least 7 minutes, what percentage waited exactly 19 minutes? Round to one decimal place if needed.",
+    "choices": [
+      "50%",
+      "25%",
+      "71.4%",
+      "35.7%"
+    ],
+    "answer": 3,
+    "explanation": "Of the 14 eligible visitors, 5 had the longest listed wait. Their share is 35.7%.",
+    "trap": "The denominator is the eligible visitors only.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table3-3",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "compensate-excess-time",
+    "stem": "Print collection waits\nWait in minutes | Visitors\n3 | 6\n7 | 4\n11 | 5\n19 | 5\nEach visitor appears in exactly one row.\n\nA centre offers £2 for each minute of waiting beyond 11 minutes per visitor. What is the total compensation for the group?",
+    "choices": [
+      "£190.00",
+      "£10.00",
+      "£80.00",
+      "£40.00"
+    ],
+    "answer": 2,
+    "explanation": "Only the 5 visitors in the last row exceed the threshold. Each has 8 excess minutes, yielding £80.00 in total.",
+    "trap": "Pay for excess minutes, not the full wait.",
+    "seconds": 50
+  },
+  {
+    "id": "ucat-grouped-table3-4",
+    "track": "ucat",
+    "skill": "Interpreting grouped data",
+    "family": "fixed-capacity-quota",
+    "stem": "Print collection waits\nWait in minutes | Visitors\n3 | 6\n7 | 4\n11 | 5\n19 | 5\nEach visitor appears in exactly one row.\n\nFor this group the centre wanted at least 75% of visitors to wait no more than 7 minutes. How many visitors with longer waits would have needed a shorter wait to meet the target?",
+    "choices": [
+      "6",
+      "5",
+      "10",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "The target is 15 visitors within the limit. The first two rows account for 10, leaving 5 who would need shorter waits.",
+    "trap": "The group size stays unchanged when a wait is shortened.",
+    "seconds": 50
+  }
+]
