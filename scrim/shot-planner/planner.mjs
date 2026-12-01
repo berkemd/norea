@@ -5,7 +5,7 @@ import {
   FIELDS,
   LABELS,
 } from "./model.mjs";
-import { createLocale } from "./locale.mjs?v=3";
+import { createLocale } from "./locale.mjs?v=4";
 const {
   t,
   cards,
@@ -28,6 +28,38 @@ const fieldError = document.createElement("p");
 fieldError.id = "field-error";
 fieldError.className = "hint";
 const invalidControls = new Map();
+
+function planChanged() {
+  revision++;
+  const manual = $("manual-copy");
+  if (manual) {
+    manual.remove();
+    status("");
+  }
+}
+
+function showManualCopy(text, focusOnOpen) {
+  $("manual-copy")?.remove();
+  const label = document.createElement("label");
+  label.id = "manual-copy";
+  label.className = "no-print";
+  label.textContent = t("Checklist text for copying");
+  const field = document.createElement("textarea");
+  field.readOnly = true;
+  field.rows = 5;
+  field.value = text;
+  label.append(field);
+  $("copy").closest(".actions").after(label);
+  if (focusOnOpen) {
+    field.focus();
+    field.select();
+  }
+  status(
+    t(
+      "Automatic copy is unavailable. Use your device’s Copy command in the checklist text field.",
+    ),
+  );
+}
 
 function clearFieldError() {
   for (const [control, description] of invalidControls) {
@@ -151,7 +183,7 @@ function render() {
       plan.completed = check.checked
         ? [...plan.completed, c.id]
         : plan.completed.filter((x) => x !== c.id);
-      revision++;
+      planChanged();
       if (dismissStaleImport()) status(reselectFileMessage(), true);
       showBatchConfirmation(false);
       progress();
@@ -165,7 +197,7 @@ function accept(p, message) {
   pending = null;
   $("import-preview").hidden = true;
   plan = p;
-  revision++;
+  planChanged();
   render();
   status(message);
   $("plan-heading").focus();
@@ -313,7 +345,7 @@ $("cancel-import").addEventListener("click", () => {
 });
 $("planner").addEventListener("input", (event) => {
   if (invalidControls.has(event.target)) clearFieldError();
-  revision++;
+  planChanged();
   if (dismissStaleImport()) {
     status(reselectFileMessage(), true);
     return;
@@ -393,13 +425,16 @@ $("copy").addEventListener("click", async () => {
     status(t(error.message), true);
     return;
   }
+  const text = summary(plan);
+  const focusAtRequest = document.activeElement;
   try {
-    await navigator.clipboard.writeText(summary(plan));
+    await navigator.clipboard.writeText(text);
     if (attempt !== feedbackSequence || planRevision !== revision) return;
+    $("manual-copy")?.remove();
     status(t("Checklist copied. Paste it into your own notes or message."));
   } catch {
     if (attempt !== feedbackSequence || planRevision !== revision) return;
-    status(t("Copy failed. Export the file or print your plan instead."), true);
+    showManualCopy(text, document.activeElement === focusAtRequest);
   }
 });
 $("print").addEventListener("click", () => {
@@ -427,7 +462,7 @@ $("clear-batch-marks").addEventListener("click", () => {
   if ($("new-batch-confirmation").hidden || !plan?.completed.length) return;
   showBatchConfirmation(false);
   plan.completed = [];
-  revision++;
+  planChanged();
   render();
   $("plan-heading").focus();
   const cleared = t(

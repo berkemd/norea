@@ -169,6 +169,9 @@ const TR = {
     "İndirme hazırlandı. JSON dosyasını sonraki çekim için referans fotoğrafınla sakla.",
   "Checklist copied. Paste it into your own notes or message.":
     "Liste kopyalandı. Kendi notlarına veya mesajına yapıştır.",
+  "Checklist text for copying": "Kopyalanacak çekim listesi",
+  "Automatic copy is unavailable. Use your device’s Copy command in the checklist text field.":
+    "Otomatik kopyalama kullanılamıyor. Çekim listesi metin alanında cihazının Kopyala komutunu kullan.",
   "Copy failed. Export the file or print your plan instead.":
     "Kopyalanamadı. Bunun yerine dosyayı indir veya planı yazdır.",
   "Completion marks cleared. The shot list and setup are unchanged.":
