@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A four-step household preparation worksheet you can save and use offline."
+    />
+    <title>Liman · Household preparation / Aile hazırlığı</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #152e3a;
+        --ocean: #165969;
+        --line: #b8cbd1;
+        --paper: #f8fbfa;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1rem/1.55 "Atkinson Hyperlegible Next",
+          system-ui,
+          sans-serif;
+      }
+      .wrap {
+        max-width: 840px;
+        margin: auto;
+        padding: 0 clamp(15px, 5vw, 50px);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 72px;
+        border-bottom: 1px solid var(--line);
+      }
+      header strong {
+        font:
+          600 1.6rem Georgia,
+          serif;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font:
+          500 clamp(2.7rem, 7vw, 4.7rem) / 1.03 Georgia,
+          serif;
+        letter-spacing: -0.04em;
+        max-width: 16ch;
+      }
+      h2 {
+        font:
+          500 1.55rem/1.25 Georgia,
+          serif;
+      }
+      .intro {
+        padding: 36px 0 24px;
+      }
+      .intro p,
+      .foot p {
+        margin-top: 10px;
+        max-width: 65ch;
+      }
+      fieldset {
+        border: 0;
+        margin: 0;
+        padding: 0;
+      }
+      .languages {
+        display: flex;
+        gap: 5px;
+      }
+      .languages label {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 44px;
+        padding: 0 5px;
+      }
+      .languages legend {
+        position: absolute;
+        clip-path: inset(50%);
+        height: 1px;
+        width: 1px;
+        overflow: hidden;
+      }
+      input {
+        accent-color: var(--ocean);
+      }
+      input:focus-visible,
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #994300;
+        outline-offset: 2px;
+      }
+      .tr {
+        display: none;
+      }
+      body:has(#lang-tr:checked) .tr {
+        display: inline;
+      }
+      body:has(#lang-tr:checked) .en {
+        display: none;
+      }
+      .task {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 17px 15px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin: 0 0 10px;
+        background: white;
+        cursor: pointer;
+      }
+      .task:has(input:checked) {
+        background: #e6f0ed;
+        border-color: var(--ocean);
+      }
+      .task input {
+        width: 21px;
+        height: 21px;
+        flex-shrink: 0;
+        margin-top: 4px;
+      }
+      .task strong {
+        font-size: 1.13rem;
+      }
+      .detail {
+        margin-top: 4px;
+        display: block;
+        color: #395260;
+      }
+      .progress {
+        position: relative;
+        min-height: 1em;
+        background: #dae7e9;
+        height: 7px;
+        border-radius: 4px;
+        margin: 5px 0 14px;
+        overflow: hidden;
+      }
+      .progress::after {
+        content: "";
+        display: block;
+        background: var(--ocean);
+        height: 100%;
+        width: 0;
+      }
+      form:has(.task input:checked) .progress::after {
+        width: 25%;
+      }
+      form:has(.task:has(:checked) ~ .task:has(:checked)) .progress::after {
+        width: 50%;
+      }
+      form:has(.task:has(:checked) ~ .task:has(:checked) ~ .task:has(:checked))
+        .progress::after {
+        width: 75%;
+      }
+      form:has(
+          .task:has(:checked)
+            ~ .task:has(:checked)
+            ~ .task:has(:checked)
+            ~ .task:has(:checked)
+        )
+        .progress::after {
+        width: 100%;
+      }
+      .complete {
+        display: none;
+        color: var(--ocean);
+        font-weight: 650;
+      }
+      form:has(#c1:checked):has(#c2:checked):has(#c3:checked):has(#c4:checked)
+        .complete {
+        display: block;
+      }
+      button,
+      a {
+        font: inherit;
+        color: var(--ocean);
+      }
+      button,
+      .download {
+        display: inline-flex;
+        min-height: 44px;
+        align-items: center;
+        padding: 6px 13px;
+        border: 1px solid var(--ocean);
+        border-radius: 7px;
+        background: white;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 12px 0 20px;
+      }
+      .foot {
+        padding: 20px 0 35px;
+        border-top: 1px solid var(--line);
+        font-size: 0.92rem;
+      }
+      .scope {
+        font-weight: 600;
+      }
+      @media print {
+        header {
+          min-height: 0;
+        }
+        .languages,
+        .controls {
+          display: none;
+        }
+        .wrap {
+          max-width: 100%;
+          padding: 0;
+        }
+        .task {
+          break-inside: avoid;
+        }
+        .intro {
+          padding: 12px 0;
+        }
+        .foot {
+          padding-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <strong>Liman</strong>
+        <fieldset class="languages">
+          <legend>Language / Dil</legend>
+          <label
+            ><input
+              name="lang"
+              type="radio"
+              id="lang-en"
+              checked
+            />English</label
+          ><label lang="tr"
+            ><input name="lang" type="radio" id="lang-tr" />Türkçe</label
+          >
+        </fieldset>
+      </header>
+      <main>
+        <section class="intro">
+          <h1>
+            <span class="en" lang="en">A household practice run</span
+            ><span class="tr" lang="tr">Aile hazırlık provası</span>
+          </h1>
+          <p>
+            <span class="en" lang="en"
+              >Bring your household together for four short checks. Keep
+              addresses, phone numbers and meeting-place names on your own paper
+              list.</span
+            ><span class="tr" lang="tr"
+              >Dört kısa kontrol için bir araya gelin. Adresleri, telefon
+              numaralarını ve buluşma yerlerinin adlarını kendi kâğıt listenizde
+              tutun.</span
+            >
+          </p>
+        </section>
+        <form autocomplete="off">
+          <div class="progress" aria-hidden="true"></div>
+          <label class="task"
+            ><input type="checkbox" id="c1" /><span
+              ><strong
+                ><span class="en" lang="en">Choose a first meeting place</span
+                ><span class="tr" lang="tr"
+                  >İlk buluşma yerini seçin</span
+                ></strong
+              ><span class="detail"
+                ><span class="en" lang="en"
+                  >Agree on a place you all know for meeting after leaving home.
+                  Each person can point it out on a paper sketch.</span
+                ><span class="tr" lang="tr"
+                  >Evden ayrıldıktan sonra buluşmak için herkesin bildiği bir
+                  yer seçin. Herkes bu yeri kâğıda çizilmiş bir krokide
+                  gösterebilir.</span
+                ></span
+              ></span
+            ></label
+          ><label class="task"
+            ><input type="checkbox" id="c2" /><span
+              ><strong
+                ><span class="en" lang="en">Choose a backup place</span
+                ><span class="tr" lang="tr">Yedek bir yer seçin</span></strong
+              ><span class="detail"
+                ><span class="en" lang="en"
+                  >Agree where to meet if you cannot return to your
+                  neighbourhood. Compare everyone’s answer before ticking this
+                  box.</span
+                ><span class="tr" lang="tr"
+                  >Mahallenize dönemediğinizde nerede buluşacağınızı belirleyin.
+                  İşaretlemeden önce herkesin yanıtını karşılaştırın.</span
+                ></span
+              ></span
+            ></label
+          ><label class="task"
+            ><input type="checkbox" id="c3" /><span
+              ><strong
+                ><span class="en" lang="en">Find the paper contact list</span
+                ><span class="tr" lang="tr"
+                  >Kâğıt iletişim listesini bulun</span
+                ></strong
+              ><span class="detail"
+                ><span class="en" lang="en"
+                  >Find your household’s paper list and agree where to keep it.
+                  Check the details privately with the people involved.</span
+                ><span class="tr" lang="tr"
+                  >Evinizdeki kâğıt listeyi bulun ve nerede duracağını
+                  kararlaştırın. Bilgileri ilgili kişilerle kendi aranızda
+                  kontrol edin.</span
+                ></span
+              ></span
+            ></label
+          ><label class="task"
+            ><input type="checkbox" id="c4" /><span
+              ><strong
+                ><span class="en" lang="en">Read back a practice card</span
+                ><span class="tr" lang="tr"
+                  >Bir deneme kartını sesli kontrol edin</span
+                ></strong
+              ><span class="detail"
+                ><span class="en" lang="en"
+                  >Write PRACTICE and a time on a piece of paper. Hand it to
+                  someone nearby and ask them to read the time back.</span
+                ><span class="tr" lang="tr"
+                  >Bir kâğıda DENEME ve bir saat yazın. Yanınızdaki kişiye verin
+                  ve saati size söylemesini isteyin.</span
+                ></span
+              ></span
+            ></label
+          >
+          <p role="status" class="complete">
+            <span class="en" lang="en"
+              >You have checked all four items for this practice run.</span
+            ><span class="tr" lang="tr"
+              >Bu prova için dört maddeyi de işaretlediniz.</span
+            >
+          </p>
+          <div class="controls">
+            <button type="reset">
+              <span class="en" lang="en">Clear checks</span
+              ><span class="tr" lang="tr">İşaretleri temizle</span></button
+            ><a
+              class="download"
+              href="index.html"
+              download="Liman-preparation.html"
+              ><span class="en" lang="en">Download blank offline worksheet</span
+              ><span class="tr" lang="tr"
+                >Boş çevrimdışı çalışma sayfasını indir</span
+              ></a
+            >
+          </div>
+        </form>
+      </main>
+      <footer class="foot">
+        <h2>
+          <span class="en" lang="en">Keep the plan at home</span
+          ><span class="tr" lang="tr">Planı evde saklayın</span>
+        </h2>
+        <p>
+          <span class="en" lang="en"
+            >Use the browser’s Print command for a paper copy. The downloaded
+            page starts blank. Marks stay in the open page and the tool records
+            no location or contact details.</span
+          ><span class="tr" lang="tr"
+            >Kâğıt kopya için tarayıcının Yazdır komutunu kullanın. İndirilen
+            sayfa boş başlar. İşaretler açık sayfada kalır. Araç konum veya
+            iletişim bilgisi kaydetmez.</span
+          >
+        </p>
+        <p class="scope">
+          <span class="en" lang="en"
+            >This is a practice checklist. To request urgent assistance, use the
+            local emergency service directly.</span
+          ><span class="tr" lang="tr"
+            >Bu bir prova listesidir. Acil yardım istemek için bulunduğunuz
+            yerdeki acil yardım servisine doğrudan ulaşın.</span
+          >
+        </p>
+        <p>
+          <span class="en" lang="en"
+            >Meeting-place planning reference: FEMA / Ready.gov, United States,
+            Family Communication Plan for Kids.</span
+          ><span class="tr" lang="tr"
+            >Buluşma yeri planlaması kaynağı: FEMA / Ready.gov, ABD, Family
+            Communication Plan for Kids.</span
+          >
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
