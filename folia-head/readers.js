@@ -183,7 +183,7 @@ globalThis.openReaders = function (sliceImages, volumeAssets) {
         display(true);
       };
       display(true);
-    
+
 (() => {
   const t = {
     tr: {
