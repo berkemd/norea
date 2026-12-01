@@ -281,6 +281,33 @@
           margin-bottom: 7px;
         }
       }
+      #project-estimate label {
+        margin: 1rem 0;
+      }
+      #project-estimate table {
+        width: 100%;
+        max-width: 42rem;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      #project-estimate th,
+      #project-estimate td {
+        border-bottom: 1px solid var(--line);
+        padding: 0.6rem 0.4rem;
+        text-align: start;
+      }
+      #project-estimate tbody th {
+        font-weight: 550;
+      }
+      #project-estimate .with {
+        display: none;
+      }
+      #project-estimate:has(#include-calibration:checked) .with {
+        display: inline;
+      }
+      #project-estimate:has(#include-calibration:checked) .without {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -415,6 +442,48 @@
           </div>
           <button type="reset">Reset observations</button>
         </form>
+      </section>
+      <section id="project-estimate" aria-labelledby="estimate-heading">
+        <h2 id="estimate-heading">Plan the tray print</h2>
+        <p>
+          Find the clearance that slid smoothly on your coupon. Each estimate
+          covers one tray and two dividers printed as separate jobs.
+        </p>
+        <label
+          ><input id="include-calibration" type="checkbox" />Include the
+          calibration coupon and key</label
+        >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Clearance per side</th>
+              <th scope="col">Printer time and PLA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Snug · 0.15 mm</th>
+              <td>
+                <span class="without">3 h 0 min 33 s · 34.96 g</span
+                ><span class="with">3 h 46 min 45 s · 43.76 g</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Standard · 0.25 mm</th>
+              <td>
+                <span class="without">2 h 59 min 50 s · 34.84 g</span
+                ><span class="with">3 h 46 min 2 s · 43.64 g</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Loose · 0.35 mm</th>
+              <td>
+                <span class="without">3 h 0 min 24 s · 34.73 g</span
+                ><span class="with">3 h 46 min 36 s · 43.53 g</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
       <section>
         <h2>Reference printer profile</h2>

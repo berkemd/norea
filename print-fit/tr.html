@@ -281,6 +281,33 @@
           margin-bottom: 7px;
         }
       }
+      #project-estimate label {
+        margin: 1rem 0;
+      }
+      #project-estimate table {
+        width: 100%;
+        max-width: 42rem;
+        border-collapse: collapse;
+        font-variant-numeric: tabular-nums;
+      }
+      #project-estimate th,
+      #project-estimate td {
+        border-bottom: 1px solid var(--line);
+        padding: 0.6rem 0.4rem;
+        text-align: start;
+      }
+      #project-estimate tbody th {
+        font-weight: 550;
+      }
+      #project-estimate .with {
+        display: none;
+      }
+      #project-estimate:has(#include-calibration:checked) .with {
+        display: inline;
+      }
+      #project-estimate:has(#include-calibration:checked) .without {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -410,6 +437,48 @@
           </div>
           <button type="reset">Gözlemleri temizle</button>
         </form>
+      </section>
+      <section id="project-estimate" aria-labelledby="estimate-heading">
+        <h2 id="estimate-heading">Tepsi için baskı planı</h2>
+        <p>
+          Kuponda rahat kayan yuvayı tabloda bulun. Tahmin, seçtiğiniz tepsi ve
+          iki ayırıcının ayrı ayrı basılacağı varsayımıyla hesaplanır.
+        </p>
+        <label
+          ><input id="include-calibration" type="checkbox" />Kalibrasyon kuponu
+          ve anahtarını ekle</label
+        >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Yüz başına tolerans</th>
+              <th scope="col">Yazıcı süresi ve PLA</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Sıkı · 0,15 mm</th>
+              <td>
+                <span class="without">3 sa 0 dk 33 sn · 34,96 g</span
+                ><span class="with">3 sa 46 dk 45 sn · 43,76 g</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Standart · 0,25 mm</th>
+              <td>
+                <span class="without">2 sa 59 dk 50 sn · 34,84 g</span
+                ><span class="with">3 sa 46 dk 2 sn · 43,64 g</span>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Gevşek · 0,35 mm</th>
+              <td>
+                <span class="without">3 sa 0 dk 24 sn · 34,73 g</span
+                ><span class="with">3 sa 46 dk 36 sn · 43,53 g</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </section>
       <section>
         <h2>Referans yazıcı profili</h2>
