@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ara · A small activity plan</title>
+    <meta
+      name="description"
+      content="Pick a small action, choose when to try it and keep a plan only if you wish."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #272d25;
+        --green: #305741;
+        --paper: #fbfaf4;
+        --line: #ccd1c1;
+        --warm: #e7e9da;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          1rem/1.55 "Atkinson Hyperlegible Next",
+          system-ui,
+          sans-serif;
+      }
+      header,
+      main,
+      footer {
+        max-width: 940px;
+        padding: 0 clamp(16px, 5vw, 48px);
+        margin: auto;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        min-height: 68px;
+      }
+      .brand {
+        font:
+          italic 2.2rem Georgia,
+          serif;
+        color: var(--green);
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: "Iowan Old Style", Georgia, serif;
+        font-weight: 500;
+        line-height: 1.12;
+      }
+      h1 {
+        font-size: clamp(2.6rem, 6vw, 4.4rem);
+        letter-spacing: -0.035em;
+        max-width: 13ch;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2.25rem);
+      }
+      p {
+        max-width: 62ch;
+        margin-top: 0.6rem;
+      }
+      .intro {
+        padding: 35px 0 25px;
+      }
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        gap: clamp(18px, 4vw, 38px);
+        align-items: start;
+      }
+      .card {
+        padding: clamp(16px, 3vw, 26px);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fffef9;
+      }
+      .plan {
+        background: var(--warm);
+        min-height: 180px;
+      }
+      .history {
+        border-block: 1px solid var(--line);
+        padding: 22px 0;
+        margin: 26px 0 12px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 0.8em 0 0;
+      }
+      label {
+        display: block;
+        margin: 11px 0 3px;
+        font-weight: 600;
+      }
+      select,
+      button {
+        font: inherit;
+        min-height: 44px;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid #778674;
+        color: inherit;
+        border-radius: 7px;
+        background: #fffefa;
+      }
+      select {
+        width: 100%;
+      }
+      button {
+        cursor: pointer;
+      }
+      button.primary {
+        color: white;
+        background: var(--green);
+        border-color: var(--green);
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #984a2f;
+        outline-offset: 2px;
+      }
+      .meta {
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        margin: 12px 0 0;
+      }
+      .sub,
+      footer {
+        font-size: 0.92rem;
+        color: #475446;
+      }
+      .savedPlan {
+        margin: 10px 0;
+      }
+      .notice {
+        min-height: 1.5em;
+      }
+      footer {
+        padding-block: 12px 34px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 670px) {
+        .columns {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          padding-top: 24px;
+        }
+        .plan {
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <span class="brand">Ara</span
+      ><button type="button" id="lang">Türkçe</button>
+    </header>
+    <main>
+      <div class="intro">
+        <h1 data-i="heading">Plan a small break</h1>
+        <p data-i="intro">
+          Pick one action and a moment to try it. You can use the plan without
+          writing anything about yourself.
+        </p>
+      </div>
+      <noscript
+        >Open the saved page in a browser with JavaScript enabled to use the
+        planner. / Planı kullanmak için kaydettiğiniz sayfayı JavaScript açıkken
+        açın.</noscript
+      >
+      <div class="columns">
+        <section class="card">
+          <h2 data-i="choose">Make your plan</h2>
+          <label for="act" data-i="activity">Activity</label
+          ><select id="act"></select>
+          <label for="when" data-i="when">When</label
+          ><select id="when"></select>
+          <label for="duration" data-i="duration">Time to set aside</label
+          ><select id="duration"></select>
+          <div class="controls">
+            <button type="button" id="make" class="primary" data-i="make">
+              Use this plan
+            </button>
+          </div>
+        </section>
+        <section class="card plan" aria-labelledby="outHeading">
+          <h2 id="outHeading" data-i="preview">This break</h2>
+          <div id="out" aria-live="polite"></div>
+          <div id="planActions" class="controls" hidden>
+            <button id="done" type="button" data-i="done">Mark as tried</button
+            ><button id="drop" type="button" data-i="discard">
+              Discard this draft
+            </button>
+          </div>
+          <div id="saveZone" hidden>
+            <div class="controls">
+              <button id="save" type="button" class="primary"></button>
+            </div>
+            <p class="sub" data-i="storageFields"></p>
+          </div>
+        </section>
+      </div>
+      <section class="history">
+        <h2 data-i="savedTitle">Saved plan on this browser</h2>
+        <div id="savedInfo"></div>
+        <div class="controls" id="savedActions" hidden>
+          <button id="load" type="button" data-i="load">Use saved plan</button
+          ><button id="erase" type="button" data-i="erase">
+            Remove saved plan
+          </button>
+        </div>
+        <div id="confirm" hidden>
+          <p data-i="question">Remove the saved plan from this browser?</p>
+          <div class="controls">
+            <button id="yes" type="button" data-i="yes">Remove it</button
+            ><button id="no" type="button" data-i="no">Keep it</button>
+          </div>
+        </div>
+      </section>
+      <p role="status" class="notice" id="notice"></p>
+    </main>
+    <footer>
+      <p data-i="privacy"></p>
+      <a href="index.html" download="Ara-practice.html" data-i="offline"
+        >Download the offline planner</a
+      >
+    </footer>
+    <script>
+      "use strict";
+      const KEY = "norea.ara.practice.plan.v1";
+      const acts = ["quiet", "room", "hello", "own"],
+        cues = ["now", "afterTask", "nextBreak"],
+        durations = [1, 3, 5];
+      const langData = {
+        en: {
+          heading: "Plan a small break",
+          intro:
+            "Pick one action and a moment to try it. You can use the plan without writing anything about yourself.",
+          choose: "Make your plan",
+          activity: "Activity",
+          when: "When",
+          duration: "Time to set aside",
+          make: "Use this plan",
+          preview: "This break",
+          draftHint:
+            "Choose an activity and tap Use this plan to see your next step.",
+          done: "Mark as tried",
+          tried: "Tried this visit",
+          discard: "Discard this draft",
+          save: "Save this plan in this browser",
+          replace: "Replace saved plan with this one",
+          storageFields:
+            "Saving keeps one activity, a timing cue and the number of minutes. Someone using this browser can read the saved plan.",
+          savedTitle: "Saved plan on this browser",
+          empty: "No saved plan.",
+          load: "Use saved plan",
+          erase: "Remove saved plan",
+          question: "Remove the saved plan from this browser?",
+          yes: "Remove it",
+          no: "Keep it",
+          saved: "Plan saved.",
+          removed: "Saved plan removed.",
+          dropped: "Draft discarded.",
+          marked: "Marked as tried for this visit.",
+          unavailable:
+            "Browser storage is unavailable. You can still use the planner for this visit.",
+          damaged: "The saved plan could not be read. You can remove it.",
+          writeFailed:
+            "The plan could not be saved. Your draft is still available.",
+          deleteFailed:
+            "The browser could not remove the saved plan. You can clear this site’s data in browser settings.",
+          privacy:
+            "Your selections stay in this page until you choose to save. Starting a new visit clears the draft and its tried status. This tool sends no selections and does not ask for an account.",
+          offline: "Download the offline planner",
+          minute: "min",
+          chooseAct: "Choose an activity",
+          actions: [
+            "A quiet moment",
+            "Make some room",
+            "A hello",
+            "My own step",
+          ],
+          steps: [
+            "Silence one notification or sit quietly where you are for a moment.",
+            "Choose a spot on your desk and put one item back in place.",
+            "Think of a few words you could use to greet someone. Decide for yourself whether to say them.",
+            "Choose a small activity in your own words. Keep the details to yourself.",
+          ],
+          times: ["Now", "After my current task", "At my next break"],
+        },
+        tr: {
+          heading: "Kısa bir mola planla",
+          intro:
+            "Denemek için küçük bir adım ve uygun bir zaman seç. Kendin hakkında bir şey yazmadan planı kullanabilirsin.",
+          choose: "Planını oluştur",
+          activity: "Etkinlik",
+          when: "Ne zaman",
+          duration: "Ayıracağın süre",
+          make: "Bu planı kullan",
+          preview: "Bu mola",
+          draftHint:
+            "Sonraki adımı görmek için bir etkinlik seçip Bu planı kullan düğmesine dokun.",
+          done: "Denedim",
+          tried: "Bu ziyarette denendi",
+          discard: "Bu taslağı bırak",
+          save: "Bu planı bu tarayıcıda sakla",
+          replace: "Kayıtlı planı bununla değiştir",
+          storageFields:
+            "Saklamayı seçersen bir etkinlik, zaman seçimi ve dakika sayısı tutulur. Bu tarayıcıyı kullanan biri kayıtlı planı okuyabilir.",
+          savedTitle: "Bu tarayıcıdaki kayıtlı plan",
+          empty: "Kayıtlı plan yok.",
+          load: "Kayıtlı planı kullan",
+          erase: "Kayıtlı planı kaldır",
+          question: "Kayıtlı plan bu tarayıcıdan kaldırılsın mı?",
+          yes: "Kaldır",
+          no: "Kalsın",
+          saved: "Plan saklandı.",
+          removed: "Kayıtlı plan kaldırıldı.",
+          dropped: "Taslak bırakıldı.",
+          marked: "Bu ziyaret için denendi olarak işaretlendi.",
+          unavailable:
+            "Tarayıcı depolaması kullanılamıyor. Planı bu ziyaret için kullanabilirsin.",
+          damaged: "Kayıtlı plan okunamadı. Kaydı kaldırabilirsin.",
+          writeFailed:
+            "Plan saklanamadı. Taslağını kullanmaya devam edebilirsin.",
+          deleteFailed:
+            "Tarayıcı kaydı kaldıramadı. Tarayıcı ayarlarından bu sitenin verilerini silebilirsin.",
+          privacy:
+            "Saklamayı seçene kadar seçimlerin bu sayfada kalır. Yeni ziyarette taslak ve denendi işareti temizlenir. Bu araç seçimlerini göndermez ve hesap istemez.",
+          offline: "Çevrimdışı planlayıcıyı indir",
+          minute: "dk",
+          chooseAct: "Bir etkinlik seç",
+          actions: ["Sessiz bir an", "Yer aç", "Bir selam", "Kendi adımım"],
+          steps: [
+            "Bir bildirimi sessize alabilir veya bulunduğun yerde bir süre sessizce oturabilirsin.",
+            "Masanın üzerinde bir alan seç ve oradaki bir eşyayı yerine koy.",
+            "Birine söyleyebileceğin birkaç selam sözü düşün. Söyleyip söylememek sana kalmış.",
+            "Kendine uygun küçük bir etkinlik düşün. Ayrıntıları kendine saklayabilirsin.",
+          ],
+          times: ["Şimdi", "Elimdeki iş bittikten sonra", "Sonraki molamda"],
+        },
+      };
+      const $ = (id) => document.getElementById(id);
+      let lang = navigator.language.toLowerCase().startsWith("tr")
+          ? "tr"
+          : "en",
+        draft = null,
+        tried = false,
+        saved = null,
+        state = "empty",
+        confirming = false,
+        notice = "";
+      const copy = () => langData[lang];
+      function valid(x) {
+        return (
+          x &&
+          typeof x === "object" &&
+          Object.keys(x).sort().join(",") === "activity,minutes,when" &&
+          acts.includes(x.activity) &&
+          cues.includes(x.when) &&
+          durations.includes(x.minutes)
+        );
+      }
+      function read() {
+        saved = null;
+        try {
+          const raw = localStorage.getItem(KEY);
+          if (raw === null) {
+            state = "empty";
+            return;
+          }
+          state = "damaged";
+          if (raw.length <= 128) {
+            const value = JSON.parse(raw);
+            if (valid(value)) {
+              saved = value;
+              state = "ready";
+            }
+          }
+        } catch (e) {
+          state = e instanceof SyntaxError ? "damaged" : "unavailable";
+        }
+      }
+      function line(tag, text, cls) {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (cls) el.className = cls;
+        return el;
+      }
+      function opts(id, values, labels, placeholder) {
+        const sel = $(id),
+          prior = sel.value;
+        sel.replaceChildren();
+        if (placeholder) sel.add(new Option(placeholder, ""));
+        values.forEach((v, i) => sel.add(new Option(labels[i], v)));
+        if ([...sel.options].some((o) => o.value === prior)) sel.value = prior;
+      }
+      function summary(plan) {
+        return (
+          copy().actions[acts.indexOf(plan.activity)] +
+          " · " +
+          copy().times[cues.indexOf(plan.when)] +
+          " · " +
+          plan.minutes +
+          " " +
+          copy().minute
+        );
+      }
+      function render() {
+        const c = copy();
+        document.documentElement.lang = lang;
+        document.title = "Ara · " + c.heading;
+        $("lang").textContent = lang === "en" ? "Türkçe" : "English";
+        document
+          .querySelectorAll("[data-i]")
+          .forEach((el) => (el.textContent = c[el.dataset.i]));
+        opts("act", acts, c.actions, c.chooseAct);
+        opts("when", cues, c.times);
+        opts(
+          "duration",
+          durations,
+          durations.map((v) => v + " " + c.minute),
+        );
+        $("make").disabled = !$("act").value;
+        $("out").replaceChildren(
+          ...(draft
+            ? [
+                line("p", summary(draft), "meta"),
+                line("p", c.steps[acts.indexOf(draft.activity)]),
+                ...(tried ? [line("p", c.tried, "sub")] : []),
+              ]
+            : [line("p", c.draftHint)]),
+        );
+        $("planActions").hidden = !draft;
+        $("done").disabled = tried;
+        $("saveZone").hidden =
+          !draft || state === "unavailable" || state === "damaged";
+        $("save").textContent = state === "ready" ? c.replace : c.save;
+        $("savedInfo").replaceChildren(
+          line(
+            "p",
+            saved
+              ? summary(saved)
+              : c[
+                  state === "empty"
+                    ? "empty"
+                    : state === "damaged"
+                      ? "damaged"
+                      : "unavailable"
+                ],
+            "savedPlan",
+          ),
+        );
+        $("savedActions").hidden =
+          confirming || !(saved || state === "damaged");
+        $("load").hidden = !saved;
+        $("confirm").hidden = !confirming;
+        $("notice").textContent = c[notice] || "";
+      }
+      function newDraft(plan) {
+        draft = { ...plan };
+        tried = false;
+        confirming = false;
+        notice = "";
+        render();
+      }
+      $("lang").onclick = () => {
+        lang = lang === "en" ? "tr" : "en";
+        render();
+      };
+      $("act").onchange = () => {
+        $("make").disabled = !$("act").value;
+      };
+      $("make").onclick = () => {
+        const p = {
+          activity: $("act").value,
+          when: $("when").value,
+          minutes: Number($("duration").value),
+        };
+        if (valid(p)) newDraft(p);
+      };
+      $("done").onclick = () => {
+        tried = true;
+        notice = "marked";
+        render();
+      };
+      function clearDraft() {
+        draft = null;
+        tried = false;
+        $("act").value = "";
+        $("when").value = cues[0];
+        $("duration").value = String(durations[0]);
+      }
+      $("drop").onclick = () => {
+        clearDraft();
+        notice = "dropped";
+        render();
+      };
+      $("save").onclick = () => {
+        if (!valid(draft)) return;
+        try {
+          localStorage.setItem(KEY, JSON.stringify(draft));
+          read();
+          notice = "saved";
+        } catch {
+          notice = "writeFailed";
+        }
+        render();
+      };
+      $("load").onclick = () => {
+        read();
+        if (saved) {
+          $("act").value = saved.activity;
+          $("when").value = saved.when;
+          $("duration").value = String(saved.minutes);
+          newDraft(saved);
+        } else render();
+      };
+      $("erase").onclick = () => {
+        confirming = true;
+        notice = "";
+        render();
+        $("no").focus();
+      };
+      $("no").onclick = () => {
+        confirming = false;
+        render();
+        $("erase").focus();
+      };
+      $("yes").onclick = () => {
+        try {
+          localStorage.removeItem(KEY);
+          if (saved && draft && summary(saved) === summary(draft)) clearDraft();
+          read();
+          confirming = false;
+          notice = "removed";
+        } catch {
+          notice = "deleteFailed";
+        }
+        render();
+      };
+      addEventListener("storage", (e) => {
+        if (e.key === KEY || e.key === null) {
+          read();
+          confirming = false;
+          notice = "";
+          render();
+        }
+      });
+      addEventListener("pageshow", (event) => {
+        if (event.persisted) {
+          clearDraft();
+          confirming = false;
+          notice = "";
+          read();
+          render();
+        }
+      });
+      if (location.protocol === "file:")
+        document.querySelector("footer a").href = location.href
+          .split("#")[0]
+          .split("?")[0];
+      read();
+      render();
+    </script>
+  </body>
+</html>

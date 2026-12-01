@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Folia Head · Head anatomy</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font:
+          16px -apple-system,
+          BlinkMacSystemFont,
+          Arial,
+          sans-serif;
+        color: #292620;
+        background: #f2efe6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        max-width: 1150px;
+        margin: auto;
+        padding: 22px clamp(14px, 4vw, 48px);
+      }
+      header,
+      .bar,
+      .caption,
+      .actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #afa99d;
+        padding-bottom: 14px;
+        font:
+          600 24px Georgia,
+          serif;
+      }
+      h1 {
+        font:
+          normal clamp(36px, 6vw, 68px) / 1.05 Georgia,
+          serif;
+        margin: 23px 0 10px;
+      }
+      p {
+        line-height: 1.5;
+      }
+      button,
+      select {
+        min-height: 44px;
+        padding: 8px 13px;
+        border: 1px solid #8b8273;
+        border-radius: 6px;
+        background: #fbfaf5;
+        color: #26231e;
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #036e80;
+      }
+      section {
+        margin-top: 16px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      figure {
+        background: #161b1b;
+        color: #e9e7dd;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 0;
+      }
+      .caption {
+        padding: 10px 13px;
+      }
+      .scene {
+        height: clamp(210px, 32vw, 395px);
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        cursor: crosshair;
+      }
+      .scene img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transform-origin: var(--x, 50%) var(--y, 50%);
+      }
+      .scene button {
+        position: absolute;
+        max-width: 90%;
+      }
+      figcaption {
+        font:
+          14px ui-monospace,
+          monospace;
+        padding: 10px 14px;
+        color: #c3cdca;
+      }
+      .prompt {
+        border-top: 1px solid #b9b0a2;
+        padding-top: 14px;
+      }
+      .note {
+        font-size: 14px;
+        color: #4f4b42;
+      }
+      footer {
+        margin-top: 22px;
+      }
+      a {
+        color: #235b63;
+      }
+      @media (max-width: 650px) {
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .scene {
+          height: 230px;
+        }
+      }
+    </style>
+    <style>
+      [hidden] { display: none !important; }
+      #entry { max-width: 640px; margin: clamp(24px, 7vw, 80px) auto; }
+      #entry p { max-width: 58ch; }
+      #entry .bar { flex-wrap: wrap; }
+      #entry section { margin: 2rem 0; }
+      #entry h2 { font-size: 1.15rem; }
+      #viewerBack { margin: 1rem 0; }
+    </style>
+    <script defer src="./gate.js"></script>
+  </head>
+  <body>
+    <main id="entry">
+      <nav class="bar" aria-label="Language / Dil">
+        <button id="gateLanguage" type="button">English</button>
+      </nav>
+      <h1 id="gateTitle">Folia Head</h1>
+      <p id="gateIntro">Baş anatomisini üç düzlemde inceleyin. Bu eğitim aracı, gerçek bir insan kadavrasından alınan BT, MR ve doku kesiti fotoğrafı içerir. Görüntüler devam etmeyi seçtiğinizde açılır.</p>
+      <div class="bar">
+        <button id="gateOpen" type="button">Kesitleri aç</button>
+        <a id="gateBack" href="../field-tools/">Geri dön</a>
+      </div>
+      <p id="gateStatus" role="status"></p>
+      <section aria-labelledby="gateSourceTitle">
+        <h2 id="gateSourceTitle">Eğitim kaynağı</h2>
+        <p id="gateSource">NLM Visible Human Project arşivinden tek donör. Üç düzlem aynı baş BT hacmini kullanır. Yan yana inceleme aynı kaynak kesit numarasından seçili görüntüler sunar.</p>
+        <p>Courtesy of the U.S. National Library of Medicine</p>
+        <p><a id="sourceLink" href="https://www.nlm.nih.gov/research/visible/getting_data.html">NLM veri kaynağı</a> · <a id="termsLink" href="https://www.nlm.nih.gov/databases/download/terms_and_conditions.html">NLM kullanım koşulları</a></p>
+      </section>
+      <section aria-labelledby="gateLimitsTitle">
+        <h2 id="gateLimitsTitle">Kullanım sınırları</h2>
+        <p id="gateLimits">Arşiv verisi ve bu eğitim amaçlı uyarlama, NLM’nin mevcut en güncel veya en doğru verisini yansıtmayabilir. Görüntü türleri arasında piksel eşleme doğrulanmadı. Hasta tanısı veya tedavisi için kullanmayın. NLM bu aracı onaylamaz.</p>
+      </section>
+    </main>
+    <main id="viewer" hidden></main>
+    <template id="readerTemplate">
+      <button id="viewerBack" type="button"></button>
+<header>Folia <button id="lang">English</button></header>
+    <h1 id="title"></h1>
+    <p id="intro"></p>
+    <div class="bar">
+      <label
+        ><span id="zoomText"></span>
+        <input
+          id="zoom"
+          type="range"
+          min="1"
+          max="3"
+          step=".25"
+          value="1" /></label
+      ><button id="reset"></button>
+    </div>
+    <section class="pair">
+      <figure>
+        <div class="caption">
+          <label for="a">A</label
+          ><select id="a"></select>
+        </div>
+        <div class="scene" id="sceneA">
+          <img id="imageA" alt="" /><button
+            class="reveal"
+            id="showA"
+            hidden
+          ></button>
+        </div>
+        <figcaption id="filenameA"></figcaption>
+      </figure>
+      <figure>
+        <div class="caption">
+          <label for="b">B</label
+          ><select id="b"></select>
+        </div>
+        <div class="scene" id="sceneB">
+          <img id="imageB" alt="" /><button
+            class="reveal"
+            id="showB"
+            hidden
+          ></button>
+        </div>
+        <figcaption id="filenameB"></figcaption>
+      </figure>
+    </section>
+    <section class="prompt">
+      <h2 id="exercise"></h2>
+      <p id="task"></p>
+      <div class="actions">
+        <button id="hint"></button><button id="next"></button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </section>
+    <style>
+  .volume {
+    margin-top: 34px;
+    border-top: 1px solid #afa99d;
+    padding-top: 14px;
+  }
+  .vol-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+  .vol-grid figure {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #141e1e;
+  }
+  .vol-grid h3 {
+    margin: 10px 14px;
+    font:
+      500 16px system-ui,
+      sans-serif;
+    color: #f0ecdf;
+  }
+  .vstage {
+    flex: 1;
+    display: grid;
+    align-items: center;
+    position: relative;
+  }
+  .vstage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    touch-action: manipulation;
+  }
+  canvas[data-plane] {
+    cursor: crosshair;
+  }
+  canvas[data-plane]:focus-visible {
+    outline: 3px solid #ffe582;
+    outline-offset: -3px;
+  }
+  .vcontrol {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 14px 4px;
+  }
+  .vcontrol input {
+    flex: 1;
+    min-width: 0;
+    accent-color: #e6c583;
+    height: 32px;
+  }
+  .vcontrol output {
+    font:
+      14px ui-monospace,
+      monospace;
+    min-width: 44px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .vol-grid figcaption {
+    font:
+      14px/1.5 system-ui,
+      sans-serif;
+    color: #d4d8ce;
+  }
+  .vol-status {
+    min-height: 22px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 650px) {
+    .vol-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+<section class="volume" aria-labelledby="volTitle">
+  <h2 id="volTitle"></h2>
+  <p id="volIntro"></p>
+  <div class="vol-grid">
+    <figure>
+      <h3 id="surfaceLabel"></h3>
+      <div class="vstage">
+        <canvas
+          id="v3d"
+          width="320"
+          height="208"
+          aria-labelledby="surfaceLabel"
+        ></canvas>
+      </div>
+      <label class="vcontrol"
+        ><span id="yawLabel"></span
+        ><input type="range" id="vyaw" min="0" max="23" value="2" /><output
+          id="yawOut"
+          for="vyaw"
+        ></output
+      ></label>
+      <figcaption id="surfaceNote"></figcaption>
+    </figure>
+    <figure>
+      <h3 id="axLabel"></h3>
+      <div class="vstage">
+        <canvas
+          data-plane="ax"
+          id="vax"
+          width="256"
+          height="256"
+          aria-labelledby="axLabel"
+        ></canvas>
+      </div>
+      <label class="vcontrol"
+        ><span id="zLabel"></span
+        ><input type="range" id="vz" min="0" max="127" value="105" /><output
+          id="zOut"
+          for="vz"
+        ></output
+      ></label>
+      <figcaption id="axNote"></figcaption>
+    </figure>
+    <figure>
+      <h3 id="corLabel"></h3>
+      <div class="vstage">
+        <canvas
+          data-plane="cor"
+          id="vcor"
+          width="256"
+          height="128"
+          style="aspect-ratio: 270/128"
+          aria-labelledby="corLabel"
+        ></canvas>
+      </div>
+      <label class="vcontrol"
+        ><span id="yLabel"></span
+        ><input type="range" id="vy" min="0" max="255" value="128" /><output
+          id="yOut"
+          for="vy"
+        ></output
+      ></label>
+      <figcaption id="corNote"></figcaption>
+    </figure>
+    <figure>
+      <h3 id="sagLabel"></h3>
+      <div class="vstage">
+        <canvas
+          data-plane="sag"
+          id="vsag"
+          width="256"
+          height="128"
+          style="aspect-ratio: 270/128"
+          aria-labelledby="sagLabel"
+        ></canvas>
+      </div>
+      <label class="vcontrol"
+        ><span id="xLabel"></span
+        ><input type="range" id="vx" min="0" max="255" value="128" /><output
+          id="xOut"
+          for="vx"
+        ></output
+      ></label>
+      <figcaption id="sagNote"></figcaption>
+    </figure>
+  </div>
+  <p class="vol-status" id="vpoint" role="status"></p>
+  <button type="button" id="vhome"></button>
+  <p class="note" id="vlimit"></p>
+  <a
+    id="vsrc"
+    href="https://data.lhncbc.nlm.nih.gov/public/Visible-Human/Male-Images/PNG_format/radiological/frozenCT/index.html"
+  ></a>
+</section>
+
+    <footer>
+      <p>Courtesy of the U.S. National Library of Medicine</p>
+      <p class="note" id="limit"></p>
+      <a href="https://www.nlm.nih.gov/research/visible/getting_data.html"
+        >Visible Human Project®</a
+      >
+      ·
+      <a
+        href="https://www.nlm.nih.gov/databases/download/terms_and_conditions.html"
+        >NLM Terms</a
+      >
+    </footer>
+    </template>
+  </body>
+</html>
