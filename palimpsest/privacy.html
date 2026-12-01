@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Palimpsest — Privacy</title>
-<meta name="description" content="Palimpsest collects nothing, because it makes no network requests at all.">
+<meta name="description" content="Learn how Palimpsest stores walks on your device and handles optional purchases through the App Store.">
 <style>body{background:#f8f7f3;color:#1a1916;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:0}
 .wrap{max-width:660px;margin:0 auto;padding:64px 24px}
 h1{font-size:1.6rem;margin:0 0 6px}
@@ -15,25 +15,22 @@ code{background:#eeece5;padding:1px 5px;border-radius:3px;font-size:.88em}
 .lead{font-size:1.02rem;color:#333}
 .note{border-left:3px solid #e0a14a;padding-left:14px;color:#3d3c37}</style></head><body><div class="wrap">
 <h1>Palimpsest — Privacy</h1>
-<p class="lead">Palimpsest collects nothing. Not because we choose not to look, but because there is nowhere for anything to go: the app makes no network requests at all.</p>
+<p class="lead">You can explore the archaeological catalogue offline. Palimpsest has no sign-in or usage analytics.</p>
 
-<h2>What is collected</h2>
-<p>Nothing. There is no account, no sign-in, no analytics, no crash reporting, no advertising identifier and no third-party SDK of any kind.</p>
+<h2>Searching for a destination</h2>
+<p>In versions with neighbourhood walks, searching the built-in catalogue happens on your device. If you choose Search Wikimedia, English Wikipedia receives the place name or coordinates you enter. Wikidata receives requests for public place records. Wikimedia can log the search with your IP address and infer an approximate region. See the <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">Wikimedia privacy policy</a>.</p>
 
-<h2>What permissions are requested</h2>
-<p>None. Palimpsest asks for no camera, no photo library, no location, no motion and no health access. Its <code>Info.plist</code> contains no usage-description strings at all, and a build gate fails the build if one is ever added — because adding one would mean this page had become untrue.</p>
+<h2>Your offline library</h2>
+<p>The app keeps saved walks, their starting points, your progress and bookmarked findings on your device. To remove a generated walk, open Explore a destination and choose the walk in your offline library. Bookmarked findings can be removed separately in My field notes. Removing a walk on your device does not remove a request already sent to Wikimedia.</p>
 
-<h2>What is stored on your device</h2>
-<p>One setting: whether the time slider uses equal steps or proportional spacing. It is stored on the device and is never transmitted, because there is no transmission.</p>
+<h2>Maps, sources and local partners</h2>
+<p>Choosing Show in Maps opens Apple Maps with the destination pin. Opening a source opens the publisher’s website. In versions with an active local partnership, a free walk may end with a labelled sponsor card. The card loads from the app bundle. Following its link opens the partner’s site. The app does not send your route or an impression report to the partner.</p>
 
-<h2>How this is verified</h2>
-<p>Every build runs a check across the whole source tree — with comments stripped, so it measures code rather than prose — for <code>URLSession</code>, <code>NWConnection</code>, <code>CFNetwork</code>, <code>URLRequest</code>, <code>StoreKit</code> and <code>CLLocationManager</code>. If any of them appears, the build fails. Writing a promise is not keeping it; this one is measured.</p>
+<h2>Optional city packs</h2>
+<p>This section applies to versions that offer a city pack on iPhone or iPad. Opening the pack can contact the App Store to obtain your local price and check access. Apple processes purchases and restorations using your App Store account. The app uses Apple's verified transaction information to unlock the walks and reflect refunds. Palimpsest does not receive your payment card details. The archaeological catalogue remains free.</p>
 
-<h2>Children</h2>
-<p>Palimpsest is rated 4+ and is suitable for children. Since it collects nothing and transmits nothing, it collects nothing from children either.</p>
-
-<h2>Changes</h2>
-<p>If a future version ever needed a network connection, this page would change first and the build gate would change with it. That order is deliberate.</p>
+<h2>Device permissions</h2>
+<p>Exploring the catalogue and walks does not require access to your camera, photos, contacts, health data or device location.</p>
 
 <h2>Contact</h2>
 <p>Questions: <a href="mailto:hello@norea.studio">hello@norea.studio</a></p>
