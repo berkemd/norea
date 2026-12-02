@@ -582,3 +582,101 @@ test("waypoint labels round degrees in the page language and retain the exact ma
     );
   }
 });
+
+test("Apple Maps place pins use the same offline stops and send only coordinates on explicit live search", async () => {
+  const calls = [];
+  const { scope, select } = discoverySearchHarness(async (url) => {
+    calls.push(url);
+    return response({ query: { pages: [] } });
+  });
+  vm.runInContext(readWalkScript("discovery-places.js"), scope);
+  // Capture the walk handed to the renderer at the normal search entry point.
+  let selected;
+  scope.openDiscoveryWalk = (walk, local) => {
+    selected = { walk, local };
+  };
+  const metadata = "private-label-" + "x".repeat(150);
+  for (const link of [
+    "https://maps.apple.com/place?name=" +
+      metadata +
+      "&coordinate=52.358%2C4.881#private-fragment",
+    "https://maps.apple.com/?q=" + metadata + "&ll=52.358,4.881",
+    "https://maps.apple.com/?q=52.358,4.881",
+    "https://maps.apple.com/?coordinate=52.358,4.881",
+  ]) {
+    const prior = calls.length;
+    select("input").value = link;
+    await scope.searchWalk(false);
+    assert.equal(calls.length, prior);
+    assert.equal(selected.local, true);
+    assert.deepEqual(
+      Array.from(selected.walk.stops, (stop) => stop.id),
+      ["Q224124", "Q1208561"],
+    );
+    assert.doesNotMatch(JSON.stringify(selected.walk), /private-|maps\.apple/);
+    assert.equal(select("input").value, "52.358, 4.881");
+    select("input").value = link;
+    await scope.searchWalk(true);
+    assert.equal(calls.length, prior + 1);
+    const url = calls.at(-1);
+    assert.equal(url.hostname, "en.wikipedia.org");
+    assert.equal(url.searchParams.get("ggscoord"), "52.358|4.881");
+    assert.equal(url.searchParams.has("titles"), false);
+    assert.doesNotMatch(url.href, /private-|maps\.apple/);
+  }
+});
+
+test("unsupported and ambiguous links fail locally in both search modes", async () => {
+  const calls = [];
+  const { scope, select } = discoverySearchHarness((url) => {
+    calls.push(url);
+    return response({});
+  });
+  const root = "https://maps.apple.com/";
+  for (const value of [
+    root + "?ll=52.358,4.881",
+    root + "?q=place-name-only",
+    root + "?q=place&ll=52.358,4.881&daddr=private",
+    root + "?q=1,1&ll=52.358,4.881",
+    root + "directions?coordinate=52.358,4.881",
+    root + "search?query=pizza&center=52.358,4.881",
+    root + "frame?center=52.358,4.881",
+    root + "place?address=private",
+    root + "place?coordinate=52.358,4.881&coordinate=0,0",
+    root + "place?coordinate=91,4.881",
+    root + "place?coordinate=52.358,4.881extra",
+    root + "place?name=" + "x".repeat(8200) + "&coordinate=52.358,4.881",
+    "https://maps.apple/p/private",
+    "https://maps.apple.com.example/place?coordinate=52.358,4.881",
+    "https://maps.apple.com@elsewhere.example/?q=52.358,4.881",
+    "maps.apple.com/?q=private",
+    "custom:private",
+    "Place https://example.com/private",
+    "example.org",
+    "x".repeat(121),
+  ]) {
+    for (const live of [false, true]) {
+      select("input").value = value;
+      await scope.searchWalk(live);
+      assert.match(
+        select("#discovery-status").textContent,
+        /no usable place pin|too long|valid range|120 characters/,
+      );
+      assert.equal(calls.length, 0);
+    }
+  }
+});
+
+test("tiny decimal coordinates can be submitted again after pasting a pin", async () => {
+  const calls = [];
+  const { scope, select } = discoverySearchHarness((url) => {
+    calls.push(url);
+    return response({ query: { pages: [] } });
+  });
+  select("input").value =
+    "https://maps.apple.com/place?coordinate=0.0000001,-0.0000001";
+  await scope.searchWalk(false);
+  await scope.searchWalk(true);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].searchParams.get("ggscoord"), "1e-7|-1e-7");
+});

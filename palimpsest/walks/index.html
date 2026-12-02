@@ -84,13 +84,14 @@
         <form id="discover-form">
           <label
             for="destination"
-            data-en="Place name in English, or latitude and longitude"
-            >Yer adı (İngilizce) veya enlem, boylam</label
+            data-en="Place name in English, coordinates, or an Apple Maps place link"
+            >Yer adı (İngilizce), koordinatlar veya Apple Haritalar yer bağlantısı</label
           >
           <input
             id="destination"
             required
-            maxlength="120"
+            autocomplete="off"
+            spellcheck="false"
             placeholder="South Kensington"
             aria-describedby="discovery-privacy"
           />
@@ -100,11 +101,9 @@
           </button>
           <p
             id="discovery-privacy"
-            data-en="Offline searches stay on this device. Choosing live sources sends your destination to Wikimedia. Choosing the nearby Wikidata search also sends the search centre’s coordinates to Wikidata. Opening a map link sends the stop’s coordinates to Apple Maps."
+            data-en="Offline search stays on this device. Live search sends Wikimedia your place name or coordinates. For a pasted pin, it sends only coordinates. A nearby Wikidata search sends the search centre. Opening a map sends the stop’s coordinates to Apple Maps."
           >
-            Çevrimdışı arama bu cihazda kalır. Canlı aramayı seçtiğinde girdiğin hedef
-            Wikimedia’ya gönderilir. Yakındaki yerleri Wikidata’da aramayı seçersen arama merkezinin koordinatları da Wikidata’ya gönderilir. Harita bağlantısını açarsan durağın koordinatları
-            Apple Haritalar’a gönderilir.
+            Çevrimdışı arama cihazında kalır. Canlı arama Wikimedia’ya yer adını veya koordinatları gönderir. Yapıştırdığın yer bağlantısından yalnızca koordinatlar gönderilir. Yakın yerleri Wikidata’da ararsan arama merkezinin, haritayı açarsan durağın koordinatları ilgili hizmete gönderilir.
           </p>
           <details id="offline-coverage">
             <summary data-en="Offline areas">Çevrimdışı bölgeler</summary>

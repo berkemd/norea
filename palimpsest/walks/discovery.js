@@ -596,24 +596,103 @@ function earthCoordinate(page) {
 
 class UnmatchedDestination extends Error {}
 
-async function destination(input, signal) {
-  const pair = /^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/.exec(input);
-  if (pair) {
-    const lat = Number(pair[1]),
-      lon = Number(pair[2]);
-    if (Math.abs(lat) > 90 || Math.abs(lon) > 180)
-      throw new Error(
-        copy(
-          "Koordinatlar geçerli aralığın dışında.",
-          "These coordinates are outside the valid range.",
-        ),
-      );
-    return [lat, lon];
+function coordinatePair(text) {
+  const pair =
+    /^([+-]?\d+(?:\.\d+)?(?:e[+-]?\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?(?:e[+-]?\d+)?)$/i.exec(
+      text,
+    );
+  if (!pair) return;
+  const latitude = Number(pair[1]),
+    longitude = Number(pair[2]);
+  if (!hasPin({ latitude, longitude }))
+    throw new Error(
+      copy(
+        "Koordinatlar geçerli aralığın dışında.",
+        "These coordinates are outside the valid range.",
+      ),
+    );
+  return [latitude, longitude];
+}
+
+function applePlacePin(input) {
+  if (
+    !/^https:\/\/maps\.apple\.com(?:\/place)?\/?\?/i.test(input) ||
+    /[\\\s]/.test(input)
+  )
+    return;
+  const url = new URL(input);
+  const params = url.searchParams;
+  if (!["/", "/place", "/place/"].includes(url.pathname)) return;
+  // Legacy directions use the root path too. Their map centre can be unrelated.
+  if (
+    [
+      "saddr",
+      "daddr",
+      "dirflg",
+      "source",
+      "destination",
+      "waypoint",
+      "near",
+      "sll",
+      "query",
+    ].some((key) => params.has(key))
+  )
+    return;
+  if (["coordinate", "ll", "q"].some((key) => params.getAll(key).length > 1))
+    return;
+  const query = params.get("q")?.trim();
+  const queryPoint = query && coordinatePair(query);
+  let point;
+  if (params.has("coordinate")) {
+    if (params.has("ll")) return;
+    point = coordinatePair(params.get("coordinate").trim());
+  } else {
+    // A legacy labelled pin uses q for its label and ll for its location.
+    if (url.pathname !== "/" || !query) return;
+    if (!params.has("ll")) return queryPoint;
+    point = coordinatePair(params.get("ll").trim());
+  }
+  if (
+    point &&
+    (!queryPoint || point.every((value, i) => value === queryPoint[i]))
+  )
+    return point;
+}
+
+function parseDestination(input) {
+  if (input.length > 8192)
+    throw new Error(
+      copy(
+        "Hedef çok uzun. Yer adını veya koordinatlarını gir.",
+        "This destination is too long. Enter the place name or coordinates.",
+      ),
+    );
+  const center = coordinatePair(input);
+  if (center) return { center };
+  // Detect links even without a scheme or when pasted alongside a place name.
+  if (
+    /[\/\\?#=@%]|[a-z][a-z\d+.\-]*:\S|[\p{L}\d-]+\.[\p{L}]{2,}\b/iu.test(input)
+  ) {
+    const pin = applePlacePin(input);
+    if (pin) return { center: pin };
+    throw new Error(
+      copy(
+        "Bağlantıda tek bir yerin koordinatları bulunamadı. Apple Haritalar’dan enlem ve boylamı kopyala veya yer adını gir.",
+        "This link has no usable place pin. Copy the latitude and longitude from Apple Maps, or enter the place name.",
+      ),
+    );
   }
   if (input.includes("|") || input.length > 120)
     throw new Error(
-      copy("Tek bir hedef gir.", "Enter one destination at a time."),
+      copy(
+        "Tek bir hedef gir (en fazla 120 karakter).",
+        "Enter one destination name (up to 120 characters).",
+      ),
     );
+  return { name: input };
+}
+
+async function destination(input, signal) {
   const data = await request(
     wiki,
     {
@@ -806,16 +885,15 @@ async function walkFromEntities(
     center,
   );
 }
-function nearbyCatalogWalk(input) {
+function nearbyCatalogWalk(name, center = coordinatePair(name)) {
+  if (center)
+    return catalogWalkAt({ latitude: center[0], longitude: center[1] });
   const areas = globalThis.PalimpsestPlaces ?? [];
-  const key = input.toLowerCase();
+  const key = name.toLowerCase();
   const area = areas.find((item) =>
     [item.city, item.area].some((name) => name.toLowerCase() === key),
   );
-  const pair = /^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/.exec(input);
-  const point =
-    area ?? (pair && { latitude: Number(pair[1]), longitude: Number(pair[2]) });
-  if (hasPin(point)) return catalogWalkAt(point);
+  if (hasPin(area)) return catalogWalkAt(area);
 }
 
 function catalogWalkAt(point) {
@@ -1646,9 +1724,17 @@ async function openDiscoveryWalk(result, local) {
 async function searchWalk(live, candidate, candidates, wikidataCenter) {
   globalThis.PalimpsestListening?.stop();
   resetSearch();
-  const input = destinationInput.value.trim();
-  if (!input) return;
-  const local = live ? undefined : nearbyCatalogWalk(input);
+  const value = destinationInput.value.trim();
+  if (!value) return;
+  let input;
+  try {
+    input = parseDestination(value);
+  } catch (error) {
+    status.textContent = error.message;
+    return;
+  }
+  if (input.center) destinationInput.value = input.center.join(", ");
+  const local = live ? undefined : nearbyCatalogWalk(input.name, input.center);
   if (!live && !local) {
     offlineCoverage.open = true;
     status.textContent = copy(
@@ -1673,7 +1759,9 @@ async function searchWalk(live, candidate, candidates, wikidataCenter) {
         ? nearbyWikidataWalk(wikidataCenter, controller.signal)
         : candidate
           ? nearbyWalk(candidate.center, controller.signal)
-          : findWalk(input, controller.signal, true)));
+          : input.center
+            ? nearbyWalk(input.center, controller.signal)
+            : findWalk(input.name, controller.signal, true)));
     if (activeSearch !== controller) return;
     if (result.candidates) {
       showChoices(result.candidates);
