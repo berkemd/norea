@@ -275,6 +275,31 @@ function renderWaypoint(current, previous) {
   );
 }
 
+function gregorianDateParts(date) {
+  if (
+    !date ||
+    ![9, 10, 11].includes(date.precision) ||
+    ![
+      "http://www.wikidata.org/entity/Q1985727",
+      "https://www.wikidata.org/entity/Q1985727",
+    ].includes(date.calendarmodel)
+  )
+    return;
+  if (typeof date.time !== "string" || date.time.length !== 21) return;
+  const parts = /^\+(\d{4})-(\d{2})-(\d{2})T00:00:00Z$/.exec(date.time);
+  if (!parts) return;
+  const [year, month, day] = parts.slice(1).map(Number);
+  if (!year || month > 12) return;
+  if (!month) {
+    if (date.precision !== 9 || day !== 0) return;
+  } else {
+    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (day > days[month - 1] || (date.precision === 11 && !day)) return;
+  }
+  return { year, month, day };
+}
+
 function currentStatement(claim, today) {
   const q = claim.qualifiers;
   if (q === undefined) return true;
@@ -295,33 +320,15 @@ function currentStatement(claim, today) {
   const data = snak.datavalue;
   if (!data || (data.type !== undefined && data.type !== "time")) return false;
   const start = data.value;
+  const parts = gregorianDateParts(start);
   if (
-    !start ||
-    ![9, 10, 11].includes(start.precision) ||
-    ![
-      "http://www.wikidata.org/entity/Q1985727",
-      "https://www.wikidata.org/entity/Q1985727",
-    ].includes(start.calendarmodel)
-  )
-    return false;
-  if (
+    !parts ||
     ["before", "after", "timezone"].some(
-      (k) => start[k] !== undefined && start[k] !== 0,
+      (key) => start[key] !== undefined && start[key] !== 0,
     )
   )
     return false;
-  if (typeof start.time !== "string" || start.time.length !== 21) return false;
-  const parts = /^\+(\d{4})-(\d{2})-(\d{2})T00:00:00Z$/.exec(start.time);
-  if (!parts) return false;
-  const [year, month, day] = parts.slice(1).map(Number);
-  if (!year || month > 12) return false;
-  if (!month) {
-    if (start.precision !== 9 || day !== 0) return false;
-  } else {
-    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-    if (day > days[month - 1] || (start.precision === 11 && !day)) return false;
-  }
+  const { year, month, day } = parts;
   // A coarse start is known to have passed only after its entire period.
   if (year !== today.getUTCFullYear()) return year < today.getUTCFullYear();
   if (start.precision === 9) return false;
@@ -354,18 +361,75 @@ function isCulturalVenue(entity) {
   );
 }
 // P518 distinguishes the institution's inception from that of its building.
-function venueInception(entity) {
+function venueInceptionYear(entity, today) {
   const types = new Set(claims(entity, "P31").map((value) => value.id));
-  const active = (entity.claims?.P571 ?? []).filter((s) => s.rank !== "deprecated");
+  const statements = entity.claims?.P571;
+  if (!Array.isArray(statements)) return;
+  const active = statements.filter((s) => s && s.rank !== "deprecated");
   const scoped = active.filter((s) => {
     const parts = s.qualifiers?.P518;
-    return Array.isArray(parts) && parts.length === 1 &&
-      venues.has(parts[0]?.datavalue?.value?.id) && types.has(parts[0].datavalue.value.id);
+    return (
+      Array.isArray(parts) &&
+      parts.length === 1 &&
+      venues.has(parts[0]?.datavalue?.value?.id) &&
+      types.has(parts[0].datavalue.value.id)
+    );
   });
-  const eligible = scoped.length ? scoped : active.filter((s) => !s.qualifiers?.P518);
+  const eligible = scoped.length
+    ? scoped
+    : active.filter((s) => !s.qualifiers?.P518);
   const preferred = eligible.filter((s) => s.rank === "preferred");
   const selected = preferred.length ? preferred : eligible;
-  return selected.length === 1 ? selected[0].mainsnak?.datavalue?.value : undefined;
+  if (selected.length !== 1) return;
+  const { qualifiers, mainsnak } = selected[0];
+  if (
+    qualifiers !== undefined &&
+    (!qualifiers || typeof qualifiers !== "object" || Array.isArray(qualifiers))
+  )
+    return;
+  if (
+    ["P1480", "P1319", "P1326"].some(
+      (key) =>
+        qualifiers &&
+        key in qualifiers &&
+        !(Array.isArray(qualifiers[key]) && qualifiers[key].length === 0),
+    )
+  )
+    return;
+  if (
+    !mainsnak ||
+    ![undefined, "value"].includes(mainsnak.snaktype) ||
+    ![undefined, "P571"].includes(mainsnak.property) ||
+    ![undefined, "time"].includes(mainsnak.datatype) ||
+    ![undefined, "time"].includes(mainsnak.datavalue?.type)
+  )
+    return;
+  const date = mainsnak.datavalue?.value;
+  const parts = gregorianDateParts(date);
+  if (!parts || (date.timezone !== undefined && date.timezone !== 0)) return;
+  const { before = 0, after = 0 } = date;
+  if (![before, after].every((n) => Number.isSafeInteger(n) && n >= 0)) return;
+  const { month } = parts;
+  const yearText = date.time.slice(1, 5);
+  // The full precision interval must support one year and have elapsed by today (UTC).
+  let lastDay;
+  if (date.precision === 9) {
+    if (before || after) return;
+    lastDay = Date.parse(yearText + "-12-31T00:00:00Z");
+  } else if (date.precision === 10) {
+    if (month - before < 1 || month + after > 12) return;
+    const end = new Date(yearText + "-01-01T00:00:00Z");
+    end.setUTCMonth(month + after, 0);
+    lastDay = end.getTime();
+  } else {
+    const dayMs = 86_400_000;
+    const day = Date.parse(date.time.slice(1));
+    if (day - before * dayMs < Date.parse(yearText + "-01-01T00:00:00Z"))
+      return;
+    lastDay = day + after * dayMs;
+    if (lastDay > Date.parse(yearText + "-12-31T00:00:00Z")) return;
+  }
+  if (lastDay <= today.getTime()) return yearText;
 }
 function visitorURL(value) {
   if (
@@ -448,7 +512,7 @@ function currentVisitorWebsite(entity, today) {
   if (values.size === 1) return values.values().next().value;
 }
 
-function culturalStop(entity, center, today) {
+function culturalStop(entity, center, today = new Date()) {
   if (
     entity.id === "Q6818780" ||
     claims(entity, "P576").length ||
@@ -461,7 +525,7 @@ function culturalStop(entity, center, today) {
   const points = claims(entity, "P625", today).filter(
     (p) => p?.globe?.endsWith("/Q2") && hasPin(p),
   );
-  const date = venueInception(entity);
+  const year = venueInceptionYear(entity, today);
   const point = points[0];
   if (
     !site ||
@@ -471,15 +535,12 @@ function culturalStop(entity, center, today) {
     points.some(
       (p) => p.latitude !== point.latitude || p.longitude !== point.longitude,
     ) ||
-    !date ||
-    date.precision < 9 ||
-    !date.calendarmodel?.endsWith("/Q1985727")
+    !year
   )
     return;
-  const year = /^\+(\d{4})-/.exec(date.time)?.[1];
   const name = entity.labels?.tr?.value ?? entity.labels?.en?.value;
   const metres = distance(center, point);
-  if (!name || !year || year === "0000" || metres > 900) return;
+  if (!name || metres > 900) return;
   const visitorWebsite = currentVisitorWebsite(entity, today);
   return {
     id: entity.id,
