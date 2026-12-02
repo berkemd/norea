@@ -52,41 +52,98 @@ const walks = [
     city: "Toronto",
     title: walkText(
       "Tramvaydan mahalleye",
-      "From streetcar repairs to neighbourhood gatherings",
+      "From streetcars to neighborhood life",
     ),
     color: "#9d521e",
     stops: [
       [
-        "601 Christie Street",
+        walkText("601 Christie Street", "601 Christie Street"),
         walkText(
-          "Christie girişinde eski tramvay onarım hangarlarının uzun cephelerine bak.",
-          "At the Christie Street entrance, look along the long façades of the former streetcar repair barns.",
+          "Christie Street tarafında hangarların kısa uçlarına bak. Buradan başlayıp çatıların hangi yönde uzandığını gözünle izle.",
+          "From Christie Street, face the ends of the barns. Trace the rooflines away from you.",
         ),
-        "https://www.wychwoodbarns.ca/getting-here",
+        "https://www.toronto.ca/legdocs/mmis/2007/te/bgrd/backgroundfile-4913.pdf",
         "barn-entrance",
+        {
+          question: walkText(
+            "Tramvayların bakıma girdiği hangarlar nasıl sıralanmış?",
+            "How are the barns that once took in streetcars for repairs arranged?",
+          ),
+          choices: [
+            walkText(
+              "Bir avlunun çevresinde halka halinde",
+              "In a ring around a courtyard",
+            ),
+            walkText("Yan yana, uzun ve paralel", "In long, parallel rows"),
+          ],
+          answer: 1,
+          finding: walkText(
+            "İlk iki hangar 1913 ve 1916’da yapıldı. Artan tramvay filosuna yer açmak için 1921’de yanlarına üç hangar daha eklendi.",
+            "The first two barns went up in 1913 and 1916. Three more were built alongside them in 1921, giving the streetcar fleet more room.",
+          ),
+        },
       ],
       [
-        walkText("Kapalı sokak", "The covered street"),
+        walkText("Kapalı sokak", "Covered street"),
         walkText(
-          "Açık olduğu saatlerde kapalı geçide gir. Hangarın iç hacminin etkinlik mekânı olarak nasıl kullanıldığına bak.",
-          "If the covered passage is open, step inside. How is the space inside the barn used for events?",
+          "2 numaralı hangarın girişinde dur. Kapılar kapalıysa dışarıda kal. Önünde uzanan hangarda iki uç arasında yürüyen insanları hayal et.",
+          "Stand outside the entrance to Barn 2. If the doors are shut, stay here. Picture people walking from one end of this barn to the other.",
         ),
         "https://dtah.com/work/artscape-wychwood-barns",
         "repair-barns",
+        {
+          question: walkText(
+            "Eski onarım alanında yürürken bugün hangisine rastlayabilirsin?",
+            "What might you pass as you walk through the former repair hall today?",
+          ),
+          choices: [
+            walkText(
+              "Kapalı sokakta pazar tezgâhlarına",
+              "Market stalls along a covered street",
+            ),
+            walkText(
+              "Sırada bakım bekleyen tramvaylara",
+              "Streetcars waiting for repairs",
+            ),
+          ],
+          answer: 0,
+          finding: walkText(
+            "1913’ten kalan bu hangar bir uçtan öbürüne geçit veriyor. Aynı uzun mekânda pazar kurulabiliyor, sergi ve mahalle buluşmaları düzenlenebiliyor.",
+            "The 1913 barn became a passage through the complex. Its length also makes room for markets, exhibitions and neighbourhood gatherings.",
+          ),
+        },
       ],
       [
-        "Wychwood Barns Park",
+        walkText("Wychwood Barns Park", "Wychwood Barns Park"),
         walkText(
-          "Parktan yapıya geri bak. Aynı sahada onarım, etkinlik ve günlük mahalle yaşamının yerini karşılaştır.",
-          "From the park, look back at the barns. Compare the space once used for repairs with the space people use for events and everyday neighbourhood life.",
+          "Parktan 5 numaralı hangarın açık hava geçidine bak. Başını kaldırıp yol boyunca aynı aralıklarla tekrarlanan yapı izini ara.",
+          "From the park, look towards the open-air walkway at Barn 5. Look up and follow the repeating shapes along the path.",
         ),
-        "https://www.wychwoodbarns.ca/wychwood-barns-park",
+        "https://www.toronto.ca/city-government/planning-development/construction-new-facilities/park-facility-projects/wychwood-barns-park-barn-5-repairs/",
         "barns-park",
+        {
+          question: walkText(
+            "Eski hangarın nerede uzandığını bugün hangi iz gösteriyor?",
+            "What still traces the line of the former barn?",
+          ),
+          choices: [
+            walkText(
+              "Bir sıra kemerli tuğla kapı",
+              "A row of arched brick doorways",
+            ),
+            walkText("Bir sıra beton sütun", "A row of concrete columns"),
+          ],
+          answer: 1,
+          finding: walkText(
+            "5 numaralı hangarın beton sütunları artık açık hava yolunu sınırlıyor. Belediye bu sütunları onardı. Parktan bakınca eski hangarın doğrultusunu hâlâ seçebilirsin.",
+            "The concrete columns of Barn 5 now line an outdoor path. The city repaired them, leaving the course of the old barn visible from the park.",
+          ),
+        },
       ],
     ],
     walk: walkText(
       "Aynı yapı ve park çevresi. Kapalı geçit erişilemiyorsa kamusal dış alandan devam et.",
-      "This walk stays around the barns and the park. If the covered passage is closed, continue through the public outdoor space.",
+      "Walk around the barns and park. Stay outside if the covered street is closed.",
     ),
   },
   {
@@ -536,6 +593,91 @@ function collectFieldFind(stopID) {
   }
 }
 
+function mountWychwoodStudy(header) {
+  const periods = [
+    [
+      1913,
+      walkText(
+        "İlk hangar tramvayları barındırmak ve onarmak için inşa edildi.",
+        "The first barn housed streetcars and gave crews a place to repair them.",
+      ),
+    ],
+    [
+      1916,
+      walkText(
+        "İlk hangarın güneyine ikinci bir hangar eklendi. Bu iki eski yapı bugün grubun ortasında kalıyor.",
+        "A second barn rose immediately south of the first. Those two early buildings now sit in the middle of the group.",
+      ),
+    ],
+    [
+      1921,
+      walkText(
+        "Kuzeye bir, güneye iki hangar daha eklendi. Aynı sırada artık beş hangar vardı.",
+        "One new barn extended the row to the north, and two more extended it south. There were now five.",
+      ),
+    ],
+  ];
+  const study = document.createElement("details");
+  study.className = "barn-study";
+  const make = (tag, content) => {
+    const element = document.createElement(tag);
+    element.textContent = content;
+    return element;
+  };
+  study.append(
+    make(
+      "summary",
+      walkText("Hangarlar nasıl büyüdü?", "How did the barns grow?"),
+    ),
+  );
+  const years = document.createElement("div");
+  years.className = "actions";
+  years.setAttribute("role", "group");
+  years.setAttribute("aria-label", walkText("Yapım yılı", "Construction year"));
+  const diagram = document.createElement("div");
+  diagram.className = "barn-plan";
+  diagram.setAttribute("aria-hidden", "true");
+  diagram.append(make("span", walkText("Kuzey", "North")));
+  const bays = [1921, 1913, 1916, 1921, 1921].map((year) => {
+    const bay = make("i", year);
+    diagram.append(bay);
+    return bay;
+  });
+  diagram.append(make("span", walkText("Güney", "South")));
+  const caption = make("p", "");
+  caption.setAttribute("role", "status");
+  const source = make(
+    "a",
+    walkText(
+      "Toronto Belediyesi · mimari kayıt (PDF)",
+      "City of Toronto · architectural record (PDF)",
+    ),
+  );
+  source.href =
+    "https://www.toronto.ca/legdocs/mmis/2007/te/bgrd/backgroundfile-4913.pdf";
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  const select = (year, text) => {
+    for (const button of years.children)
+      button.setAttribute(
+        "aria-pressed",
+        String(button.textContent === String(year)),
+      );
+    for (const bay of bays)
+      bay.classList.toggle("built", Number(bay.textContent) <= year);
+    caption.textContent = text;
+  };
+  for (const [year, text] of periods) {
+    const button = make("button", year);
+    button.type = "button";
+    button.addEventListener("click", () => select(year, text));
+    years.append(button);
+  }
+  select(...periods[0]);
+  study.append(years, diagram, caption, source);
+  header.after(study);
+}
+
 function mountFieldClue(item, clue, refreshCollection) {
   const stopID = item.querySelector("h4").id;
   if (clue.point) mountParkPoint(item, clue);
@@ -676,6 +818,8 @@ function mountWalks() {
       <p>${walkText("Yürüyüşleri ücretsiz kaydedip internet olmadan gezebilirsin.", "Save the walks for free to use them offline.")}</p>
       <button id="download">${walkText("Çevrimdışı paketi hazırla", "Save walks for offline use")}</button>
       <p id="offline-status" role="status">${walkText("Durak metinleri paketlenir. Dış kaynak sayfaları bağlantı gerektirir.", "Stop descriptions are saved on this device. External sources need an internet connection.")}</p>`;
+    if (id === "wychwood")
+      mountWychwoodStudy(panel.querySelector(".walk-header"));
     if (stops.some((stop) => stop[4]?.point)) {
       const credit = document.createElement("p");
       const link = document.createElement("a");
