@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Assay — Privacy</title>
-<meta name="description" content="Assay collects nothing. Photos are classified on the device and never leave it; the app makes no network requests.">
+<meta name="description" content="Assay collects nothing. Photos and nutrition labels are read on the device and never leave it; the app makes no network requests of its own.">
 <style>body{background:#f8f7f3;color:#1a1916;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.7;margin:0}
 .wrap{max-width:660px;margin:0 auto;padding:64px 24px}
 h1{font-size:1.6rem;margin:0 0 6px}
@@ -15,45 +15,52 @@ code{background:#eeece5;padding:1px 5px;border-radius:3px;font-size:.88em}
 .lead{font-size:1.02rem;color:#333}
 .note{border-left:3px solid #34d6a8;padding-left:14px;color:#3d3c37}</style></head><body><div class="wrap">
 <h1>Assay — Privacy</h1>
-<p class="lead">Assay collects nothing. There is no account, no analytics, no crash reporting and no server.</p>
+<p><small>Updated 2 December 2026 for Assay 1.5.</small></p>
+<p class="lead">Assay collects nothing. There is no account, no analytics, no crash reporting, no advertising and no server.</p>
 
-<h2>Your photos</h2>
-<p>When you pick a photo, it is classified <strong>on your iPhone</strong> using Apple's on-device image classifier. The photo is not uploaded, not copied into the app's storage, and not shared with anyone. Assay keeps only the resulting estimate — a food name and three numbers — not the image.</p>
+<h2>Your photos and nutrition labels</h2>
+<p>When you take or pick a photo of a meal, it is classified on your device with Apple’s on-device image classifier. When you photograph a nutrition label, its text is read on your device with Apple’s on-device text recognition. The photo is shown on the result screen while it is open, and then it is released: it is not uploaded, not copied into the app’s storage and not shared with anyone. Assay keeps only the result you save — a food name and its calorie, protein, carbohydrate and fat ranges.</p>
+
+<h2>Describe a meal</h2>
+<p>On devices with Apple Intelligence, “Describe a meal” matches your words to foods in Assay’s table using Apple’s on-device language model. Your text is not sent to Norea or to any third party.</p>
 
 <h2>Your food log</h2>
-<p>Your meals (with their calorie and protein, carbohydrate and fat ranges), weigh-ins, body mass, goal and activity settings are stored in the app's own container on your device. They are not synced, not backed up to a Norea server (there is none), and are removed when you delete the app.</p>
+<p>Your meals, weigh-ins, body mass, goal and activity settings are stored in the app’s own container on your device and are removed when you delete the app. They are included in your device’s own iCloud or computer backup if you use one; Assay has no server of its own.</p>
+<p><strong>Apple Watch.</strong> If you use Assay on a paired Apple Watch, your phone sends the watch today’s and yesterday’s meals, your favorite meals, your settings (without your weight) and whether Assay Pro is active, and the watch sends the phone the meals you log on your wrist. This uses Apple’s WatchConnectivity link between your own paired devices; it does not pass through any Norea server. Weigh-ins and Apple Health data are not sent to the watch.</p>
+
+<h2>Export</h2>
+<p>With Assay Pro you can export your meals and weigh-ins as a CSV file. The file is created on your device and goes only where you choose to send it in the share sheet.</p>
 
 <h2>Network</h2>
-<p class="note">Assay makes no network requests. This is not a promise about intent — it is a property of the binary. The build pipeline fails if <code>URLSession</code>, <code>URLRequest</code>, <code>NWConnection</code> or <code>CFNetwork</code> appears anywhere in the source. Writing a promise is not the same as keeping it, so the promise is measured.</p>
+<p class="note">Assay makes no network requests of its own. This is not only a promise — the build pipeline fails if <code>URLSession</code>, <code>URLRequest</code>, <code>NWConnection</code> or <code>CFNetwork</code> appears in the app’s source. Purchases are handled by Apple’s App Store (see below); links to this page, the terms and support open in your browser or mail app.</p>
 
 <h2>Assay Pro purchases</h2>
-<p>Assay Pro is an auto-renewing subscription sold and handled entirely by Apple through the App Store. Assay never sees your name, Apple Account or payment details; it only asks the system whether a Pro subscription is active on this device. Manage or cancel it in Settings › Apple Account › Subscriptions.</p>
+<p>Assay Pro is sold by Apple through the App Store as an auto-renewing subscription (monthly or yearly) and, where offered, as a one-time purchase. Assay never sees your name, Apple Account or payment details; it only asks the system whether Assay Pro is active. Manage or cancel a subscription in Settings › Apple Account › Subscriptions.</p>
+
+<h2>Notifications</h2>
+<p>Only if you start a free trial and leave “Remind me 2 days before it ends” on, Assay asks for permission to schedule one local notification on your device before the trial ends. No server is involved and nothing is sent anywhere. You can turn notifications off in Settings › Notifications › Assay.</p>
 
 <h2>Permissions</h2>
-<p><strong>Camera</strong> and <strong>Photo Library</strong> are requested only so you can supply a meal photo. Both are optional: you can pick a food from the list by hand and the app works fully.</p>
-<p><strong>Apple Health</strong> (read access to Weight only) is requested only when you tap <em>Import from Apple Health</em>. It is optional: you can type your weigh-ins yourself.</p>
+<ul>
+<li><strong>Camera and Photos:</strong> only so you can supply a meal photo or a nutrition label. Both are optional: you can search for a food or type the values yourself.</li>
+<li><strong>Apple Health (read Weight only):</strong> requested only when you tap Import from Apple Health. Optional.</li>
+<li><strong>Notifications:</strong> only for the optional trial reminder described above.</li>
+</ul>
 
 <h2>Health data</h2>
-<p>Connecting Apple Health is optional (from Assay 1.3). If you tap <em>Import from Apple Health</em> on the weigh-in screen and allow it, Assay <strong>reads one thing: your body weight</strong>. It never writes to Health and never asks for any other type of health data.</p>
-<ul>
-<li>Imported weigh-ins are stored with your own weigh-ins in the app's container on your device — one per day, the first of the day. A day you typed yourself is never replaced.</li>
-<li>Health data is not sent anywhere, not used for advertising or marketing, not sold, and not shared with anyone. Assay has no server and makes no network requests, so it has nowhere to send it.</li>
-<li>To stop, turn Weight off for Assay in the Health app (Sharing › Apps › Assay). Deleting the app removes everything it stored.</li>
-</ul>
-<p>Earlier versions do not connect to Apple Health. Your daily burn is a number you enter yourself, a table estimate, or (with Assay Pro) a measurement worked out on your device from your own logged meals and weigh-ins — and the app tells you which one it is using, with its band.</p>
+<p>If you allow it, Assay reads one thing from Apple Health: your body weight. It never writes to Health and never asks for any other type of health data. Imported weigh-ins are stored with your own weigh-ins on your device, one per day; a day you typed yourself is never replaced. Health data is not sent anywhere, not used for advertising or marketing, not sold and not shared with anyone — including your Apple Watch. To stop, turn Weight off for Assay in the Health app (Sharing › Apps › Assay).</p>
 
 <h2>Children</h2>
 <p>Assay is not directed at children and collects no data from anyone.</p>
 
 <h2>Contact</h2>
 <p><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
-<p><a href="./">About Assay</a> · <a href="support.html">Support</a></p>
 
 <div class="lang">
-<p><strong>Deutsch</strong> — Assay erhebt nichts. Fotos werden auf dem Gerät klassifiziert und verlassen es nie; die App stellt keine Netzwerkanfragen. Es gibt kein Konto und keinen Server.</p>
-<p><strong>Español</strong> — Assay no recopila nada. Las fotos se clasifican en el dispositivo y nunca salen de él; la app no hace peticiones de red. No hay cuenta ni servidor.</p>
-<p><strong>Français</strong> — Assay ne collecte rien. Les photos sont classées sur l’appareil et n’en sortent jamais ; l’app ne fait aucune requête réseau. Ni compte, ni serveur.</p>
-<p><strong>日本語</strong> — Assay は何も収集しません。写真は端末上で分類され、外部に送信されません。ネットワーク通信は一切行わず、アカウントもサーバーもありません。</p>
-<p><strong>Türkçe</strong> — Assay hiçbir şey toplamıyor. Fotoğraflar cihazda sınıflandırılıyor ve cihazdan hiç çıkmıyor; uygulama hiçbir ağ isteği yapmıyor. Hesap da yok, sunucu da.</p>
+<p lang="de"><strong>Deutsch</strong> — Assay erhebt nichts. Fotos und Nährwerttabellen werden auf dem Gerät gelesen und verlassen es nie; die App stellt keine eigenen Netzwerkanfragen. Die letzten Mahlzeiten, Favoriten und Einstellungen werden über Apples WatchConnectivity auf deine gekoppelte Apple Watch gespiegelt; Wägungen und Health-Daten nicht. Kein Konto, kein Server.</p>
+<p lang="es"><strong>Español</strong> — Assay no recopila nada. Las fotos y etiquetas se leen en el dispositivo y nunca salen de él; la app no hace peticiones de red propias. Las comidas recientes, los favoritos y los ajustes se copian a tu Apple Watch enlazado mediante WatchConnectivity de Apple; los pesajes y los datos de Salud no. Sin cuenta ni servidor.</p>
+<p lang="fr"><strong>Français</strong> — Assay ne collecte rien. Photos et étiquettes sont lues sur l’appareil et n’en sortent jamais ; l’app ne fait aucune requête réseau propre. Les repas récents, favoris et réglages sont copiés sur votre Apple Watch jumelée via WatchConnectivity d’Apple ; pas les pesées ni les données Santé. Ni compte, ni serveur.</p>
+<p lang="ja"><strong>日本語</strong> — Assay は何も収集しません。写真と栄養成分表示は端末上で読み取られ、外部に送信されません。アプリ独自のネットワーク通信はありません。最近の食事・お気に入り・設定は Apple の WatchConnectivity でペアリングした Apple Watch に同期されますが、体重とヘルスケアのデータは送りません。アカウントもサーバーもありません。</p>
+<p lang="tr"><strong>Türkçe</strong> — Assay hiçbir şey toplamaz. Fotoğraflar ve etiketler cihazda okunur, dışarı çıkmaz; uygulamanın kendi ağ isteği yoktur. Son öğünler, favoriler ve ayarlar Apple’ın WatchConnectivity bağlantısıyla eşli Apple Watch’a aktarılır; tartılar ve Sağlık verisi aktarılmaz. Hesap yok, sunucu yok.</p>
 </div>
 </div></body></html>
