@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duel · Prooflane</title><meta name="description" content="A friend has challenged you to ten timed UCAT quantitative reasoning questions in Prooflane."><meta name="robots" content="noindex"><link rel="stylesheet" href="style.css"></head><body><main><header><a class="wordmark" href="./">Prooflane</a></header>
+<section class="hero"><h1>You have been challenged</h1><p id="line">Ten timed UCAT quantitative reasoning questions. Same set, same clock.</p></section>
+<section class="panel"><div class="actions"><a id="open" class="primary" href="prooflane://duel" style="display:block;text-align:center;padding:12px;border-radius:11px;text-decoration:none;color:white">Open the duel in Prooflane</a><a id="store" href="https://apps.apple.com/app/id6841656387" style="display:block;text-align:center;padding:12px">Get Prooflane on the App Store</a></div><p>Already have Prooflane? The duel opens on the same ten questions your friend answered. Otherwise install it, come back to this link and tap “Open the duel in Prooflane”.</p><p>Independent practice. Not affiliated with or endorsed by the UCAT Consortium.</p></section>
+<footer><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></footer>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var seed=(q.get('seed')||'').toLowerCase();
+  if(!/^[0-9a-z]{1,16}$/.test(seed)){document.getElementById('open').style.display='none';return;}
+  var score=q.get('score'),time=q.get('time');
+  var url='prooflane://duel?seed='+seed;
+  if(score&&/^\d{1,2}$/.test(score)){url+='&score='+score;}else{score=null;}
+  if(time&&/^\d{1,5}$/.test(time)){url+='&time='+time;}else{time=null;}
+  document.getElementById('open').setAttribute('href',url);
+  if(score){var t=time?(Math.floor(time/60)+':'+String(time%60).padStart(2,'0')):null;
+    document.getElementById('line').textContent='Your friend scored '+score+'/10'+(t?' in '+t:'')+'. Can you beat it?';}
+})();
+</script></body></html>
