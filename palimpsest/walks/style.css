@@ -76,3 +76,10 @@ header { flex-wrap: wrap; gap: .45rem; }
 #noted-stops h3 { font-size:1.2rem; }
 #noted-stops nav { margin-block:.4rem 1rem; }
 #noted-stops a { display:inline-flex; align-items:center; min-height:44px; padding-inline-end:.75rem; }
+
+#found-cards { margin-block:2rem; }
+#found-cards ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 17rem),1fr)); gap:.85rem; padding:0; }
+#found-cards li { background:#fffdf6; border:1px solid #b5baaa; border-top:4px solid var(--route-color); padding:1rem; border-radius:.65rem; overflow-wrap:anywhere; }
+#found-cards h4 { font-family:Georgia,serif; }
+#found-cards a, .finds-link { padding-block:.5rem; }
+#found-cards a, .finds-link:not([hidden]) { display:inline-flex; min-height:44px; align-items:center; }

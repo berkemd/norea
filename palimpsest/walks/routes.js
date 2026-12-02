@@ -515,7 +515,29 @@ function mountParkPoint(item, clue) {
   source.after(location);
 }
 
-function mountFieldClue(item, clue) {
+const findPrefix = "palimpsest.field-find.v1.";
+const tabOnlyFinds = new Set();
+
+function hasFieldFind(stopID) {
+  if (tabOnlyFinds.has(stopID)) return true;
+  try {
+    return localStorage.getItem(findPrefix + stopID) === "1";
+  } catch {
+    return false;
+  }
+}
+
+function collectFieldFind(stopID) {
+  try {
+    localStorage.setItem(findPrefix + stopID, "1");
+    tabOnlyFinds.delete(stopID);
+  } catch {
+    tabOnlyFinds.add(stopID);
+  }
+}
+
+function mountFieldClue(item, clue, refreshCollection) {
+  const stopID = item.querySelector("h4").id;
   if (clue.point) mountParkPoint(item, clue);
   const quiz = document.createElement("div");
   quiz.className = "field-notebook";
@@ -528,22 +550,47 @@ function mountFieldClue(item, clue) {
   choices.setAttribute("aria-labelledby", question.id);
   const feedback = document.createElement("p");
   feedback.setAttribute("role", "status");
+  const collectionLink = document.createElement("a");
+  collectionLink.className = "finds-link";
+  collectionLink.href = "#found-cards";
+  collectionLink.textContent = walkText(
+    "Bulduğum kartları aç",
+    "Open my finds",
+  );
+  function restoreFinding() {
+    const earned = hasFieldFind(stopID);
+    collectionLink.hidden = !earned;
+    feedback.textContent = earned
+      ? walkText("Doğru. ", "Correct. ") + clue.finding
+      : "";
+    if (tabOnlyFinds.has(stopID)) {
+      feedback.textContent += walkText(
+        " Bu kart yalnızca bu sekmede saklanıyor.",
+        " This card is saved only in this tab.",
+      );
+    }
+  }
+  item.addEventListener("field-find-changed", restoreFinding);
+  restoreFinding();
   clue.choices.forEach((choice, index) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = choice;
     button.addEventListener("click", () => {
-      feedback.textContent =
-        index === clue.answer
-          ? walkText("Doğru. ", "Correct. ") + clue.finding
-          : walkText(
-              "Bir kez daha bak ve başka bir yanıt dene.",
-              "Take another look and try another answer.",
-            );
+      if (index === clue.answer) {
+        collectFieldFind(stopID);
+        restoreFinding();
+        refreshCollection();
+      } else {
+        feedback.textContent = walkText(
+          "Bir kez daha bak ve başka bir yanıt dene.",
+          "Take another look and try another answer.",
+        );
+      }
     });
     choices.append(button);
   });
-  quiz.append(question, choices, feedback);
+  quiz.append(question, choices, feedback, collectionLink);
   item.querySelector("label").before(quiz);
 }
 
@@ -641,7 +688,7 @@ function mountWalks() {
     }
     panel.querySelectorAll(".stops > li").forEach((item, index) => {
       const clue = stops[index][4];
-      if (clue) mountFieldClue(item, clue);
+      if (clue) mountFieldClue(item, clue, renderFinds);
       mountObservations(item, renderNotebookIndex);
     });
     const boxes = [...panel.querySelectorAll("[data-stop]")];
@@ -823,6 +870,46 @@ function mountWalks() {
     }
     section.hidden = !nav.childElementCount;
   }
+  function renderFinds() {
+    const section = document.getElementById("found-cards");
+    const list = section.querySelector("ul");
+    for (const walk of walks) {
+      for (const [label, , url, slug, clue] of walk.stops) {
+        if (!clue) continue;
+        const id = "walk-" + walk.id + "-" + slug;
+        const card = document.getElementById("find-" + id);
+        if (!hasFieldFind(id)) {
+          card?.remove();
+          continue;
+        }
+        if (card) continue;
+        const entry = document.createElement("li");
+        entry.id = "find-" + id;
+        entry.style.setProperty("--route-color", walk.color);
+        const neighborhood = document.createElement("span");
+        neighborhood.className = "tag";
+        neighborhood.textContent = walk.name;
+        const heading = document.createElement("h4");
+        const link = document.createElement("a");
+        link.href = "#" + id;
+        link.textContent = label;
+        heading.append(link);
+        const finding = document.createElement("p");
+        finding.textContent = clue.finding;
+        const source = document.createElement("a");
+        source.href = url;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent =
+          walkText("Kaynak · ", "Source · ") + new URL(url).hostname;
+        entry.append(neighborhood, heading, finding, source);
+        list.append(entry);
+      }
+    }
+    section.hidden = !list.childElementCount;
+    document.getElementById("finds-shortcut").hidden = section.hidden;
+  }
+
   function findStop(hash) {
     for (const walk of walks) {
       for (const stop of walk.stops) {
@@ -847,6 +934,16 @@ function mountWalks() {
       refreshProgress();
     if (event.key === null || event.key.startsWith("palimpsest-walk-"))
       updateStoryLink();
+    if (event.key === null || event.key.startsWith(findPrefix)) {
+      renderFinds();
+      for (const item of panel.querySelectorAll(".stops > li")) {
+        if (
+          event.key === null ||
+          event.key === findPrefix + item.querySelector("h4").id
+        )
+          item.dispatchEvent(new Event("field-find-changed"));
+      }
+    }
     if (event.key !== null && !event.key.startsWith(observationPrefix)) return;
     renderNotebookIndex();
     for (const view of panel.querySelectorAll(
@@ -856,6 +953,7 @@ function mountWalks() {
     }
   });
   window.addEventListener("hashchange", openLinkedStop);
+  renderFinds();
   if (!openLinkedStop()) show();
   updateStoryLink();
   renderNotebookIndex();
