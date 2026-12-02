@@ -1098,5 +1098,95 @@ globalThis.PalimpsestPlaces = [
         }
       }
     ]
+  },
+  {
+    "city": "Oslo",
+    "area": "Tullinløkka",
+    "latitude": 59.91695,
+    "longitude": 10.73505,
+    "places": [
+      {
+        "id": "Q3356148",
+        "name": "Museum of Cultural History",
+        "latitude": 59.916806,
+        "longitude": 10.735472,
+        "year": "1999",
+        "source": "https://www.khm.uio.no/english/research/projects/previous-projects/gokstad/partners/",
+        "card": {
+          "name": {
+            "en": "Historical Museum (Historisk museum)",
+            "tr": "Tarih Müzesi (Historisk museum)"
+          },
+          "observation": {
+            "en": "Start at Frederiks gate 2. From the pavement, look past the entrance ornaments to the broad wall behind them. The pin marks the museum building.",
+            "tr": "Frederiks gate 2’den başla. Kaldırımdan girişteki süslemelerin arkasına, cephenin geniş yüzeyine bak. Harita işareti müze binasını gösteriyor."
+          },
+          "question": {
+            "en": "Which material gives the museum façade its colour?",
+            "tr": "Müzenin cephesine rengini hangi malzeme veriyor?"
+          },
+          "choices": [
+            {
+              "en": "Yellow brick",
+              "tr": "Sarı tuğla"
+            },
+            {
+              "en": "Grey granite",
+              "tr": "Gri granit"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "The architect used imported yellow brick. The Historical Museum opened here in 1904. The 1999 date belongs to the University of Oslo’s Museum of Cultural History, formed by bringing several collections together.",
+            "tr": "Mimar cephede ithal sarı tuğla kullandı. Tarih Müzesi bu binada 1904’te açıldı. 1999 ise Oslo Üniversitesinin çeşitli koleksiyonları bir araya getirerek Kültür Tarihi Müzesini kurduğu yıl."
+          },
+          "source": "https://www.historiskmuseum.no/english/about/buildings/index.html",
+          "publisher": "Historisk museum · Universitetet i Oslo",
+          "comparisonSource": {
+            "name": "Kulturhistorisk museum · Universitetet i Oslo",
+            "url": "https://www.khm.uio.no/english/research/projects/previous-projects/gokstad/partners/"
+          }
+        }
+      },
+      {
+        "id": "Q1772519",
+        "name": "Kunstnernes Hus",
+        "latitude": 59.9193,
+        "longitude": 10.7306,
+        "year": "1930",
+        "source": "https://kunstnerneshus.no/en/about/history",
+        "card": {
+          "name": {
+            "en": "Kunstnernes Hus",
+            "tr": "Kunstnernes Hus"
+          },
+          "observation": {
+            "en": "Continue northwest to Wergelandsveien 17. Look at the sculptures standing guard in front of the artists’ house. The pin marks the building.",
+            "tr": "Kuzeybatıya, Wergelandsveien 17’ye yürü. Sanatçılar evinin önünde nöbet tutan heykellere bak. Harita işareti binayı gösteriyor."
+          },
+          "question": {
+            "en": "Which animals greet visitors outside Kunstnernes Hus?",
+            "tr": "Kunstnernes Hus’un önünde ziyaretçileri hangi hayvanlar karşılıyor?"
+          },
+          "choices": [
+            {
+              "en": "Stags",
+              "tr": "Geyikler"
+            },
+            {
+              "en": "Lions",
+              "tr": "Aslanlar"
+            }
+          ],
+          "answer": 1,
+          "finding": {
+            "en": "Ørnulf Bast’s bronze lions arrived in spring 1931. Visitors to the opening exhibition on 1 October 1930 would have seen the building before the lions took their places.",
+            "tr": "Ørnulf Bast’ın bronz aslanları 1931 baharında yerlerine kondu. 1 Ekim 1930’da açılış sergisine gelenler binayı bu heykeller olmadan görmüştü."
+          },
+          "source": "https://kunstnerneshus.no/en/about/history",
+          "publisher": "Kunstnernes Hus"
+        }
+      }
+    ]
   }
 ];
