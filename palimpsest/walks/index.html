@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-en="Palimpsest · Neighborhood field walks">
+      Palimpsest · Mahallendeki izler
+    </title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="language.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="routes.js" defer></script>
+    <script src="discovery-places.js" defer></script>
+    <script type="module" src="discovery.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong>Palimpsest</strong>
+      <div class="header-actions">
+        <label
+          for="walk-language"
+          class="visually-hidden"
+          data-en="Walk language"
+          >Yürüyüş dili</label
+        >
+        <select id="walk-language" hidden>
+          <option value="tr" lang="tr">Türkçe</option>
+          <option value="en" lang="en">English</option>
+        </select>
+        <button id="saved" aria-pressed="false" data-en="Saved places">
+          Kaydedilenler
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <h1 data-en="Read the streets around you">Mahallendeki izler</h1>
+        <p data-en="Discover how the places you pass every day have changed.">
+          Her gün önünden geçtiğin yerin nasıl değiştiğini gör.
+        </p>
+        <label for="search" data-en="Neighborhood, city or place"
+          >Mahalle, şehir veya yer</label
+        ><input
+          id="search"
+          type="search"
+          placeholder="Belleville, Toronto, Zürich…"
+        />
+      </section>
+      <nav
+        id="places"
+        data-en-label="Neighborhoods"
+        aria-label="Mahalleler"
+      ></nav>
+      <p id="empty" hidden></p>
+      <article id="story" aria-live="polite"></article>
+      <section id="collection" aria-labelledby="collection-title">
+        <h2 id="collection-title" data-en="Neighborhood walks">
+          Mahalle yürüyüşleri
+        </h2>
+        <nav
+          id="route-tabs"
+          data-en-label="Walks"
+          aria-label="Yürüyüşler"
+        ></nav>
+        <div id="route"></div>
+      </section>
+      <section id="kesif" aria-labelledby="kesif-title">
+        <h2 id="kesif-title" data-en="Find a walk near your destination">
+          Hedefinde bir yürüyüş bul
+        </h2>
+        <form id="discover-form">
+          <label
+            for="destination"
+            data-en="Place name in English, or latitude and longitude"
+            >Yer adı (İngilizce) veya enlem, boylam</label
+          >
+          <input
+            id="destination"
+            required
+            maxlength="120"
+            placeholder="South Kensington"
+            aria-describedby="discovery-privacy"
+          />
+          <button type="submit" value="offline" data-en="Search offline">Çevrimdışı ara</button>
+          <button type="submit" value="live" data-en="Search live sources">
+            Canlı kaynaklarda ara
+          </button>
+          <p
+            id="discovery-privacy"
+            data-en="Offline searches stay on this device. Choosing live sources sends the destination you entered to Wikimedia. Opening a map link sends the stop’s coordinates to Apple Maps."
+          >
+            Çevrimdışı arama bu cihazda kalır. Canlı aramayı seçtiğinde girdiğin hedef
+            Wikimedia’ya gönderilir. Harita bağlantısını açarsan durağın koordinatları
+            Apple Haritalar’a gönderilir.
+          </p>
+          <details id="offline-coverage">
+            <summary data-en="Offline areas">Çevrimdışı bölgeler</summary>
+            <div id="offline-areas" class="actions"></div>
+          </details>
+        </form>
+        <p id="discovery-status" role="status"></p>
+        <section
+          id="destination-choices"
+          hidden
+          aria-labelledby="destination-choices-title"
+        >
+          <h3
+            id="destination-choices-title"
+            tabindex="-1"
+            data-en="Choose a place"
+          >
+            Bir yer seç
+          </h3>
+          <div class="actions"></div>
+        </section>
+        <section id="walk-library" hidden aria-labelledby="library-title">
+          <h3 id="library-title" data-en="My walks">Yürüyüşlerim</h3>
+          <label for="saved-walk" data-en="Open a saved walk"
+            >Kayıtlı yürüyüşü aç</label
+          >
+          <select
+            id="saved-walk"
+            style="font: inherit; max-width: 100%; min-height: 44px"
+          ></select>
+          <a
+            id="export-walk"
+            data-en="Download walk for iPhone (.json)"
+            download
+            hidden
+            >iPhone için yürüyüşü indir (.json)</a
+          >
+          <button id="remove-walk" data-en="Delete selected walk" type="button">
+            Seçili yürüyüşü sil
+          </button>
+        </section>
+        <article
+          id="discovery-cards"
+          data-en-label="Discovery cards"
+          aria-label="Keşif kartları"
+        ></article>
+      </section>
+    </main>
+  </body>
+</html>

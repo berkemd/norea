@@ -1,0 +1,1239 @@
+const language =
+  document.documentElement?.lang?.split("-")[0] === "en" ? "en" : "tr";
+const copy = (tr, en) => (language === "en" ? en : tr);
+
+function sourceName(stop) {
+  return language === "en" && typeof stop.englishName === "string"
+    ? stop.englishName
+    : stop.name;
+}
+
+function stopName(stop) {
+  return fieldCard(stop)?.name[language] ?? sourceName(stop);
+}
+
+function centuryLabel(century) {
+  if (language === "tr") return century + ". yüzyıl";
+  const rule = new Intl.PluralRules("en", { type: "ordinal" }).select(century);
+  const suffix = { one: "st", two: "nd", few: "rd", other: "th" }[rule];
+  return century + suffix + " century";
+}
+
+const wiki = "https://en.wikipedia.org/w/api.php";
+const wikidata = "https://www.wikidata.org/w/api.php";
+const venues = new Set([
+  "Q33506",
+  "Q40357",
+  "Q17455058",
+  "Q3196771",
+  "Q1863818",
+  "Q207694",
+  "Q856234",
+  "Q856584",
+]);
+const legacyKey = "palimpsest.discovery.last.v1";
+const form = document.querySelector("#discover-form");
+const status = document.querySelector("#discovery-status");
+const panel = document.querySelector("#discovery-cards");
+const prefix = "palimpsest.discovery.walk.v2.";
+const selectedKey = "palimpsest.discovery.selected.v2";
+const library = document.querySelector("#walk-library");
+const picker = document.querySelector("#saved-walk");
+const download = document.querySelector("#export-walk");
+const savedWalks = new Map();
+let walk;
+
+function walkId(item) {
+  return item.stops.map((stop) => stop.id).join("-");
+}
+
+function validWalk(item) {
+  return (
+    Array.isArray(item?.stops) &&
+    item.stops.length >= 2 &&
+    item.stops.length <= 3 &&
+    Number.isInteger(item.index) &&
+    item.index >= 0 &&
+    item.index <= item.stops.length &&
+    typeof item.revealed === "boolean" &&
+    item.stops.every(
+      (s) =>
+        s &&
+        typeof s.id === "string" &&
+        /^Q\d+$/.test(s.id) &&
+        typeof s.name === "string" &&
+        typeof s.year === "string" &&
+        /^\d{4}$/.test(s.year) &&
+        Number.isFinite(s.metres),
+    )
+  );
+}
+
+function rememberSelection() {
+  try {
+    if (walk) localStorage.setItem(selectedKey, walkId(walk));
+    else localStorage.removeItem(selectedKey);
+  } catch {}
+}
+
+function loadLibrary() {
+  try {
+    for (const key of Object.keys(localStorage).filter((k) =>
+      k.startsWith(prefix),
+    )) {
+      try {
+        const item = JSON.parse(localStorage.getItem(key));
+        if (validWalk(item) && prefix + walkId(item) === key)
+          savedWalks.set(walkId(item), item);
+      } catch {}
+    }
+    walk =
+      savedWalks.get(localStorage.getItem(selectedKey)) ??
+      savedWalks.values().next().value;
+    const legacy = JSON.parse(localStorage.getItem(legacyKey));
+    if (validWalk(legacy)) {
+      const id = walkId(legacy);
+      if (!savedWalks.has(id)) {
+        savedWalks.set(id, legacy);
+        walk ??= legacy;
+        localStorage.setItem(prefix + id, JSON.stringify(legacy));
+      }
+      localStorage.removeItem(legacyKey);
+      rememberSelection();
+    }
+  } catch {}
+}
+
+function renderLibrary() {
+  library.hidden = !savedWalks.size;
+  prepareDownload(walk);
+  picker.replaceChildren();
+  for (const [id, item] of savedWalks) {
+    const title = item.stops.map(stopName).join(" → ");
+    const option = element(
+      "option",
+      title +
+        " · " +
+        item.index +
+        "/" +
+        item.stops.length +
+        copy(" tamamlandı", " completed"),
+    );
+    option.value = id;
+    picker.append(option);
+  }
+  if (walk) picker.value = walkId(walk);
+}
+
+picker.addEventListener("change", () => {
+  resetSearch();
+  walk = savedWalks.get(picker.value);
+  rememberSelection();
+  status.textContent = "";
+  renderWalk();
+});
+
+document.querySelector("#remove-walk").addEventListener("click", () => {
+  if (
+    !walk ||
+    !window.confirm(
+      copy(
+        stopName(walk.stops[0]) +
+          " ile başlayan yürüyüş ve ilerlemesi bu cihazdan silinsin mi?",
+        "Delete the walk starting at " +
+          stopName(walk.stops[0]) +
+          " and its progress from this device?",
+      ),
+    )
+  )
+    return;
+  const id = walkId(walk);
+  try {
+    const old = localStorage.getItem(legacyKey);
+    if (old) {
+      let legacy;
+      try {
+        legacy = JSON.parse(old);
+      } catch {}
+      if (validWalk(legacy) && walkId(legacy) === id)
+        localStorage.removeItem(legacyKey);
+    }
+    localStorage.removeItem(prefix + id);
+  } catch {
+    status.textContent = copy(
+      "Tarayıcı kaydın silinmesine izin vermedi.",
+      "Your browser could not delete this saved walk.",
+    );
+    return;
+  }
+  savedWalks.delete(id);
+  walk = savedWalks.values().next().value;
+  rememberSelection();
+  status.textContent = copy("Seçilen yürüyüş silindi.", "Walk deleted.");
+  renderWalk();
+  (walk ? picker : form.querySelector("input")).focus();
+});
+
+class SourceRateLimit extends Error {}
+class SparseWalk extends Error {}
+
+async function request(endpoint, query, signal) {
+  const url = new URL(endpoint);
+  url.search = new URLSearchParams({
+    ...query,
+    format: "json",
+    formatversion: 2,
+    origin: "*",
+  });
+  const response = await fetch(url, {
+    credentials: "omit",
+    referrerPolicy: "no-referrer",
+    signal,
+  });
+  if (response.status === 429)
+    throw new SourceRateLimit(
+      copy(
+        "Wikimedia geçici olarak istekleri sınırladı. Biraz bekledikten sonra “Canlı kaynaklarda ara” ile yeniden deneyebilirsin.",
+        "Wikimedia is temporarily limiting requests. Wait a moment, then choose “Search live sources” to retry.",
+      ),
+    );
+  if (!response.ok)
+    throw new Error(
+      copy(
+        "Kaynak servisine ulaşılamadı.",
+        "The source service is unavailable.",
+      ),
+    );
+  const data = await response.json();
+  if (data.error)
+    throw new Error(
+      copy(
+        "Kaynak servisi aramayı tamamlayamadı.",
+        "The source service could not complete the search.",
+      ),
+    );
+  return data;
+}
+function distance([lat, lon], point) {
+  const rad = Math.PI / 180;
+  const hav =
+    Math.sin(((point.latitude - lat) * rad) / 2) ** 2 +
+    Math.cos(lat * rad) *
+      Math.cos(point.latitude * rad) *
+      Math.sin(((point.longitude - lon) * rad) / 2) ** 2;
+  return 12742017.6 * Math.asin(Math.min(1, Math.sqrt(hav)));
+}
+function hasPin(stop) {
+  return (
+    Number.isFinite(stop?.latitude) && Math.abs(stop.latitude) <= 90 &&
+    Number.isFinite(stop.longitude) && Math.abs(stop.longitude) <= 180
+  );
+}
+
+const ccpHistorySource = "https://ccp.org.au/about/purpose/";
+function isFormerCCPSite(stop) {
+  return (
+    stop?.id === "Q5062389" &&
+    hasPin(stop) &&
+    distance([-37.7972, 144.982], stop) <= 100
+  );
+}
+
+function renderWaypoint(current, previous) {
+  if (!hasPin(current) || isFormerCCPSite(current)) return;
+  if (hasPin(previous) && !isFormerCCPSite(previous)) {
+    const metres = Math.round(
+      distance([previous.latitude, previous.longitude], current),
+    );
+    panel.append(
+      element(
+        "p",
+        copy(
+          `Önceki duraktan kuş uçuşu ${metres} m.`,
+          `${metres} m from the previous stop in a straight line.`,
+        ),
+      ),
+    );
+  }
+  const pin = current.latitude + "," + current.longitude;
+  const map = element(
+    "a",
+    copy("Apple Haritalar’da göster", "Open in Apple Maps"),
+  );
+  map.href = "https://maps.apple.com/place?coordinate=" + pin;
+  map.target = "_blank";
+  map.rel = "noopener noreferrer";
+  panel.append(
+    element("p", copy("Durak koordinatları: ", "Stop coordinates: ") + pin),
+    map,
+  );
+}
+
+function currentStatement(claim, today) {
+  const q = claim.qualifiers;
+  if (q === undefined) return true;
+  if (!q || typeof q !== "object" || Array.isArray(q)) return false;
+  for (const key of ["P582", "P585"]) {
+    if (key in q && !(Array.isArray(q[key]) && q[key].length === 0))
+      return false;
+  }
+  if (!("P580" in q)) return true;
+  if (!Array.isArray(q.P580) || q.P580.length !== 1) return false;
+  const snak = q.P580[0];
+  if (
+    !snak ||
+    (snak.property !== undefined && snak.property !== "P580") ||
+    (snak.snaktype !== undefined && snak.snaktype !== "value")
+  )
+    return false;
+  const data = snak.datavalue;
+  if (!data || (data.type !== undefined && data.type !== "time")) return false;
+  const start = data.value;
+  if (
+    !start ||
+    ![9, 10, 11].includes(start.precision) ||
+    ![
+      "http://www.wikidata.org/entity/Q1985727",
+      "https://www.wikidata.org/entity/Q1985727",
+    ].includes(start.calendarmodel)
+  )
+    return false;
+  if (
+    ["before", "after", "timezone"].some(
+      (k) => start[k] !== undefined && start[k] !== 0,
+    )
+  )
+    return false;
+  if (typeof start.time !== "string" || start.time.length !== 21) return false;
+  const parts = /^\+(\d{4})-(\d{2})-(\d{2})T00:00:00Z$/.exec(start.time);
+  if (!parts) return false;
+  const [year, month, day] = parts.slice(1).map(Number);
+  if (!year || month > 12) return false;
+  if (!month) {
+    if (start.precision !== 9 || day !== 0) return false;
+  } else {
+    const leap = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    if (day > days[month - 1] || (start.precision === 11 && !day)) return false;
+  }
+  // A coarse start is known to have passed only after its entire period.
+  if (year !== today.getUTCFullYear()) return year < today.getUTCFullYear();
+  if (start.precision === 9) return false;
+  const currentMonth = today.getUTCMonth() + 1;
+  if (month !== currentMonth) return month < currentMonth;
+  return start.precision === 11 && day <= today.getUTCDate();
+}
+
+function claims(entity, key, today) {
+  if (!Array.isArray(entity.claims?.[key])) return [];
+  const available = entity.claims[key].filter(
+    (c) =>
+      c &&
+      c.rank !== "deprecated" &&
+      c.mainsnak?.datavalue &&
+      (key !== "P625" || currentStatement(c, today)),
+  );
+  const preferred = available.filter((c) => c.rank === "preferred");
+  return (preferred.length ? preferred : available).map(
+    (c) => c.mainsnak.datavalue.value,
+  );
+}
+function isCulturalVenue(entity) {
+  const types = claims(entity, "P31");
+  if (types.some((v) => venues.has(v.id))) return true;
+  return (
+    types.some((v) => v.id === "Q7075") &&
+    claims(entity, "P276").some((v) => /^Q[1-9][0-9]*$/.test(v?.id)) &&
+    claims(entity, "P791").some((v) => typeof v === "string" && v.trim() !== "")
+  );
+}
+// P518 distinguishes the institution's inception from that of its building.
+function venueInception(entity) {
+  const types = new Set(claims(entity, "P31").map((value) => value.id));
+  const active = (entity.claims?.P571 ?? []).filter((s) => s.rank !== "deprecated");
+  const scoped = active.filter((s) => {
+    const parts = s.qualifiers?.P518;
+    return Array.isArray(parts) && parts.length === 1 &&
+      venues.has(parts[0]?.datavalue?.value?.id) && types.has(parts[0].datavalue.value.id);
+  });
+  const eligible = scoped.length ? scoped : active.filter((s) => !s.qualifiers?.P518);
+  const preferred = eligible.filter((s) => s.rank === "preferred");
+  const selected = preferred.length ? preferred : eligible;
+  return selected.length === 1 ? selected[0].mainsnak?.datavalue?.value : undefined;
+}
+function visitorURL(value) {
+  if (
+    typeof value !== "string" ||
+    new TextEncoder().encode(value).length > 2048 ||
+    /[\s\\#\x00-\x1f\x7f]/u.test(value)
+  )
+    return;
+  const authority = /^https:\/\/([^/?]+)/i.exec(value)?.[1];
+  if (!authority || !/^[a-z0-9.-]+(?::443)?$/i.test(authority)) return;
+  try {
+    const url = new URL(value);
+    const labels = url.hostname.split(".");
+    if (
+      url.hostname.length > 253 ||
+      labels.length < 2 ||
+      !labels.every((label) =>
+        /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label),
+      ) ||
+      !/^(?:[a-z]{2,63}|xn--[a-z0-9-]+)$/i.test(labels.at(-1)) ||
+      /(?:^|\.)(?:arpa|localhost|local|internal|lan|home|localdomain|test|invalid|example|onion|alt)$/.test(
+        url.hostname,
+      )
+    )
+      return;
+    return url;
+  } catch {
+    return;
+  }
+}
+
+function currentVisitorWebsite(entity, today) {
+  if (!Array.isArray(entity.claims?.P856)) return;
+  const statements = entity.claims.P856.filter((statement) => {
+    if (
+      !statement ||
+      ![undefined, "preferred", "normal"].includes(statement.rank) ||
+      !currentStatement(statement, today)
+    )
+      return false;
+    const qualifiers = statement.qualifiers ?? {};
+    if (
+      Object.keys(qualifiers).some(
+        (key) => !["P407", "P580", "P582", "P585"].includes(key),
+      )
+    )
+      return false;
+    const languages = qualifiers.P407;
+    if (languages === undefined) return true;
+    return (
+      Array.isArray(languages) &&
+      languages.length > 0 &&
+      languages.every(
+        (snak) =>
+          snak &&
+          [undefined, "P407"].includes(snak.property) &&
+          [undefined, "value"].includes(snak.snaktype) &&
+          [undefined, "wikibase-item"].includes(snak.datatype) &&
+          [undefined, "wikibase-entityid"].includes(snak.datavalue?.type) &&
+          /^Q[1-9]\d*$/.test(snak.datavalue?.value?.id),
+      )
+    );
+  });
+  const preferred = statements.filter(
+    (statement) => statement.rank === "preferred",
+  );
+  const values = new Set(
+    (preferred.length ? preferred : statements).map(({ mainsnak }) => {
+      if (
+        !mainsnak ||
+        ![undefined, "value"].includes(mainsnak.snaktype) ||
+        ![undefined, "P856"].includes(mainsnak.property) ||
+        ![undefined, "url"].includes(mainsnak.datatype) ||
+        ![undefined, "string"].includes(mainsnak.datavalue?.type)
+      )
+        return;
+      return visitorURL(mainsnak.datavalue?.value)?.href;
+    }),
+  );
+  if (values.size === 1) return values.values().next().value;
+}
+
+function culturalStop(entity, center, today) {
+  if (
+    entity.id === "Q6818780" ||
+    claims(entity, "P576").length ||
+    !isCulturalVenue(entity)
+  )
+    return;
+  const site = claims(entity, "P856").find(
+    (s) => typeof s === "string" && /^https?:\/\//i.test(s),
+  );
+  const points = claims(entity, "P625", today).filter(
+    (p) => p?.globe?.endsWith("/Q2") && hasPin(p),
+  );
+  const date = venueInception(entity);
+  const point = points[0];
+  if (
+    !site ||
+    !point ||
+    // The former Miller Gallery site closed in spring 2024 (Carnegie Mellon School of Art).
+    (entity.id === "Q6859132" && distance([40.4439, -79.9432], point) <= 120) ||
+    points.some(
+      (p) => p.latitude !== point.latitude || p.longitude !== point.longitude,
+    ) ||
+    !date ||
+    date.precision < 9 ||
+    !date.calendarmodel?.endsWith("/Q1985727")
+  )
+    return;
+  const year = /^\+(\d{4})-/.exec(date.time)?.[1];
+  const name = entity.labels?.tr?.value ?? entity.labels?.en?.value;
+  const metres = distance(center, point);
+  if (!name || !year || year === "0000" || metres > 900) return;
+  const visitorWebsite = currentVisitorWebsite(entity, today);
+  return {
+    id: entity.id,
+    name,
+    year,
+    metres: Math.round(metres),
+    ...(visitorWebsite && { visitorWebsite }),
+    ...(entity.labels?.en?.value && entity.labels.en.value !== name
+      ? { englishName: entity.labels.en.value }
+      : {}),
+    latitude: point.latitude,
+    longitude: point.longitude,
+  };
+}
+function earthCoordinate(page) {
+  const point = page?.coordinates?.[0];
+  if (
+    !page ||
+    page.missing ||
+    page.invalid ||
+    Object.hasOwn(page.pageprops ?? {}, "disambiguation") ||
+    point?.globe !== "earth" ||
+    !hasPin({ latitude: point.lat, longitude: point.lon })
+  )
+    return;
+  return [point.lat, point.lon];
+}
+
+class UnmatchedDestination extends Error {}
+
+async function destination(input, signal) {
+  const pair = /^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/.exec(input);
+  if (pair) {
+    const lat = Number(pair[1]),
+      lon = Number(pair[2]);
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180)
+      throw new Error(
+        copy(
+          "Koordinatlar geçerli aralığın dışında.",
+          "These coordinates are outside the valid range.",
+        ),
+      );
+    return [lat, lon];
+  }
+  if (input.includes("|") || input.length > 120)
+    throw new Error(
+      copy("Tek bir hedef gir.", "Enter one destination at a time."),
+    );
+  const data = await request(
+    wiki,
+    {
+      action: "query",
+      titles: input,
+      redirects: 1,
+      prop: "coordinates|pageprops",
+      ppprop: "disambiguation",
+    },
+    signal,
+  );
+  const pages = data.query?.pages;
+  const page = pages?.length === 1 ? pages[0] : undefined;
+  const point = earthCoordinate(page);
+  if (!point)
+    throw new UnmatchedDestination(
+      copy(
+        "Bu ad için tek bir konum bulunamadı. Bir yer işareti veya koordinat gir.",
+        "This name could not be matched to a single location. Enter a landmark or coordinates.",
+      ),
+    );
+  return point;
+}
+
+async function searchDestinations(input, signal) {
+  const data = await request(
+    wiki,
+    {
+      action: "query",
+      generator: "search",
+      gsrsearch: input,
+      gsrnamespace: 0,
+      gsrlimit: 12,
+      prop: "coordinates|pageprops",
+      ppprop: "disambiguation",
+    },
+    signal,
+  );
+  const pages = Array.isArray(data.query?.pages) ? data.query.pages : [];
+  const rank = (page) =>
+    Number.isInteger(page?.index) ? page.index : Infinity;
+  const candidates = [];
+  const titles = new Set(),
+    ids = new Set();
+  for (const page of pages.sort((a, b) => rank(a) - rank(b))) {
+    const center = earthCoordinate(page);
+    const title = page?.title;
+    if (
+      !center ||
+      page.ns !== 0 ||
+      !Number.isSafeInteger(page.pageid) ||
+      page.pageid < 1 ||
+      typeof title !== "string" ||
+      !title.trim() ||
+      title.length > 120 ||
+      title.includes("|")
+    )
+      continue;
+    const key = title.trim().toLowerCase();
+    if (titles.has(key) || ids.has(page.pageid)) continue;
+    titles.add(key);
+    ids.add(page.pageid);
+    candidates.push({ title, center });
+    if (candidates.length === 5) break;
+  }
+  return candidates;
+}
+
+async function findWalk(input, signal, offerChoices = false) {
+  let center;
+  try {
+    center = await destination(input, signal);
+  } catch (error) {
+    if (!(error instanceof UnmatchedDestination) || !offerChoices) throw error;
+    const candidates = await searchDestinations(input, signal);
+    if (candidates.length) return { candidates };
+    throw error;
+  }
+  return nearbyWalk(center, signal);
+}
+
+async function nearbyWalk(center, signal) {
+  const nearby = await request(
+    wiki,
+    {
+      action: "query",
+      generator: "geosearch",
+      ggscoord: center.join("|"),
+      ggsradius: 900,
+      ggslimit: 30,
+      prop: "pageprops",
+      ppprop: "wikibase_item",
+    },
+    signal,
+  );
+  const ids = [
+    ...new Set(
+      (nearby.query?.pages ?? [])
+        .map((p) => p.pageprops?.wikibase_item)
+        .filter((id) => /^Q\d+$/.test(id)),
+    ),
+  ];
+  if (ids.length) {
+    const data = await request(
+      wikidata,
+      {
+        action: "wbgetentities",
+        ids: ids.join("|"),
+        props: "claims|labels",
+        languages: "tr|en",
+      },
+      signal,
+    );
+    const today = new Date();
+    const stops = Object.values(data.entities ?? {})
+      .map((e) => culturalStop(e, center, today))
+      .filter(Boolean)
+      .sort((a, b) => a.metres - b.metres || a.id.localeCompare(b.id));
+    if (stops.length >= 2)
+      return { stops: stops.slice(0, 3), index: 0, revealed: false };
+  }
+  throw new SparseWalk(
+    copy(
+      "Bu hedefin 900 metre çevresinde iki kaynaklı kültür durağı bulunamadı.",
+      "Fewer than two documented cultural stops were found within 900 metres of this destination.",
+    ),
+  );
+}
+function nearbyCatalogWalk(input) {
+  const areas = globalThis.PalimpsestPlaces ?? [];
+  const key = input.toLowerCase();
+  const area = areas.find((item) =>
+    [item.city, item.area].some((name) => name.toLowerCase() === key),
+  );
+  const pair = /^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/.exec(input);
+  const point =
+    area ?? (pair && { latitude: Number(pair[1]), longitude: Number(pair[2]) });
+  if (!hasPin(point)) return;
+  const stops = [];
+  const seen = new Set();
+  for (const region of areas) {
+    for (const place of region.places) {
+      const metres = distance([point.latitude, point.longitude], place);
+      if (metres > 900 || seen.has(place.id)) continue;
+      seen.add(place.id);
+      stops.push({
+        id: place.id,
+        name: place.card?.name.tr ?? place.name,
+        year: place.year,
+        latitude: place.latitude,
+        longitude: place.longitude,
+        metres,
+      });
+    }
+  }
+  if (stops.length < 2) return;
+  stops.sort((a, b) => a.metres - b.metres || a.id.localeCompare(b.id));
+  return {
+    stops: stops
+      .slice(0, 3)
+      .map((stop) => ({ ...stop, metres: Math.round(stop.metres) })),
+    index: 0,
+    revealed: false,
+  };
+}
+
+function catalogStop(stop) {
+  if (!hasPin(stop)) return;
+  for (const region of globalThis.PalimpsestPlaces ?? []) {
+    const place = region.places.find(
+      (item) =>
+        item.id === stop.id &&
+        (item.year === stop.year || item.supersededRecordYear === stop.year) &&
+        distance([stop.latitude, stop.longitude], item) <= 100,
+    );
+    if (place) return { region, place };
+  }
+}
+
+function fieldCard(stop) {
+  return catalogStop(stop)?.place.card;
+}
+
+function portableStop(stop, card) {
+  if (!card) {
+    return {
+      name: sourceName(stop),
+      observation: copy(
+        "Bu durağın başlangıç tarihi Wikidata kaydında yer alıyor.",
+        "Wikidata records an inception date for this stop.",
+      ),
+      source: "https://www.wikidata.org/wiki/" + stop.id + "#P571",
+      clue: copy(
+        `Kayda göre ${sourceName(stop)} için başlangıç yılı nedir?`,
+        `According to the record, in what year did ${sourceName(stop)} begin?`,
+      ),
+      answer: stop.year,
+    };
+  }
+  const comparison = card.comparisonSource;
+  const choice = card.choices[card.answer][language];
+  const finding = card.finding[language];
+  const answer = finding.startsWith(choice + ".")
+    ? finding
+    : choice + ". " + finding;
+  return {
+    name: card.name[language],
+    observation: card.observation[language],
+    source: card.source,
+    clue: card.question[language],
+    answer:
+      answer +
+      (comparison ? "\n" + comparison.name + " · " + comparison.url : ""),
+  };
+}
+
+// Hash the exact portable content so repeat imports also match the iOS reader.
+function portableId(content) {
+  let hash = 0xcbf29ce484222325n;
+  for (const byte of new TextEncoder().encode(content)) {
+    hash = BigInt.asUintN(64, (hash ^ BigInt(byte)) * 0x100000001b3n);
+  }
+  return "discovery-" + hash.toString(16).padStart(16, "0");
+}
+
+function prepareDownload(item) {
+  if (download.href) URL.revokeObjectURL(download.href);
+  download.removeAttribute("href");
+  download.hidden = true;
+  if (!item) return;
+  const matches = item.stops.map(catalogStop);
+  const region = matches[0]?.region;
+  const sharedRegion =
+    region && matches.every((match) => match?.region === region);
+  const stops = item.stops.map((stop, index) =>
+    portableStop(stop, matches[index]?.place.card),
+  );
+  const route = {
+    name: sharedRegion
+      ? region.area
+      : stops[0].name + copy(" yürüyüşü", " walk"),
+    city: sharedRegion
+      ? region.city
+      : copy("Şehir belirtilmedi", "City unspecified"),
+    title: copy(
+      `${stops.length} duraklı keşif yürüyüşü`,
+      `${stops.length}-stop discovery walk`,
+    ),
+    walk: stops.map((stop) => stop.name).join(" → "),
+    stops,
+  };
+  const id = portableId(JSON.stringify(route));
+  // Add optional wayfinding details after deriving the established library identity.
+  route.stops = stops.map((stop, index) => {
+    const place = item.stops[index];
+    const visitorWebsite = visitorURL(place.visitorWebsite)?.href;
+    const formerSite = isFormerCCPSite(place);
+    return {
+      ...stop,
+      ...(formerSite && { siteHistory: ccpHistorySource }),
+      ...(!formerSite &&
+        hasPin(place) && {
+          latitude: place.latitude,
+          longitude: place.longitude,
+        }),
+      ...(visitorWebsite && { visitorWebsite }),
+    };
+  });
+  const file = new Blob([JSON.stringify([{ id, ...route }])], {
+    type: "application/json",
+  });
+  if (file.size > 262144 || stops.some((stop) => !stop.name.trim())) {
+    status.textContent = copy(
+      "Bu yürüyüş iPhone dosya biçimine aktarılamıyor.",
+      "This walk cannot be exported in the iPhone file format.",
+    );
+    return;
+  }
+  download.href = URL.createObjectURL(file);
+  download.download = id + ".json";
+  download.hidden = false;
+}
+
+function citation(title, url) {
+  const source = element("a", title);
+  source.href = url;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  return source;
+}
+
+function element(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+function button(text, action) {
+  const node = element("button", text);
+  node.addEventListener("click", action);
+  return node;
+}
+function persist() {
+  try {
+    localStorage.setItem(prefix + walkId(walk), JSON.stringify(walk));
+    rememberSelection();
+  } catch {
+    status.textContent = copy(
+      "Tarayıcı kayda izin vermedi. Kartlar bu sekmede kullanılabilir.",
+      "Your browser could not save this walk. You can still use the cards in this tab.",
+    );
+  }
+}
+function updateStage() {
+  persist();
+  const stage = renderWalk();
+  stage.tabIndex = -1;
+  stage.focus();
+}
+function renderWalk() {
+  globalThis.PalimpsestListening?.stop();
+  renderLibrary();
+  if (!walk) {
+    panel.replaceChildren();
+    return;
+  }
+  const current = walk.stops[walk.index];
+  if (!current) {
+    const heading = element("h3", copy("Yürüyüş tamamlandı", "Walk complete"));
+    panel.replaceChildren(
+      heading,
+      element(
+        "p",
+        walk.stops
+          .map(
+            (s) =>
+              fieldCard(s)?.name[language] ?? sourceName(s) + " · " + s.year,
+          )
+          .join(" / "),
+      ),
+      button(copy("Kartları yeniden aç", "Start the walk again"), () => {
+        walk.index = 0;
+        walk.revealed = false;
+        updateStage();
+      }),
+    );
+    return heading;
+  }
+  const effectiveYear = (stop) => catalogStop(stop)?.place.year ?? stop.year;
+  const other = walk.stops.find((s) => effectiveYear(s) !== effectiveYear(current));
+  const card = fieldCard(current);
+  const source = citation(
+    copy("Wikidata · başlangıç kaydı", "Wikidata · inception record"),
+    "https://www.wikidata.org/wiki/" + current.id + "#P571",
+  );
+  let stage = element("h3", card?.name[language] ?? sourceName(current));
+  const formerSite = isFormerCCPSite(current);
+  let spokenText;
+  panel.replaceChildren(
+    element(
+      "p",
+      copy("Durak ", "Stop ") + (walk.index + 1) + " / " + walk.stops.length,
+    ),
+    stage,
+    element(
+      "p",
+      formerSite
+        ? copy(
+            "CCP’nin Fitzroy’daki eski galerisi buradaydı. Kurum, Ekim 2024’te 404 George Street adresinden ayrıldı.",
+            "This is the former site of CCP’s Fitzroy gallery. The institution left 404 George Street in October 2024.",
+          )
+        : copy(
+            `Hedeften kuş uçuşu ${current.metres} m. Yaya erişimini yerinde kontrol et.`,
+            `${current.metres} m from the destination in a straight line. Check pedestrian access on site.`,
+          ),
+    ),
+  );
+  if (formerSite)
+    panel.append(
+      citation(
+        copy("CCP · galerinin adres geçmişi", "CCP · gallery location history"),
+        ccpHistorySource,
+      ),
+    );
+  if (current.id === "Q170152")
+    panel.append(
+      element(
+        "p",
+        copy(
+          "Müze, yenileme çalışmaları sonrasında 2029’da yeniden açılmayı planladığını duyurdu. Ziyaretten önce güncel erişim bilgisini kontrol et.",
+          "The museum announced a renovation with reopening planned for 2029. Check current access before visiting.",
+        ),
+      ),
+      citation(
+        copy(
+          "Neue Pinakothek · ziyaret bilgisi",
+          "Neue Pinakothek · visitor information",
+        ),
+        "https://www.pinakothek.de/en/visit",
+      ),
+    );
+  renderWaypoint(current, walk.stops[walk.index - 1]);
+  const visitorSite = visitorURL(current.visitorWebsite);
+  if (visitorSite)
+    panel.append(
+      citation(
+        copy("Kurumun ziyaretçi sitesi", "Institution visitor website") +
+          " · " +
+          visitorSite.hostname,
+        visitorSite.href,
+      ),
+    );
+  if (card) panel.append(element("p", card.observation[language]));
+  if (walk.revealed) {
+    stage = element(
+      "p",
+      card?.finding[language] ??
+        copy(
+          `${sourceName(current)} için kaynakta kayıtlı başlangıç yılı ${current.year}.`,
+          `The record dates the start of ${sourceName(current)} to ${current.year}.`,
+        ),
+    );
+    panel.append(stage);
+    spokenText =
+      stage.textContent +
+      " " +
+      copy("Kaynak: ", "Source: ") +
+      (card
+        ? [card.publisher, card.comparisonSource?.name]
+            .filter(Boolean)
+            .join(", ")
+        : "Wikidata");
+    if (card) {
+      panel.append(citation(card.publisher, card.source));
+      if (card.comparisonSource)
+        panel.append(
+          citation(card.comparisonSource.name, card.comparisonSource.url),
+        );
+    }
+    // The reviewed institution record supplies the date when the open record conflicts.
+    if (!catalogStop(current)?.place.supersededRecordYear) panel.append(source);
+    panel.append(
+      button(
+        walk.index + 1 === walk.stops.length
+          ? copy("Yürüyüşü bitir", "Finish walk")
+          : copy("Sıradaki ipucu", "Next clue"),
+        () => {
+          walk.index++;
+          walk.revealed = false;
+          updateStage();
+        },
+      ),
+    );
+  } else {
+    const year = Number(current.year);
+    if (card) {
+      spokenText = card.observation[language] + " " + card.question[language];
+      panel.append(element("p", card.question[language]));
+      const feedback = element("p", "");
+      feedback.setAttribute("role", "status");
+      card.choices.forEach((choice, index) => {
+        panel.append(
+          button(choice[language], () => {
+            if (index !== card.answer) {
+              feedback.textContent = copy(
+                "İpucuna tekrar bak. Başka bir yanıt deneyebilirsin.",
+                "Read the clue again and try another answer.",
+              );
+              return;
+            }
+            walk.revealed = true;
+            updateStage();
+          }),
+        );
+      });
+      panel.append(feedback);
+    } else if (other || year > 0) {
+      const century = Math.ceil(year / 100);
+      const adjacent =
+        year % 100 === 0 || century === 1 ? century + 1 : century - 1;
+      const answer = other ? current.year : centuryLabel(century);
+      const alternative = other ? effectiveYear(other) : centuryLabel(adjacent);
+      const choices = other
+        ? [answer, alternative].sort()
+        : [Math.min(century, adjacent), Math.max(century, adjacent)].map(
+            centuryLabel,
+          );
+      spokenText = other
+        ? copy(
+            "Hangi yıl bu kurumun başlangıç kaydına ait?",
+            "Which year does the record give for the start of this institution?",
+          )
+        : copy(
+            "Bu kurum hangi yüzyılda ortaya çıktı?",
+            "In which century did this institution begin?",
+          );
+      panel.append(element("p", spokenText));
+      const feedback = element("p", "");
+      feedback.setAttribute("role", "status");
+      for (const choice of choices)
+        panel.append(
+          button(choice, () => {
+            if (choice !== answer) {
+              feedback.textContent = other
+                ? copy(
+                    `Bu tarih ${sourceName(other)} kaydına ait. Tekrar dene.`,
+                    `That year belongs to ${sourceName(other)}. Try again.`,
+                  )
+                : copy(
+                    `Kaynakta başlangıç yılı ${current.year}. Bu yıl hangi yüzyıla giriyor?`,
+                    `The recorded year is ${current.year}. Which century includes that year?`,
+                  );
+              return;
+            }
+            walk.revealed = true;
+            updateStage();
+          }),
+        );
+      panel.append(feedback);
+    }
+    panel.append(
+      button(copy("Kaynak kartını aç", "Reveal source card"), () => {
+        walk.revealed = true;
+        updateStage();
+      }),
+    );
+  }
+  if (spokenText && globalThis.PalimpsestListening)
+    panel.append(
+      PalimpsestListening.control(
+        stopName(current) + ". " + spokenText,
+        walk.revealed
+          ? copy("Kaynak kartını dinle", "Listen to source card")
+          : copy("İpucunu dinle", "Listen to clue"),
+        stopName(current),
+      ),
+    );
+  return stage;
+}
+const destinationInput = form.querySelector("input");
+const liveButton = form.querySelector('button[value="live"]');
+const destinationChoices = document.querySelector("#destination-choices");
+let activeSearch;
+let retryChoice;
+
+function resetSearch() {
+  if (activeSearch || retryChoice || !destinationChoices.hidden)
+    status.textContent = "";
+  activeSearch?.abort();
+  activeSearch = undefined;
+  retryChoice = undefined;
+  liveButton.disabled = false;
+  destinationChoices.hidden = true;
+  destinationChoices.querySelector(".actions").replaceChildren();
+}
+
+function showChoices(candidates, message = "") {
+  for (const candidate of candidates) {
+    const { title, center } = candidate;
+    const choice = button(
+      title + " · " + center.map((value) => value.toFixed(4)).join(", "),
+      () => {
+        if (!destinationChoices.contains(choice)) return;
+        destinationInput.value = title;
+        searchWalk(true, candidate, candidates);
+      },
+    );
+    choice.type = "button";
+    destinationChoices.querySelector(".actions").append(choice);
+  }
+  status.textContent =
+    message +
+    copy(
+      "Yürüyüşü hangi yerin yakınında arayalım?",
+      "Which place should the walk start near?",
+    );
+  destinationChoices.hidden = false;
+  destinationChoices.querySelector("h3").focus();
+}
+destinationInput.addEventListener("input", resetSearch);
+const offlineCoverage = document.querySelector("#offline-coverage");
+const offlineAreas = document.querySelector("#offline-areas");
+for (const region of globalThis.PalimpsestPlaces ?? []) {
+  const choice = button(region.city + " · " + region.area, () => {
+    destinationInput.value = region.area;
+    form.requestSubmit(form.querySelector('button[value="offline"]'));
+  });
+  choice.type = "button";
+  choice.dataset.area = region.area;
+  offlineAreas.append(choice);
+}
+loadLibrary();
+renderWalk();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const live = event.submitter?.value === "live";
+  const retry =
+    live && retryChoice?.candidate.title === destinationInput.value.trim()
+      ? retryChoice
+      : undefined;
+  await searchWalk(live, retry?.candidate, retry?.candidates);
+});
+
+async function searchWalk(live, candidate, candidates) {
+  globalThis.PalimpsestListening?.stop();
+  resetSearch();
+  const input = destinationInput.value.trim();
+  if (!input) return;
+  const local = live ? undefined : nearbyCatalogWalk(input);
+  if (!live && !local) {
+    offlineCoverage.open = true;
+    status.textContent = copy(
+      "Bu hedef için çevrimdışı yürüyüş bulunamadı. Listeden bir bölge seçebilir veya canlı kaynaklarda arayabilirsin.",
+      "No offline walk was found here. Choose a listed area or search live sources.",
+    );
+    return;
+  }
+  destinationInput.blur();
+  liveButton.disabled = true;
+  status.textContent = copy(
+    "Yakındaki kurumlar ve tarih kayıtları aranıyor…",
+    "Looking for nearby institutions and historical records…",
+  );
+  const controller = new AbortController();
+  activeSearch = controller;
+  const timer = setTimeout(() => controller.abort(), 25000);
+  try {
+    const result =
+      local ??
+      (await (candidate
+        ? nearbyWalk(candidate.center, controller.signal)
+        : findWalk(input, controller.signal, true)));
+    if (activeSearch !== controller) return;
+    if (result.candidates) {
+      showChoices(result.candidates);
+      return;
+    }
+    const id = walkId(result);
+    const previous = savedWalks.get(id);
+    if (local && previous) {
+      result.stops.forEach((stop, index) => {
+        const visitorWebsite = visitorURL(
+          previous.stops[index].visitorWebsite,
+        )?.href;
+        if (visitorWebsite) stop.visitorWebsite = visitorWebsite;
+      });
+    }
+    walk = previous
+      ? { ...result, index: previous.index, revealed: previous.revealed }
+      : result;
+    savedWalks.set(id, walk);
+    status.textContent = copy(
+      (local ? "Çevrimdışı katalogda " : "Canlı kaynaklardan ") +
+        walk.stops.length +
+        " durak bulundu.",
+      `Found ${walk.stops.length} stops ${local ? "in the offline catalog" : "from live sources"}.`,
+    );
+    persist();
+    const stage = renderWalk();
+    offlineCoverage.open = false;
+    stage.tabIndex = -1;
+    stage.focus({ preventScroll: true });
+    panel.scrollIntoView({ block: "start" });
+    if ("serviceWorker" in navigator) {
+      try {
+        await verifyOfflineWalkPack();
+        if (
+          activeSearch === controller &&
+          localStorage.getItem(prefix + id) ===
+            JSON.stringify(savedWalks.get(id))
+        )
+          status.textContent += copy(
+            " Yürüyüş bu cihazda çevrimdışı açılabilir.",
+            " This walk is available offline on this device.",
+          );
+      } catch {
+        if (activeSearch === controller)
+          status.textContent += copy(
+            " Sayfanın çevrimdışı açılışı doğrulanamadı.",
+            " Offline access could not be verified.",
+          );
+      }
+    }
+  } catch (error) {
+    if (activeSearch !== controller) return;
+    if (
+      candidate &&
+      (error instanceof SparseWalk || error instanceof SourceRateLimit)
+    ) {
+      const remaining =
+        error instanceof SparseWalk
+          ? candidates.filter((item) => item !== candidate)
+          : candidates;
+      if (error instanceof SourceRateLimit)
+        retryChoice = { candidate, candidates };
+      if (remaining.length) {
+        showChoices(remaining, error.message + " ");
+        return;
+      }
+    }
+    status.textContent = controller.signal.aborted
+      ? copy(
+          "Arama zaman aşımına uğradı. Bağlantıyı kontrol edip tekrar dene.",
+          "The search timed out. Check your connection and try again.",
+        )
+      : error instanceof TypeError
+        ? copy("Bağlantı kurulamadı.", "Could not connect.")
+        : error.message;
+  } finally {
+    clearTimeout(timer);
+    if (activeSearch === controller) {
+      activeSearch = undefined;
+      liveButton.disabled = false;
+    }
+  }
+}

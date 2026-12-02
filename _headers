@@ -80,3 +80,7 @@
 /ara-practice/*
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'sha256-usLHIjfan5Hpd0ucFDlpxoH+OF2leuDnEIZ+0Hkh/E8='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/palimpsest/walks/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://en.wikipedia.org https://www.wikidata.org; worker-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
