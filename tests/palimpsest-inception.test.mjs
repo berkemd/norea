@@ -16,7 +16,7 @@ const node = {
 const context = vm.createContext({
   document: node,
   window: { ...node, dispatchEvent() {} },
-  CustomEvent: class {},
+  Event: class {},
   location: { hash: "" },
   localStorage: { getItem: () => null },
   TextEncoder,
@@ -158,7 +158,7 @@ test("uncertain museum date cannot fall back to a building or unscoped year", ()
 
 test("activation retires the previously cached discovery script in this scope", async () => {
   const scope = "https://example.org/palimpsest/walks/";
-  const old = "palimpsest-walks-v32";
+  const old = "palimpsest-walks-v33";
   const other = "unrelated-cache";
   const stores = new Map([
     [old, scope + "discovery.js"],
@@ -295,7 +295,7 @@ function discoverySearchHarness(
       createElement: (tag) => ({ ...select(Symbol()), tag }),
     },
     window: { addEventListener() {}, dispatchEvent() {} },
-    CustomEvent: class {},
+    Event: class {},
     location: { hash: "" },
     localStorage: storage,
     fetch,

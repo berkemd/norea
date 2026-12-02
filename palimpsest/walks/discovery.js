@@ -1434,9 +1434,7 @@ function renderFindings() {
     details.append(remove);
     list.append(details);
   }
-  window.dispatchEvent(
-    new CustomEvent("palimpsest-nearby-count", { detail: savedFindings.size }),
-  );
+  window.dispatchEvent(new Event("palimpsest-nearby-change"));
 }
 
 function showSingleFinding(stop) {
@@ -1467,6 +1465,13 @@ function showSingleFinding(stop) {
   if (saved) {
     const link = element("a", copy("Kayıtlı yerleri aç", "Open saved places"));
     link.href = "#nearby-notebook";
+    link.addEventListener("click", () => {
+      const search = document.querySelector("#search");
+      if (search.value) {
+        search.value = "";
+        search.dispatchEvent(new Event("input"));
+      }
+    });
     singleFinding.append(link);
   }
   singleFinding.hidden = false;

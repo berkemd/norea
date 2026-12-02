@@ -217,11 +217,7 @@ function rememberPlace() {
   }
 }
 let savedOnly = false;
-let nearbyCount = 0;
-window.addEventListener("palimpsest-nearby-count", (event) => {
-  nearbyCount = event.detail;
-  render();
-});
+window.addEventListener("palimpsest-nearby-change", updateSavedPlaces);
 
 function normalize(value) {
   return value
@@ -229,6 +225,35 @@ function normalize(value) {
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .replaceAll("ı", "i");
+}
+
+function updateSavedPlaces() {
+  const query = normalize(search.value.trim());
+  const list = document.querySelector("#saved-nearby-list");
+  let matchingNearby = false;
+  for (const entry of list.children) {
+    entry.hidden = !normalize(
+      entry.querySelector("summary").textContent,
+    ).includes(query);
+    if (!entry.hidden) matchingNearby = true;
+  }
+  document.querySelector("#nearby-notebook").hidden = !matchingNearby;
+  savedButton.setAttribute("aria-pressed", savedOnly);
+  savedButton.textContent =
+    storyText("Kaydedilenler (", "Saved places (") +
+    (savedPlaces.size + list.childElementCount) +
+    ")";
+  empty.hidden = navigation.childElementCount > 0 || matchingNearby;
+  empty.textContent =
+    savedOnly && !query
+      ? storyText(
+          "Henüz kaydedilen yer yok.",
+          "You haven’t saved any places yet.",
+        )
+      : storyText(
+          "Aramana uyan yer bulunamadı.",
+          "No places match your search.",
+        );
 }
 
 function render() {
@@ -259,20 +284,7 @@ function render() {
       return button;
     }),
   );
-  savedButton.setAttribute("aria-pressed", savedOnly);
-  savedButton.textContent =
-    storyText("Kaydedilenler (", "Saved places (") + (savedPlaces.size + nearbyCount) + ")";
-  empty.hidden = visible.length > 0 || (savedOnly && !query && nearbyCount > 0);
-  empty.textContent =
-    savedOnly && !query
-      ? storyText(
-          "Henüz kaydedilen yer yok.",
-          "You haven’t saved any places yet.",
-        )
-      : storyText(
-          "Aramana uyan mahalle bulunamadı.",
-          "No neighbourhoods match your search.",
-        );
+  updateSavedPlaces();
 
   const place = visible.find((item) => item.id === selected);
   if (!place) {
