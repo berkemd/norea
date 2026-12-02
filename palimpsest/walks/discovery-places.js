@@ -285,8 +285,8 @@ globalThis.PalimpsestPlaces = [
           ],
           "answer": 0,
           "finding": {
-            "en": "In his 1815 will, Städel provided for a public art museum and an art school. He died in 1816. Follow the riverbank toward the Liebieghaus and look for another way a private gift could become public art.",
-            "tr": "Städel, 1815 tarihli vasiyetinde halka açık bir sanat müzesi ve sanat okulu kurulmasını istedi. 1816’da öldü. Kıyı boyunca Liebieghaus yönüne ilerle. Orada özel bir bağışın halka nasıl ulaştığını araştır."
+            "en": "In his 1815 will, Städel provided for a public art museum and an art school. He died in 1816. At the Liebieghaus, another stop on the riverbank, look for a different way that private gifts became public art.",
+            "tr": "Städel, 1815 tarihli vasiyetinde halka açık bir sanat müzesi ve sanat okulu kurulmasını istedi. 1816’da öldü. Kıyıdaki Liebieghaus durağına geldiğinde özel bir bağışın halka nasıl ulaştığını araştır."
           },
           "source": "https://www.staedelmuseum.de/en/the-staedel",
           "publisher": "Städel Museum"
