@@ -5,7 +5,7 @@ import {
   FIELDS,
   LABELS,
 } from "./model.mjs";
-import { createLocale } from "./locale.mjs?v=4";
+import { createLocale } from "./locale.mjs?v=5";
 const {
   t,
   cards,
@@ -28,6 +28,25 @@ const fieldError = document.createElement("p");
 fieldError.id = "field-error";
 fieldError.className = "hint";
 const invalidControls = new Map();
+let checklistStale = false;
+const checklistMessage = t(
+  "Entries changed. Update the plan before marking or clearing shots.",
+);
+// Build the action here so cached versions of either page get it too.
+const checklistNotice = document.createElement("div");
+checklistNotice.id = "checklist-edits";
+checklistNotice.className = "notice no-print";
+checklistNotice.hidden = true;
+const noticeText = document.createElement("p");
+noticeText.id = "checklist-edits-message";
+noticeText.textContent = checklistMessage;
+const rebuildButton = document.createElement("button");
+rebuildButton.type = "submit";
+rebuildButton.setAttribute("form", "planner");
+rebuildButton.setAttribute("aria-describedby", noticeText.id);
+rebuildButton.textContent = t("Build updated plan");
+checklistNotice.append(noticeText, rebuildButton);
+$("shots").before(checklistNotice);
 
 function planChanged() {
   revision++;
@@ -150,6 +169,23 @@ function progress() {
     cards(plan).length,
   );
 }
+function setChecklistStale(stale) {
+  checklistStale = stale;
+  checklistNotice.hidden = !stale;
+  for (const check of $("shots").querySelectorAll("input")) {
+    check.disabled = stale;
+  }
+  $("new-batch").disabled = stale || plan.completed.length === 0;
+  if (stale) showBatchConfirmation(false);
+}
+function checklistMatchesEntries() {
+  try {
+    return matchesForm(readForm(), plan);
+  } catch (error) {
+    if (error.field) return false;
+    throw error;
+  }
+}
 function render() {
   $("empty").hidden = true;
   $("result").hidden = false;
@@ -199,6 +235,7 @@ function accept(p, message) {
   plan = p;
   planChanged();
   render();
+  setChecklistStale(false);
   status(message);
   $("plan-heading").focus();
 }
@@ -346,14 +383,20 @@ $("cancel-import").addEventListener("click", () => {
 $("planner").addEventListener("input", (event) => {
   if (invalidControls.has(event.target)) clearFieldError();
   planChanged();
-  if (dismissStaleImport()) {
-    status(reselectFileMessage(), true);
-    return;
+  const importDismissed = dismissStaleImport();
+  let message = "";
+  if (plan) {
+    const stale = !checklistMatchesEntries();
+    if (checklistStale !== stale) {
+      setChecklistStale(stale);
+      message = stale
+        ? checklistMessage
+        : t("Checklist ready. You can mark shots again.");
+    }
   }
-  if (plan)
-    status(
-      t("Entries changed. Build the plan again before exporting these edits."),
-    );
+  if (importDismissed)
+    status([reselectFileMessage(), message].filter(Boolean).join(" "), true);
+  else if (message) status(message);
 });
 function inputText(value) {
   return value.replace(/[\r\n]/g, "");
