@@ -15,7 +15,8 @@ const node = {
 };
 const context = vm.createContext({
   document: node,
-  window: node,
+  window: { ...node, dispatchEvent() {} },
+  CustomEvent: class {},
   location: { hash: "" },
   localStorage: { getItem: () => null },
   TextEncoder,
@@ -157,7 +158,7 @@ test("uncertain museum date cannot fall back to a building or unscoped year", ()
 
 test("activation retires the previously cached discovery script in this scope", async () => {
   const scope = "https://example.org/palimpsest/walks/";
-  const old = "palimpsest-walks-v31";
+  const old = "palimpsest-walks-v32";
   const other = "unrelated-cache";
   const stores = new Map([
     [old, scope + "discovery.js"],
@@ -254,7 +255,11 @@ test("Frankfurt’s saved 1816 record resolves to the institution’s 1815 found
   assert.equal(context.fieldCard({ ...live, latitude: 49 }), undefined);
 });
 
-function discoverySearchHarness(fetch, lang = "en") {
+function discoverySearchHarness(
+  fetch,
+  lang = "en",
+  storage = { getItem: () => null },
+) {
   const nodes = new Map();
   function select(key) {
     if (!nodes.has(key)) {
@@ -264,6 +269,7 @@ function discoverySearchHarness(fetch, lang = "en") {
         textContent: "",
         querySelector: select,
         blur() {},
+        focus() {},
         removeAttribute() {},
         children: [],
         replaceChildren(...nodes) {
@@ -286,11 +292,12 @@ function discoverySearchHarness(fetch, lang = "en") {
     document: {
       documentElement: { lang },
       querySelector: select,
-      createElement: (tag) => ({ tag }),
+      createElement: (tag) => ({ ...select(Symbol()), tag }),
     },
-    window: { addEventListener() {} },
+    window: { addEventListener() {}, dispatchEvent() {} },
+    CustomEvent: class {},
     location: { hash: "" },
-    localStorage: { getItem: () => null },
+    localStorage: storage,
     fetch,
     AbortController,
     setTimeout,
@@ -507,4 +514,54 @@ test("a single qualified Wikidata finding is cited without creating or selecting
     assert.equal(finding.hidden, true);
     assert.equal(finding.children.length, 0);
   }
+});
+
+test("saved nearby places reopen in Turkish, deduplicate by item and delete independently", () => {
+  const storage = {
+    getItem(key) {
+      return this[key] ?? null;
+    },
+    setItem(key, value) {
+      this[key] = value;
+    },
+    removeItem(key) {
+      delete this[key];
+    },
+    "palimpsest.discovery.selected.v2": "Q3-Q4",
+    "palimpsest.discovery.place.v1.Q7": "{",
+  };
+  const english = discoverySearchHarness(undefined, "en", storage);
+  const show = (h, id) => {
+    h.scope.showSingleFinding({
+      id,
+      name: "Kurum",
+      englishName: "Venue",
+      year: "1993",
+    });
+    return h.select("#single-finding").children.find((n) => n.tag === "button");
+  };
+  show(english, "Q1").fire("click");
+  assert.equal(show(english, "Q1").disabled, true);
+  show(english, "Q2").fire("click");
+  const turkish = discoverySearchHarness(undefined, "tr", storage);
+  const list = turkish.select("#saved-nearby-list");
+  assert.equal(list.children.length, 2);
+  assert.equal(list.children[0].children[0].textContent, "Kurum");
+  assert.equal(
+    list.children[0].children[2].href,
+    "https://www.wikidata.org/wiki/Q1#P571",
+  );
+  list.children[0].children.at(-1).fire("click");
+  assert.equal(list.children.length, 1);
+  assert.equal(storage["palimpsest.discovery.place.v1.Q1"], undefined);
+  assert.ok(storage["palimpsest.discovery.place.v1.Q2"]);
+  assert.equal(storage["palimpsest.discovery.selected.v2"], "Q3-Q4");
+  storage.setItem = () => {
+    throw Error("denied");
+  };
+  const failed = show(turkish, "Q3");
+  failed.fire("click");
+  assert.match(failed.textContent, /Kaydedilemedi/);
+  assert.equal(failed.disabled, false);
+  assert.equal(list.children.length, 1);
 });

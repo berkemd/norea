@@ -139,3 +139,17 @@ header { flex-wrap: wrap; gap: .45rem; }
   .walk-header { grid-template-columns: minmax(0, 1fr); }
   .walk-header .route-art { display: none; }
 }
+
+#saved-nearby-list details {
+  border-bottom: 1px solid #b5baaa;
+  padding-block: .35rem;
+}
+#saved-nearby-list summary {
+  cursor: pointer;
+  padding-block: .75rem;
+}
+#saved-nearby-list a, #single-finding a {
+  display: block;
+  padding-block: .5rem;
+  overflow-wrap: anywhere;
+}

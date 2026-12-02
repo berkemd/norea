@@ -1330,12 +1330,35 @@ catalogButton.addEventListener("click", () => {
 });
 
 const singleFinding = document.querySelector("#single-finding");
-function showSingleFinding(stop) {
+const findingPrefix = "palimpsest.discovery.place.v1.";
+const savedFindings = new Map();
+let displayedFinding;
+
+function loadFindings() {
+  savedFindings.clear();
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(findingPrefix)) continue;
+      try {
+        const stop = JSON.parse(localStorage.getItem(key));
+        if (
+          /^Q[1-9]\d*$/.test(stop?.id) &&
+          key === findingPrefix + stop.id &&
+          typeof stop.name === "string" &&
+          stop.name.trim() &&
+          /^\d{4}$/.test(stop.year)
+        )
+          savedFindings.set(stop.id, stop);
+      } catch {}
+    }
+  } catch {}
+}
+
+function findingFacts(target, stop) {
   const place = catalogStop(stop)?.place;
   const correctedYear = place?.supersededRecordYear === stop.year;
   const year = correctedYear ? place.year : stop.year;
-  singleFinding.replaceChildren(
-    element("h3", stopName(stop)),
+  target.append(
     element(
       "p",
       copy(
@@ -1345,8 +1368,8 @@ function showSingleFinding(stop) {
     ),
   );
   if (correctedYear)
-    singleFinding.append(citation(place.card.publisher, place.card.source));
-  singleFinding.append(
+    target.append(citation(place.card.publisher, place.card.source));
+  target.append(
     citation(
       correctedYear
         ? copy("Wikidata · kurum kaydı", "Wikidata · institution record")
@@ -1356,9 +1379,24 @@ function showSingleFinding(stop) {
         (correctedYear ? "" : "#P571"),
     ),
   );
-  const site = visitorURL(stop.visitorWebsite);
+  const grohman = stop.id === "Q16579939";
+  const site = visitorURL(
+    grohman
+      ? "https://mkalodz.pl/lokalizacja/willa-grohmana/"
+      : stop.visitorWebsite,
+  );
+  if (grohman)
+    target.append(
+      element(
+        "p",
+        copy(
+          "2 Aralık 2026’da müze, Grohman Villası için tadilat bildiriyordu. Gitmeden önce müzenin sayfasını kontrol et.",
+          "On 2 December 2026 the museum reported renovation work at Grohman Villa. Check the museum’s page before visiting.",
+        ),
+      ),
+    );
   if (site)
-    singleFinding.append(
+    target.append(
       citation(
         copy("Kurumun ziyaretçi sitesi", "Institution visitor website") +
           " · " +
@@ -1366,6 +1404,71 @@ function showSingleFinding(stop) {
         site.href,
       ),
     );
+}
+
+function renderFindings() {
+  const list = document.querySelector("#saved-nearby-list");
+  list.replaceChildren();
+  document.querySelector("#nearby-notebook").hidden = !savedFindings.size;
+  for (const stop of savedFindings.values()) {
+    const details = document.createElement("details");
+    details.append(element("summary", stopName(stop)));
+    findingFacts(details, stop);
+    const remove = button(copy("Kaydı kaldır", "Remove saved place"), () => {
+      try {
+        localStorage.removeItem(findingPrefix + stop.id);
+      } catch {
+        remove.textContent = copy(
+          "Kaldırılamadı. Tekrar dene",
+          "Could not remove. Try again",
+        );
+        return;
+      }
+      savedFindings.delete(stop.id);
+      renderFindings();
+      if (displayedFinding?.id === stop.id) showSingleFinding(displayedFinding);
+      (
+        list.querySelector("summary") ?? document.querySelector("#saved")
+      ).focus();
+    });
+    details.append(remove);
+    list.append(details);
+  }
+  window.dispatchEvent(
+    new CustomEvent("palimpsest-nearby-count", { detail: savedFindings.size }),
+  );
+}
+
+function showSingleFinding(stop) {
+  displayedFinding = stop;
+  singleFinding.replaceChildren(element("h3", stopName(stop)));
+  findingFacts(singleFinding, stop);
+  const saved = savedFindings.has(stop.id);
+  const save = button(
+    saved ? copy("Kaydedildi", "Saved") : copy("Yeri kaydet", "Save place"),
+    () => {
+      try {
+        localStorage.setItem(findingPrefix + stop.id, JSON.stringify(stop));
+      } catch {
+        save.textContent = copy(
+          "Kaydedilemedi. Tekrar dene",
+          "Could not save. Try again",
+        );
+        return;
+      }
+      savedFindings.set(stop.id, stop);
+      renderFindings();
+      showSingleFinding(stop);
+      singleFinding.querySelector('a[href="#nearby-notebook"]').focus();
+    },
+  );
+  save.disabled = saved;
+  singleFinding.append(save);
+  if (saved) {
+    const link = element("a", copy("Kayıtlı yerleri aç", "Open saved places"));
+    link.href = "#nearby-notebook";
+    singleFinding.append(link);
+  }
   singleFinding.hidden = false;
 }
 
@@ -1380,6 +1483,7 @@ function resetSearch() {
     !destinationChoices.hidden
   )
     status.textContent = "";
+  displayedFinding = undefined;
   singleFinding.hidden = true;
   singleFinding.replaceChildren();
   activeSearch?.abort();
@@ -1429,6 +1533,14 @@ for (const region of globalThis.PalimpsestPlaces ?? []) {
   choice.dataset.area = region.area;
   offlineAreas.append(choice);
 }
+loadFindings();
+renderFindings();
+window.addEventListener("storage", (event) => {
+  if (event.key !== null && !event.key.startsWith(findingPrefix)) return;
+  loadFindings();
+  renderFindings();
+  if (displayedFinding) showSingleFinding(displayedFinding);
+});
 loadLibrary();
 if (!openInvitation()) renderWalk();
 window.addEventListener("hashchange", openInvitation);

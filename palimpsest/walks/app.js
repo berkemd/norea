@@ -217,6 +217,11 @@ function rememberPlace() {
   }
 }
 let savedOnly = false;
+let nearbyCount = 0;
+window.addEventListener("palimpsest-nearby-count", (event) => {
+  nearbyCount = event.detail;
+  render();
+});
 
 function normalize(value) {
   return value
@@ -256,8 +261,8 @@ function render() {
   );
   savedButton.setAttribute("aria-pressed", savedOnly);
   savedButton.textContent =
-    storyText("Kaydedilenler (", "Saved places (") + savedPlaces.size + ")";
-  empty.hidden = visible.length > 0;
+    storyText("Kaydedilenler (", "Saved places (") + (savedPlaces.size + nearbyCount) + ")";
+  empty.hidden = visible.length > 0 || (savedOnly && !query && nearbyCount > 0);
   empty.textContent =
     savedOnly && !query
       ? storyText(
