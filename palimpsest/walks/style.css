@@ -51,7 +51,8 @@ header { flex-wrap: wrap; gap: .45rem; }
 #offline-areas { margin-block: .35rem .85rem; }
 #offline-areas button { min-height: 44px; }
 
-#discovery-cards > a {
+#discovery-cards > a,
+#single-finding > a {
   display: flex;
   align-items: center;
   width: fit-content;

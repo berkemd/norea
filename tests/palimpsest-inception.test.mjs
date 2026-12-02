@@ -157,7 +157,7 @@ test("uncertain museum date cannot fall back to a building or unscoped year", ()
 
 test("activation retires the previously cached discovery script in this scope", async () => {
   const scope = "https://example.org/palimpsest/walks/";
-  const old = "palimpsest-walks-v30";
+  const old = "palimpsest-walks-v31";
   const other = "unrelated-cache";
   const stores = new Map([
     [old, scope + "discovery.js"],
@@ -254,7 +254,7 @@ test("Frankfurt’s saved 1816 record resolves to the institution’s 1815 found
   assert.equal(context.fieldCard({ ...live, latitude: 49 }), undefined);
 });
 
-function discoverySearchHarness(fetch) {
+function discoverySearchHarness(fetch, lang = "en") {
   const nodes = new Map();
   function select(key) {
     if (!nodes.has(key)) {
@@ -265,7 +265,13 @@ function discoverySearchHarness(fetch) {
         querySelector: select,
         blur() {},
         removeAttribute() {},
-        replaceChildren() {},
+        children: [],
+        replaceChildren(...nodes) {
+          this.children = nodes;
+        },
+        append(...nodes) {
+          this.children.push(...nodes);
+        },
         addEventListener(name, callback) {
           listeners.set(name, callback);
         },
@@ -277,7 +283,11 @@ function discoverySearchHarness(fetch) {
     return nodes.get(key);
   }
   const scope = vm.createContext({
-    document: { documentElement: { lang: "en" }, querySelector: select },
+    document: {
+      documentElement: { lang },
+      querySelector: select,
+      createElement: (tag) => ({ tag }),
+    },
     window: { addEventListener() {} },
     location: { hash: "" },
     localStorage: { getItem: () => null },
@@ -434,5 +444,67 @@ test("unavailable and malformed sources do not report sparse geographical covera
       scope.nearbyWikidataWalk([51, 0], new AbortController().signal),
       /source service/,
     );
+  }
+});
+
+test("a single qualified Wikidata finding is cited without creating or selecting a walk", async () => {
+  for (const [lang, website] of [
+    ["tr", "http://museum.org/"],
+    ["en", "https://museum.org/"],
+  ]) {
+    const entity = {
+      ...museum,
+      claims: {
+        ...museum.claims,
+        P856: [claim(website)],
+        P571: [claim(date("1993-00-00", 9))],
+      },
+    };
+    const lookup = { query: { search: [{ ns: 0, title: "Q1" }] } };
+    const hydrated = { entities: { Q1: entity } };
+    const responses = [
+      { query: { pages: [{ pageprops: { wikibase_item: "Q1" } }] } },
+      hydrated,
+      lookup,
+      hydrated,
+      lookup,
+      hydrated,
+      { error: { code: "cirrussearch-too-busy-error" } },
+    ];
+    const { scope, select } = discoverySearchHarness(
+      async () => response(responses.shift()),
+      lang,
+    );
+    const input = select("input");
+    const finding = select("#single-finding");
+    input.value = "51,0";
+    await scope.searchWalk(true);
+    assert.equal(finding.hidden, true);
+    select("#search-nearby-wikidata").fire("click");
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(finding.hidden, false);
+    assert.match(
+      select("#discovery-status").textContent,
+      lang === "tr" ? /en az iki durak/ : /at least two stops/,
+    );
+    assert.equal(finding.children[0].textContent, "Museum");
+    assert.match(finding.children[1].textContent, /1993/);
+    assert.deepEqual(
+      finding.children.filter((node) => node.tag === "a").map((a) => a.href),
+      [
+        "https://www.wikidata.org/wiki/Q1#P571",
+        ...(lang === "en" ? [website] : []),
+      ],
+    );
+    assert.equal(vm.runInContext("savedWalks.size", scope), 0);
+    assert.equal(vm.runInContext("walk", scope), undefined);
+    input.fire("input");
+    assert.equal(finding.hidden, true);
+    assert.equal(finding.children.length, 0);
+    await scope.searchWalk(true, undefined, undefined, [51, 0]);
+    assert.equal(finding.hidden, false);
+    await scope.searchWalk(true);
+    assert.equal(finding.hidden, true);
+    assert.equal(finding.children.length, 0);
   }
 });

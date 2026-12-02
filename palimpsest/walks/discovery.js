@@ -183,9 +183,10 @@ document.querySelector("#remove-walk").addEventListener("click", () => {
 
 class SourceRateLimit extends Error {}
 class SparseWalk extends Error {
-  constructor(message, center) {
+  constructor(message, center, finding) {
     super(message);
     this.center = center;
+    this.finding = finding;
   }
 }
 
@@ -729,10 +730,15 @@ async function nearbyWikidataWalk(center, signal) {
   const ids = nearby.query.search
     .filter((row) => row?.ns === 0)
     .map((row) => row.title);
-  return walkFromEntities(center, ids, signal);
+  return walkFromEntities(center, ids, signal, true);
 }
 
-async function walkFromEntities(center, candidates, signal) {
+async function walkFromEntities(
+  center,
+  candidates,
+  signal,
+  offerSingleFinding = false,
+) {
   const ids = [
     ...new Set(
       candidates.filter(
@@ -773,6 +779,15 @@ async function walkFromEntities(center, candidates, signal) {
       .sort((a, b) => a.metres - b.metres || a.id.localeCompare(b.id));
     if (stops.length >= 2)
       return { stops: stops.slice(0, 3), index: 0, revealed: false };
+    if (offerSingleFinding && stops.length === 1)
+      throw new SparseWalk(
+        copy(
+          "900 metre içinde kaynakla doğrulanan bir yer bulundu. Yürüyüş için en az iki durak gerekiyor.",
+          "One documented place was found within 900 metres. A walk needs at least two stops.",
+        ),
+        center,
+        stops[0],
+      );
   }
   throw new SparseWalk(
     copy(
@@ -1314,6 +1329,46 @@ catalogButton.addEventListener("click", () => {
   void openDiscoveryWalk(selected, true);
 });
 
+const singleFinding = document.querySelector("#single-finding");
+function showSingleFinding(stop) {
+  const place = catalogStop(stop)?.place;
+  const correctedYear = place?.supersededRecordYear === stop.year;
+  const year = correctedYear ? place.year : stop.year;
+  singleFinding.replaceChildren(
+    element("h3", stopName(stop)),
+    element(
+      "p",
+      copy(
+        `Kaynağa göre kurumun başlangıç yılı ${year}.`,
+        `The source dates the institution’s start to ${year}.`,
+      ),
+    ),
+  );
+  if (correctedYear)
+    singleFinding.append(citation(place.card.publisher, place.card.source));
+  singleFinding.append(
+    citation(
+      correctedYear
+        ? copy("Wikidata · kurum kaydı", "Wikidata · institution record")
+        : copy("Wikidata · başlangıç kaydı", "Wikidata · inception record"),
+      "https://www.wikidata.org/wiki/" +
+        stop.id +
+        (correctedYear ? "" : "#P571"),
+    ),
+  );
+  const site = visitorURL(stop.visitorWebsite);
+  if (site)
+    singleFinding.append(
+      citation(
+        copy("Kurumun ziyaretçi sitesi", "Institution visitor website") +
+          " · " +
+          site.hostname,
+        site.href,
+      ),
+    );
+  singleFinding.hidden = false;
+}
+
 function resetSearch() {
   pendingOfflineWalk = undefined;
   if (
@@ -1321,9 +1376,12 @@ function resetSearch() {
     retryChoice ||
     catalogAlternative ||
     wikidataChoice ||
+    !singleFinding.hidden ||
     !destinationChoices.hidden
   )
     status.textContent = "";
+  singleFinding.hidden = true;
+  singleFinding.replaceChildren();
   activeSearch?.abort();
   activeSearch = undefined;
   retryChoice = undefined;
@@ -1500,6 +1558,8 @@ async function searchWalk(live, candidate, candidates, wikidataCenter) {
     const center =
       wikidataCenter ??
       (error instanceof SparseWalk ? error.center : undefined);
+    if (error instanceof SparseWalk && error.finding)
+      showSingleFinding(error.finding);
     if (center) {
       if (!wikidataCenter || !(error instanceof SparseWalk)) {
         wikidataChoice = { center, candidate, candidates };

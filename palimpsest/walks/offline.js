@@ -1,4 +1,4 @@
-const cacheName = "palimpsest-walks-v31";
+const cacheName = "palimpsest-walks-v32";
 const files = [
   "./",
   "./style.css",
