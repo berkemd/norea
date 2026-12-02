@@ -103,33 +103,89 @@ const walks = [
         "MFO-Park",
         walkText(
           "Tırmanıcı bitkilerin kapladığı çelik yapıya bak. Eski fabrika alanına yapılan parkın biçimini incele.",
-          "Look at the steel structure covered in climbing plants. What shape does it give the park on this former factory site?",
+          "Find the frame covered in climbing plants.",
         ),
-        "https://www.stadt-zuerich.ch/mfo-park",
+        "https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/park-und-gruenanlagen/mfo-park.html",
         "mfo-park",
+        {
+          point: oerlikonParkPoints["mfo-park"],
+          question: walkText(
+            "Tırmanıcı bitkileri yerden yukarıda taşıyan nedir?",
+            "What holds the planting above ground?",
+          ),
+          choices: [
+            walkText("Çelik iskelet", "A steel frame"),
+            walkText("Taş su kemeri", "A stone aqueduct"),
+          ],
+          answer: 0,
+          finding: walkText(
+            "Park eski Maschinenfabrik Oerlikon alanında. Tırmanıcı bitkiler fabrikanın ölçeğini çağrıştıran çelik iskeleti sarıyor.",
+            "The park occupies the former Maschinenfabrik Oerlikon site. Climbers cover a steel frame that recalls the scale of the factory.",
+          ),
+        },
       ],
       [
         "Oerliker Park",
         walkText(
-          "Belediyenin mahalle haritasıyla parka geç. Buradaki ağaç dizilerini MFO-Park’ın çelik yapısıyla karşılaştır.",
-          "Use the city’s neighbourhood map to reach Oerliker Park. Compare the rows of trees here with the steel structure in MFO-Park.",
+          "Ağaç sıralarının arasından yukarı bak. Mavi kuleyi ve alçaktaki kırmızı pavyonu bul. Hangisi eski sanayi siluetini hatırlatıyor?",
+          "Look up through the rows of trees. Find the blue tower and the low red pavilion. Which one echoes the old industrial skyline?",
         ),
-        "https://www.stadt-zuerich.ch/content/dam/web/de/planen-bauen/projekte-und-ausschreibungen/dokumente/gebiets-arealentwicklungen/neu-oerlikon/plan-rundgang-neu-oerlikon-2014.pdf",
+        "https://www.stadt-zuerich.ch/de/stadtleben/sport-und-erholung/park-und-gruenanlagen/oerliker-park.html",
         "oerliker-park",
+        {
+          point: oerlikonParkPoints["oerliker-park"],
+          question: walkText(
+            "Tasarımcılar eski fabrika bacalarını hangi yapıyla hatırlattı?",
+            "Which structure recalls the factory chimneys?",
+          ),
+          choices: [
+            walkText("Kırmızı pavyon", "The red pavilion"),
+            walkText("Mavi seyir kulesi", "The blue lookout tower"),
+          ],
+          answer: 1,
+          finding: walkText(
+            "Seyir kulesinin silueti, mahallede eskiden yükselen fabrika bacalarını hatırlatıyor. Şehir, parkı 2001’de açtı.",
+            "The lookout tower recalls the tall chimneys that once rose above the factories. The park opened in 2001.",
+          ),
+          approach: walkText(
+            "MFO-Park’tan kuş uçuşu yaklaşık 361 m kuzeybatıda.",
+            "About 361 m northwest of MFO-Park in a straight line.",
+          ),
+        },
       ],
       [
         "Wahlenpark",
         walkText(
-          "Parklar ağının son durağında üç mekânın eski sanayi bölgesine nasıl farklı kamusal alanlar eklediğini düşün.",
-          "At this last stop, think back over the three parks. What kind of public space does each bring to the former industrial district?",
+          "Ihlamurlar boyunca uzanan mavi oturma şeridine bak. Yüzeyini oluşturan küçük parçaları seçebiliyor musun?",
+          "Follow the blue seat beside the lime trees with your eyes. Look for the individual pieces in its surface.",
         ),
-        "https://stored-data.stadt-zuerich.ch/internet/mm/home/mm_05/06_05/050602d.html",
+        "https://www.stadt-zuerich.ch/content/dam/stzh/ted/Deutsch/gsz_2/publikationen/natur-erleben/park-und-gruenanlagen/bauprojekte-abgeschlossen/A4-wahlenpark.pdf",
         "wahlenpark",
+        {
+          point: oerlikonParkPoints["wahlenpark"],
+          question: walkText(
+            "Bu oturma şeridini oluşturan mavi parçalar hangi malzemeden?",
+            "What are the blue pieces of the seat made of?",
+          ),
+          choices: [
+            walkText("Cam tuğla", "Glass blocks"),
+            walkText("Sırlı seramik karo", "Glazed ceramic tiles"),
+          ],
+          answer: 0,
+          finding: walkText(
+            "Eski akümülatör fabrikasının yerindeki bu parkta oturma şeridi 160 metre uzanıyor. Belediye, yapımında 7.000’den fazla mavi cam tuğla kullanıldığını kaydediyor.",
+            "This park occupies the former battery factory site. The city records more than 7,000 blue glass blocks in the 160-metre seat along the promenade.",
+          ),
+          approach: walkText(
+            "Oerliker Park’tan kuş uçuşu yaklaşık 317 m kuzeydoğuda.",
+            "About 317 m northeast of Oerliker Park in a straight line.",
+          ),
+        },
       ],
     ],
     walk: walkText(
-      "Parklar arasında kamusal sokaklardan ilerle. Şema navigasyon haritası değildir.",
-      "Follow public streets between the parks. The diagram is schematic. Use the city’s map for directions.",
+      "İşaretler belediyenin park konumlarını gösterir. Parklar arasında kamuya açık sokakları kullan. Girişler ve yaya yolları seçtiğin yaklaşıma göre değişir.",
+      "Pins mark the parks in the city’s register. Use public streets between them. Entrances and walking routes depend on your approach.",
     ),
   },
 ];
@@ -327,6 +383,64 @@ function mountObservations(item, onChange) {
   });
 }
 
+function mountParkClue(item, clue) {
+  const source = item.querySelector("a");
+  const location = document.createElement("div");
+  const coordinates = document.createElement("p");
+  coordinates.textContent =
+    walkText("Park konumu", "Park map point") +
+    " · " +
+    clue.point.latitude +
+    ", " +
+    clue.point.longitude;
+  location.append(coordinates);
+  if (clue.approach) {
+    const approach = document.createElement("p");
+    approach.textContent = clue.approach;
+    location.append(approach);
+  }
+  const mapLink = document.createElement("a");
+  mapLink.href = parkMapURL(clue.point);
+  mapLink.textContent = walkText(
+    "Apple Haritalar’da göster",
+    "Open in Apple Maps",
+  );
+  mapLink.target = "_blank";
+  mapLink.rel = "noopener noreferrer";
+  location.append(mapLink);
+  // Sharing and listening read the stop’s first paragraph and first source link.
+  source.after(location);
+
+  const quiz = document.createElement("div");
+  quiz.className = "field-notebook";
+  const question = document.createElement("p");
+  question.id = item.querySelector("h4").id + "-question";
+  question.textContent = clue.question;
+  const choices = document.createElement("div");
+  choices.className = "actions";
+  choices.setAttribute("role", "group");
+  choices.setAttribute("aria-labelledby", question.id);
+  const feedback = document.createElement("p");
+  feedback.setAttribute("role", "status");
+  clue.choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = choice;
+    button.addEventListener("click", () => {
+      feedback.textContent =
+        index === clue.answer
+          ? walkText("Doğru. ", "Correct. ") + clue.finding
+          : walkText(
+              "Bir kez daha bak ve diğer seçeneği dene.",
+              "Take another look and try the other choice.",
+            );
+    });
+    choices.append(button);
+  });
+  quiz.append(question, choices, feedback);
+  item.querySelector("label").before(quiz);
+}
+
 function mountWalks() {
   const tabs = document.querySelector("#route-tabs");
   const panel = document.querySelector("#route");
@@ -368,9 +482,21 @@ function mountWalks() {
       <p>${walkText("Üç yürüyüşü de ücretsiz kaydedebilirsin. Her birinde üç durak var.", "Save all three walks for free. Each has three stops.")}</p>
       <button id="download">${walkText("Çevrimdışı paketi hazırla", "Save walks for offline use")}</button>
       <p id="offline-status" role="status">${walkText("Durak metinleri paketlenir. Dış kaynak sayfaları bağlantı gerektirir.", "Stop descriptions are saved on this device. External sources need an internet connection.")}</p>`;
-    panel
-      .querySelectorAll(".stops > li")
-      .forEach((item) => mountObservations(item, renderNotebookIndex));
+    if (stops.some((stop) => stop[4]?.point)) {
+      const credit = document.createElement("p");
+      const link = document.createElement("a");
+      link.href = parkPointSource;
+      link.textContent = "Grün Stadt Zürich";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      credit.append(walkText("Park konumları · ", "Park map points · "), link);
+      panel.querySelector(".walk-header p").after(credit);
+    }
+    panel.querySelectorAll(".stops > li").forEach((item, index) => {
+      const clue = stops[index][4];
+      if (clue) mountParkClue(item, clue);
+      mountObservations(item, renderNotebookIndex);
+    });
     const boxes = [...panel.querySelectorAll("[data-stop]")];
     if (globalThis.PalimpsestListening) {
       panel.querySelectorAll(".stops li").forEach((item, index) => {

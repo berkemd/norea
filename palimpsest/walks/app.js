@@ -2,6 +2,23 @@ const storyText = /^en(?:-|$)/i.test(document.documentElement.lang)
   ? (_tr, en) => en
   : (tr) => tr;
 
+// Representative park points from the City of Zürich's Park dataset (WGS84).
+const oerlikonParkPoints = {
+  "mfo-park": { latitude: 47.412233, longitude: 8.540101 },
+  "oerliker-park": { latitude: 47.414868, longitude: 8.537306 },
+  wahlenpark: { latitude: 47.416182, longitude: 8.541044 },
+};
+const parkPointSource = "https://data.stadt-zuerich.ch/dataset/geo_park";
+
+function parkMapURL(point) {
+  return (
+    "https://maps.apple.com/place?coordinate=" +
+    point.latitude +
+    "," +
+    point.longitude
+  );
+}
+
 const places = [
   {
     id: "belleville",
@@ -97,7 +114,15 @@ const places = [
       "Look for the rows of trees in Oerliker Park. Follow the city’s walking map to see how the neighbourhood has changed.",
     ),
     map: "Oerliker Park, Zürich",
+    point: oerlikonParkPoints["oerliker-park"],
     links: [
+      [
+        storyText(
+          "Park noktası · Grün Stadt Zürich",
+          "Park map point · Grün Stadt Zürich",
+        ),
+        parkPointSource,
+      ],
       [
         storyText(
           "Zürich Belediyesi · Parklar ağı",
@@ -215,6 +240,10 @@ function render() {
     return;
   }
 
+  const mapURL = place.point
+    ? parkMapURL(place.point)
+    : "https://maps.apple.com/?q=" + encodeURIComponent(place.map);
+
   // All interpolated content comes from the bundled, fixed catalogue.
   story.innerHTML = `
     <div class="tag">${place.area} · ${place.city}</div>
@@ -227,7 +256,7 @@ function render() {
     <p>${place.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("<br>")}</p>
     <div class="actions">
       <button id="save-place" aria-pressed="${savedPlaces.has(place.id)}">${savedPlaces.has(place.id) ? storyText("Kaydedildi", "Saved") : storyText("Yeri kaydet", "Save place")}</button>
-      <a href="https://maps.apple.com/?q=${encodeURIComponent(place.map)}" target="_blank" rel="noopener noreferrer">${storyText("Haritada aç", "Open in Maps")}</a>
+      <a href="${mapURL}" target="_blank" rel="noopener noreferrer">${storyText("Haritada aç", "Open in Maps")}</a>
       <button id="share">${storyText("Hikâyeyi kopyala", "Copy story")}</button>
       <span id="result" role="status"></span>
     </div>`;
