@@ -171,6 +171,7 @@ document.querySelector("#remove-walk").addEventListener("click", () => {
     );
     return;
   }
+  resetSearch();
   clearInvitationHash();
   savedWalks.delete(id);
   walk = savedWalks.values().next().value;
@@ -204,8 +205,8 @@ async function request(endpoint, query, signal) {
   if (response.status === 429)
     throw new SourceRateLimit(
       copy(
-        "Wikimedia geçici olarak istekleri sınırladı. Biraz bekledikten sonra “Canlı kaynaklarda ara” ile yeniden deneyebilirsin.",
-        "Wikimedia is temporarily limiting requests. Wait a moment, then choose “Search live sources” to retry.",
+        "Wikimedia geçici olarak istekleri sınırladı. Biraz bekleyip tekrar dene.",
+        "Wikimedia is temporarily limiting requests. Wait a moment and try again.",
       ),
     );
   if (!response.ok)
@@ -216,6 +217,13 @@ async function request(endpoint, query, signal) {
       ),
     );
   const data = await response.json();
+  if (data.error?.code === "cirrussearch-too-busy-error")
+    throw new SourceRateLimit(
+      copy(
+        "Wikimedia arama servisi şu anda meşgul. Biraz bekleyip tekrar dene.",
+        "Wikimedia search is busy. Wait a moment and try again.",
+      ),
+    );
   if (data.error)
     throw new Error(
       copy(
@@ -236,8 +244,10 @@ function distance([lat, lon], point) {
 }
 function hasPin(stop) {
   return (
-    Number.isFinite(stop?.latitude) && Math.abs(stop.latitude) <= 90 &&
-    Number.isFinite(stop.longitude) && Math.abs(stop.longitude) <= 180
+    Number.isFinite(stop?.latitude) &&
+    Math.abs(stop.latitude) <= 90 &&
+    Number.isFinite(stop.longitude) &&
+    Math.abs(stop.longitude) <= 180
   );
 }
 
@@ -689,13 +699,47 @@ async function nearbyWalk(center, signal) {
     },
     signal,
   );
+  return walkFromEntities(
+    center,
+    (nearby.query?.pages ?? []).map((page) => page.pageprops?.wikibase_item),
+    signal,
+  );
+}
+
+async function nearbyWikidataWalk(center, signal) {
+  const nearby = await request(
+    wikidata,
+    {
+      action: "query",
+      list: "search",
+      srsearch: `nearcoord:900m,${center.join(",")} haswbstatement:P571 haswbstatement:P856`,
+      srnamespace: 0,
+      srlimit: 50,
+      srprop: "",
+    },
+    signal,
+  );
+  if (!Array.isArray(nearby.query?.search))
+    throw new Error(
+      copy(
+        "Kaynak servisi aramayı tamamlayamadı.",
+        "The source service could not complete the search.",
+      ),
+    );
+  const ids = nearby.query.search
+    .filter((row) => row?.ns === 0)
+    .map((row) => row.title);
+  return walkFromEntities(center, ids, signal);
+}
+
+async function walkFromEntities(center, candidates, signal) {
   const ids = [
     ...new Set(
-      (nearby.query?.pages ?? [])
-        .map((p) => p.pageprops?.wikibase_item)
-        .filter((id) => /^Q\d+$/.test(id)),
+      candidates.filter(
+        (id) => typeof id === "string" && /^Q[1-9]\d*$/.test(id),
+      ),
     ),
-  ];
+  ].slice(0, 50);
   if (ids.length) {
     const data = await request(
       wikidata,
@@ -707,8 +751,23 @@ async function nearbyWalk(center, signal) {
       },
       signal,
     );
+    if (
+      !data.entities ||
+      typeof data.entities !== "object" ||
+      Array.isArray(data.entities)
+    )
+      throw new Error(
+        copy(
+          "Kaynak servisi aramayı tamamlayamadı.",
+          "The source service could not complete the search.",
+        ),
+      );
     const today = new Date();
-    const stops = Object.values(data.entities ?? {})
+    const stops = ids
+      .map((id) =>
+        data.entities[id]?.id === id ? data.entities[id] : undefined,
+      )
+      .filter(Boolean)
       .map((e) => culturalStop(e, center, today))
       .filter(Boolean)
       .sort((a, b) => a.metres - b.metres || a.id.localeCompare(b.id));
@@ -1041,7 +1100,9 @@ function renderWalk() {
     return heading;
   }
   const effectiveYear = (stop) => catalogStop(stop)?.place.year ?? stop.year;
-  const other = walk.stops.find((s) => effectiveYear(s) !== effectiveYear(current));
+  const other = walk.stops.find(
+    (s) => effectiveYear(s) !== effectiveYear(current),
+  );
   const card = fieldCard(current);
   const source = citation(
     copy("Wikidata · başlangıç kaydı", "Wikidata · inception record"),
@@ -1239,6 +1300,13 @@ let retryChoice;
 let pendingOfflineWalk;
 const catalogButton = document.querySelector("#open-nearby-catalog");
 let catalogAlternative;
+const wikidataButton = document.querySelector("#search-nearby-wikidata");
+let wikidataChoice;
+wikidataButton.addEventListener("click", () => {
+  if (!wikidataChoice) return;
+  const { center, candidate, candidates } = wikidataChoice;
+  void searchWalk(true, candidate, candidates, center);
+});
 catalogButton.addEventListener("click", () => {
   if (!catalogAlternative) return;
   const selected = catalogAlternative;
@@ -1252,6 +1320,7 @@ function resetSearch() {
     activeSearch ||
     retryChoice ||
     catalogAlternative ||
+    wikidataChoice ||
     !destinationChoices.hidden
   )
     status.textContent = "";
@@ -1259,6 +1328,8 @@ function resetSearch() {
   activeSearch = undefined;
   retryChoice = undefined;
   catalogAlternative = undefined;
+  wikidataChoice = undefined;
+  wikidataButton.hidden = true;
   catalogButton.hidden = true;
   liveButton.disabled = false;
   destinationChoices.hidden = true;
@@ -1387,7 +1458,7 @@ async function openDiscoveryWalk(result, local) {
   await confirmOfflineDiscovery();
 }
 
-async function searchWalk(live, candidate, candidates) {
+async function searchWalk(live, candidate, candidates, wikidataCenter) {
   globalThis.PalimpsestListening?.stop();
   resetSearch();
   const input = destinationInput.value.trim();
@@ -1413,9 +1484,11 @@ async function searchWalk(live, candidate, candidates) {
   try {
     const result =
       local ??
-      (await (candidate
-        ? nearbyWalk(candidate.center, controller.signal)
-        : findWalk(input, controller.signal, true)));
+      (await (wikidataCenter
+        ? nearbyWikidataWalk(wikidataCenter, controller.signal)
+        : candidate
+          ? nearbyWalk(candidate.center, controller.signal)
+          : findWalk(input, controller.signal, true)));
     if (activeSearch !== controller) return;
     if (result.candidates) {
       showChoices(result.candidates);
@@ -1424,8 +1497,15 @@ async function searchWalk(live, candidate, candidates) {
     await openDiscoveryWalk(result, Boolean(local));
   } catch (error) {
     if (activeSearch !== controller) return;
-    if (error instanceof SparseWalk) {
-      const [latitude, longitude] = error.center;
+    const center =
+      wikidataCenter ??
+      (error instanceof SparseWalk ? error.center : undefined);
+    if (center) {
+      if (!wikidataCenter || !(error instanceof SparseWalk)) {
+        wikidataChoice = { center, candidate, candidates };
+        wikidataButton.hidden = false;
+      }
+      const [latitude, longitude] = center;
       catalogAlternative = catalogWalkAt({ latitude, longitude });
       catalogButton.hidden = !catalogAlternative;
     }

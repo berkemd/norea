@@ -157,7 +157,7 @@ test("uncertain museum date cannot fall back to a building or unscoped year", ()
 
 test("activation retires the previously cached discovery script in this scope", async () => {
   const scope = "https://example.org/palimpsest/walks/";
-  const old = "palimpsest-walks-v29";
+  const old = "palimpsest-walks-v30";
   const other = "unrelated-cache";
   const stores = new Map([
     [old, scope + "discovery.js"],
@@ -252,4 +252,187 @@ test("Frankfurt’s saved 1816 record resolves to the institution’s 1815 found
   assert.match(card.finding.en, /1815 will/);
   assert.match(card.finding.en, /died in 1816/);
   assert.equal(context.fieldCard({ ...live, latitude: 49 }), undefined);
+});
+
+function discoverySearchHarness(fetch) {
+  const nodes = new Map();
+  function select(key) {
+    if (!nodes.has(key)) {
+      const listeners = new Map();
+      nodes.set(key, {
+        hidden: true,
+        textContent: "",
+        querySelector: select,
+        blur() {},
+        removeAttribute() {},
+        replaceChildren() {},
+        addEventListener(name, callback) {
+          listeners.set(name, callback);
+        },
+        fire(name) {
+          return listeners.get(name)?.();
+        },
+      });
+    }
+    return nodes.get(key);
+  }
+  const scope = vm.createContext({
+    document: { documentElement: { lang: "en" }, querySelector: select },
+    window: { addEventListener() {} },
+    location: { hash: "" },
+    localStorage: { getItem: () => null },
+    fetch,
+    AbortController,
+    setTimeout,
+    clearTimeout,
+    URLSearchParams,
+    URL,
+    TextEncoder,
+  });
+  vm.runInContext(readWalkScript("discovery.js"), scope);
+  return { select, scope };
+}
+const response = (body) => ({ ok: true, status: 200, json: async () => body });
+test("nearby Wikidata searches a 900 m radius and hydrates only 50 unique item IDs", async () => {
+  const ids = Array.from({ length: 52 }, (_, i) => "Q" + (i + 1));
+  const rows = [
+    null,
+    { ns: 0, title: "Q0" },
+    { ns: 0, title: "Q02" },
+    { ns: 0, title: "Q5|Q6" },
+    { ns: 1, title: "Q12345" },
+    { ns: 0, title: "Q2" },
+    ...ids.map((title) => ({ ns: 0, title })),
+  ];
+  const withYear = { ...museum.claims, P571: [claim(date("1980-00-00", 9))] };
+  const source = (id, extras = {}) => ({
+    ...museum,
+    id,
+    claims: { ...withYear, ...extras },
+  });
+  const calls = [];
+  const { scope } = discoverySearchHarness(async (url, opts) => {
+    calls.push(url);
+    assert.equal(opts.credentials, "omit");
+    assert.equal(opts.referrerPolicy, "no-referrer");
+    assert.equal(url.hostname, "www.wikidata.org");
+    if (calls.length === 1) return response({ query: { search: rows } });
+    return response({
+      entities: {
+        Q1: source("Q1"),
+        Q2: source("Q2"),
+        Q3: source("Q7"),
+        Q4: source("Q4", { P856: [] }),
+        Q5: source("Q5", { P571: [] }),
+        Q6: source("Q6", {
+          P625: [
+            claim({
+              latitude: 51.02,
+              longitude: 0,
+              globe: "http://www.wikidata.org/entity/Q2",
+            }),
+          ],
+        }),
+        Q7: source("Q7", { P31: [] }),
+        Q500: source("Q500"),
+      },
+    });
+  });
+  const walk = await scope.nearbyWikidataWalk(
+    [51, 0],
+    new AbortController().signal,
+  );
+  assert.deepEqual(
+    Array.from(walk.stops, (s) => s.id),
+    ["Q1", "Q2"],
+  );
+  assert.equal(calls.length, 2);
+  const query = calls[0].searchParams;
+  assert.equal(query.get("list"), "search");
+  assert.equal(
+    query.get("srsearch"),
+    "nearcoord:900m,51,0 haswbstatement:P571 haswbstatement:P856",
+  );
+  assert.equal(query.get("srnamespace"), "0");
+  assert.equal(query.get("srlimit"), "50");
+  assert.equal(query.get("srprop"), "");
+  const requested = calls[1].searchParams.get("ids").split("|");
+  assert.equal(requested.length, 50);
+  assert.deepEqual(new Set(requested), new Set(ids.slice(0, 50)));
+});
+
+test("Wikidata requires a click after sparse results, preserves the catalog on errors, and ignores a stale search", async () => {
+  let finishSearch;
+  const calls = [];
+  const busy = { error: { code: "cirrussearch-too-busy-error" } };
+  const replies = [
+    () => response({ query: { pages: [] } }),
+    () => response(busy),
+    () => response({ query: { search: [] } }),
+    () => response({ query: { pages: [] } }),
+    () =>
+      new Promise((resolve) => {
+        finishSearch = resolve;
+      }),
+  ];
+  const { scope, select } = discoverySearchHarness((url) => {
+    calls.push(url);
+    return replies.shift()();
+  });
+  const input = select("input"),
+    action = select("#search-nearby-wikidata"),
+    catalog = select("#open-nearby-catalog"),
+    status = select("#discovery-status");
+  // Load the local catalog after setup so the harness uses the real nearby lookup.
+  vm.runInContext(readWalkScript("discovery-places.js"), scope);
+  input.value = "49.0014,8.3832";
+  await scope.searchWalk(true);
+  assert.equal(calls.length, 1);
+  assert.equal(action.hidden, false);
+  assert.equal(catalog.hidden, false);
+  action.fire("click");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(calls.length, 2);
+  assert.match(status.textContent, /busy/);
+  assert.equal(action.hidden, false);
+  assert.equal(catalog.hidden, false);
+  action.fire("click");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(calls.length, 3);
+  assert.match(status.textContent, /Fewer than two/);
+  assert.equal(action.hidden, true);
+  assert.equal(catalog.hidden, false);
+  await scope.searchWalk(true);
+  action.fire("click");
+  assert.equal(calls.length, 5);
+  input.value = "Berlin";
+  input.fire("input");
+  finishSearch(response(busy));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(status.textContent, "");
+  assert.equal(action.hidden, true);
+  assert.equal(catalog.hidden, true);
+  assert.equal(select('button[value="live"]').disabled, false);
+});
+
+test("unavailable and malformed sources do not report sparse geographical coverage", async () => {
+  const { scope, select } = discoverySearchHarness(async () =>
+    response({ error: { code: "cirrussearch-too-busy-error" } }),
+  );
+  select("input").value = "49.0014,8.3832";
+  await scope.searchWalk(true);
+  assert.match(select("#discovery-status").textContent, /busy/);
+  assert.equal(select("#search-nearby-wikidata").hidden, true);
+  for (const replies of [
+    [{}],
+    [{ query: { search: [{ ns: 0, title: "Q1" }] } }, {}],
+  ]) {
+    const { scope } = discoverySearchHarness(async () =>
+      response(replies.shift()),
+    );
+    await assert.rejects(
+      scope.nearbyWikidataWalk([51, 0], new AbortController().signal),
+      /source service/,
+    );
+  }
 });

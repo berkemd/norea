@@ -96,10 +96,10 @@
           </button>
           <p
             id="discovery-privacy"
-            data-en="Offline searches stay on this device. Choosing live sources sends the destination you entered to Wikimedia. Opening a map link sends the stop’s coordinates to Apple Maps."
+            data-en="Offline searches stay on this device. Choosing live sources sends your destination to Wikimedia. Choosing the nearby Wikidata search also sends the search centre’s coordinates to Wikidata. Opening a map link sends the stop’s coordinates to Apple Maps."
           >
             Çevrimdışı arama bu cihazda kalır. Canlı aramayı seçtiğinde girdiğin hedef
-            Wikimedia’ya gönderilir. Harita bağlantısını açarsan durağın koordinatları
+            Wikimedia’ya gönderilir. Yakındaki yerleri Wikidata’da aramayı seçersen arama merkezinin koordinatları da Wikidata’ya gönderilir. Harita bağlantısını açarsan durağın koordinatları
             Apple Haritalar’a gönderilir.
           </p>
           <details id="offline-coverage">
@@ -108,6 +108,14 @@
           </details>
         </form>
         <p id="discovery-status" role="status"></p>
+        <button
+          id="search-nearby-wikidata"
+          type="button"
+          hidden
+          data-en="Search Wikidata around this location"
+        >
+          Bu konumun çevresinde Wikidata’da ara
+        </button>
         <button
           id="open-nearby-catalog"
           type="button"
