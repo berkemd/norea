@@ -1188,5 +1188,130 @@ globalThis.PalimpsestPlaces = [
         }
       }
     ]
+  },
+  {
+    "city": "São Paulo",
+    "area": "Luz",
+    "latitude": -23.535,
+    "longitude": -46.633,
+    "places": [
+      {
+        "id": "Q2095209",
+        "name": "Pinacoteca de São Paulo",
+        "latitude": -23.534444444444,
+        "longitude": -46.633888888889,
+        "year": "1905",
+        "source": "https://www.wikidata.org/wiki/Q2095209#P571",
+        "card": {
+          "name": {
+            "en": "Pina Luz",
+            "tr": "Pina Luz"
+          },
+          "observation": {
+            "en": "Start at Praça da Luz, 2. Stand where you can see the museum and the park beside it. Imagine the work done in this building before the galleries arrived.",
+            "tr": "Praça da Luz 2’de, müzeyi ve yanındaki parkı görebileceğin bir noktadan başla. Galeriler açılmadan önce burada ne tür işler öğrenilmiş olabilir?"
+          },
+          "question": {
+            "en": "Who learned a trade here before it became a museum?",
+            "tr": "Bina müze olmadan önce burada kimler meslek öğreniyordu?"
+          },
+          "choices": [
+            {
+              "en": "Students of arts and crafts",
+              "tr": "Sanat ve zanaat öğrencileri"
+            },
+            {
+              "en": "Railway signallers",
+              "tr": "Demiryolu sinyal görevlileri"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "The Liceu de Artes e Ofícios occupied this building. It became the Pinacoteca’s first home. Today some of the collection stands outside in the neighbouring park.",
+            "tr": "Bina, sanat ve zanaat okulu Liceu de Artes e Ofícios’a ev sahipliği yaptı. Ardından Pinacoteca’nın ilk binası oldu. Bugün koleksiyondaki bazı heykeller bitişikteki parkta sergileniyor."
+          },
+          "source": "https://pinacoteca.org.br/pina/o-museu/edificio-pina-luz/",
+          "publisher": "Pinacoteca de São Paulo"
+        }
+      },
+      {
+        "id": "Q1954391",
+        "name": "São Paulo Museum of Sacred Art",
+        "latitude": -23.530277777777776,
+        "longitude": -46.63122222222222,
+        "year": "1970",
+        "source": "https://www.wikidata.org/wiki/Q1954391#P571",
+        "card": {
+          "name": {
+            "en": "Museu de Arte Sacra",
+            "tr": "Museu de Arte Sacra"
+          },
+          "observation": {
+            "en": "Continue to the Luz monastery on Avenida Tiradentes. This collection moved into an existing complex. Look at the extent of the buildings before guessing what it occupied.",
+            "tr": "Avenida Tiradentes üzerindeki Luz Manastırı’na geç. Koleksiyon burada zaten var olan bir yapıya taşındı. Hangi kısmını kullandığını tahmin etmeden önce yapı topluluğuna bak."
+          },
+          "question": {
+            "en": "Which part of the monastery housed the museum in 1970?",
+            "tr": "Müze 1970’te manastırın hangi bölümüne yerleşti?"
+          },
+          "choices": [
+            {
+              "en": "The bell tower",
+              "tr": "Çan kulesi"
+            },
+            {
+              "en": "The left wing on the ground floor",
+              "tr": "Zemin katın sol kanadı"
+            }
+          ],
+          "answer": 1,
+          "finding": {
+            "en": "A 1969 agreement preceded the installation in June 1970. The museum occupied the ground-floor left wing and the former chaplain’s house. The older collection included images saved from churches and chapels being demolished.",
+            "tr": "Müzenin kurulmasına ilişkin anlaşma 1969’da yapıldı. Müze Haziran 1970’te zemin katın sol kanadına ve eski papaz evine yerleşti. Koleksiyonun ilk parçaları arasında, yıkılan kilise ve şapellerden kurtarılan dini tasvirler vardı."
+          },
+          "source": "https://museuartesacra.org.br/museu/",
+          "publisher": "Museu de Arte Sacra de São Paulo"
+        }
+      },
+      {
+        "id": "Q10333861",
+        "name": "Military Police Museum of the State of São Paulo",
+        "latitude": -23.531707309,
+        "longitude": -46.628830432,
+        "year": "1994",
+        "source": "https://www.wikidata.org/wiki/Q10333861#P571",
+        "card": {
+          "name": {
+            "en": "Museu de Polícia Militar",
+            "tr": "Museu de Polícia Militar"
+          },
+          "observation": {
+            "en": "Finish at Rua Dr. Jorge Miranda, 308. From outside, imagine curating a pair of objects: one shows what an officer wore, the other how an officer travelled.",
+            "tr": "Rua Dr. Jorge Miranda 308’de bitir. Dışarıdan, küçük bir sergi için iki nesne seçtiğini düşün. Biri bir görevlinin nasıl giyindiğini, diğeri nasıl yolculuk ettiğini anlatsın."
+          },
+          "question": {
+            "en": "Which pair can the museum draw from its documented collection?",
+            "tr": "Müzenin belgelenmiş koleksiyonundan hangi ikiliyi seçebilirsin?"
+          },
+          "choices": [
+            {
+              "en": "A uniform and a patrol vehicle",
+              "tr": "Üniforma ve devriye aracı"
+            },
+            {
+              "en": "A painter’s apron and a passenger tram",
+              "tr": "Ressam önlüğü ve yolcu tramvayı"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "The museum’s own description lists uniforms and patrol vehicles. Side by side, these everyday objects can tell stories about working life that a single portrait would leave out.",
+            "tr": "Müzenin kendi tanıtımı hem üniformaları hem de devriye araçlarını sayıyor. Bu ikili yan yana geldiğinde, tek bir portrenin anlatamayacağı bir çalışma hayatını düşündürüyor."
+          },
+          "source": "https://www.policiamilitar.sp.gov.br/noticias/noticia-interna/2019/8/2148/quer-passar-um-dia-no-museu-conheca-o-museu-da-pm",
+          "publisher": "Polícia Militar do Estado de São Paulo"
+        }
+      }
+    ]
   }
 ];
