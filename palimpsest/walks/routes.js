@@ -188,6 +188,109 @@ const walks = [
       "Pins mark the parks in the city’s register. Use public streets between them. Entrances and walking routes depend on your approach.",
     ),
   },
+  {
+    id: "hasanpasa-gazhane",
+    name: "Hasanpaşa · Müze Gazhane",
+    city: "İstanbul",
+    title: walkText(
+      "Bir gaz fabrikasından geriye ne kalır?",
+      "What remains of a gasworks?",
+    ),
+    color: "#825030",
+    stops: [
+      [
+        walkText("Gazometre", "The gasholder"),
+        walkText(
+          "Gazometrenin dış kenarını gözünle izle. Birkaç adım yana kayınca yapının arkada kalan kısmını da hayal etmek kolaylaşıyor. Tabanını kuşbakışı çizeceğini düşün.",
+          "Follow the outer edge of the gasholder with your eyes. Take a few steps to one side and imagine how the outline continues behind it. Picture drawing its base from above.",
+        ),
+        "https://dergipark.org.tr/tr/download/article-file/1342970#page=8",
+        "gasholder",
+        {
+          question: walkText(
+            "Kâğıda hangi şekli çizerdin?",
+            "Which shape would you draw?",
+          ),
+          choices: [
+            walkText("Bir dikdörtgen", "A rectangle"),
+            walkText("Bir çember", "A circle"),
+            walkText("Bir üçgen", "A triangle"),
+          ],
+          answer: 1,
+          finding: walkText(
+            "Çember, burada depolanan havagazından bir iz. Hasanpaşa’nın ilk gazometresinin çapı 26 metreydi. Bahçeye geçerken bu büyük şekli aklında tut. Şimdi tek bir parçaya yakından bakacaksın.",
+            "The circle is a clue to the gas once stored here. Hasanpaşa’s first gasholder measured 26 metres across. Keep that broad outline in mind as you head into the garden. Next, you’ll look closely at a single piece.",
+          ),
+        },
+      ],
+      [
+        walkText("Bahçedeki heykeller", "Garden sculptures"),
+        walkText(
+          "Bahçede Bülent Çınar’ın Ses Katedrali’ni ara. Yan yana dizilmiş boruların uçlarını gözünle takip et. Boyları değiştikçe heykelin çizgisi de değişiyor. Bir boruyu tek başına düşün.",
+          "In the garden, look for Bülent Çınar’s Ses Katedrali (Cathedral of Sound). Follow the tips of the pipes standing side by side. Their different heights give the sculpture its outline. Imagine one pipe on its own.",
+        ),
+        "https://dergipark.org.tr/tr/download/article-file/2903384#page=7",
+        "garden-sculptures",
+        {
+          question: walkText(
+            "Haliç’te çalışan heykeltıraşların bu eserler için seçtiği malzeme hangisiydi?",
+            "What did the sculptors working on the Golden Horn use to make these works?",
+          ),
+          choices: [
+            walkText(
+              "Artan tersane malzemeleri",
+              "Leftover shipyard materials",
+            ),
+            walkText("Ocaktan yeni kesilmiş taş", "Freshly quarried stone"),
+            walkText("Fırınlanmış kil", "Fired clay"),
+          ],
+          answer: 0,
+          finding: walkText(
+            "Haliç Tersanesi’nde artan metal, heykeltıraşların elinde yeni bir biçim aldı. Şimdi Gazhane Meydan’a geç. Yanında iki eskiz götürdüğünü düşün. Birinde gazometrenin tabanı, ötekinde boruların çizgisi var.",
+            "Metal left over at the Golden Horn shipyard took a new shape in the sculptors’ hands. Head to Gazhane Meydan with two imaginary sketches: the base of the gasholder and the line of the pipes.",
+          ),
+        },
+      ],
+      [
+        walkText("Gazhane Meydan", "Gazhane Meydan"),
+        walkText(
+          "Meydanın kenarında durup açık alanı gözden geçir. Burada bir açık hava gösterimi için perde kursan izleyicileri nereye yerleştirirdin? Yanına oturan birine iki eskizini sırayla gösterdiğini düşün.",
+          "Stand at the edge of the square and look across the open space. If you set up a screen for an outdoor film, where would you seat the audience? Imagine showing your two sketches, in order, to the person sitting beside you.",
+        ),
+        "https://kultur.istanbul/muze-gazhane-3-yilini-kutluyor/",
+        "gazhane-meydan",
+        {
+          question: walkText(
+            "Hangi iki not, ilk çizimde yapının eski işini, ikincisinde de malzemenin nereden geldiğini anlatır?",
+            "Which labels give the building’s old job in your first sketch and the source of the material in your second?",
+          ),
+          choices: [
+            walkText(
+              "Su deposu · tersane parçaları",
+              "Water storage · shipyard scraps",
+            ),
+            walkText(
+              "Gaz deposu · taş ocağı blokları",
+              "Gas storage · quarried blocks",
+            ),
+            walkText(
+              "Gaz deposu · tersane parçaları",
+              "Gas storage · shipyard scraps",
+            ),
+          ],
+          answer: 2,
+          finding: walkText(
+            "Çember gaz deposunun biçimini, borular tersanedeki malzemenin ikinci kullanımını anlatıyor. Meydanın da bir seyir yeri olarak hikâyesi var. Eylül 2023 programında aynı açık alana bir film gösterimi ve birkaç gün sonra bir konser konmuştu.",
+            "The circle records the shape of a gas store. The pipes show what became of the shipyard’s scraps. The square has a history as an auditorium too. In September 2023, a film screening and a concert a few days later were both on the programme for this open space.",
+          ),
+        },
+      ],
+    ],
+    walk: walkText(
+      "Müze Gazhane, Kurbağalıdere Caddesi 125, Hasanpaşa. Yerleşke ziyarete açıkken gazometrelerden birini dışarıdan görebileceğin bir yerde başla. Bahçedeki heykellerden geçip Gazhane Meydan’da bitir. Üç ipucunu da açık alanda çözebilirsin.",
+      "Start at Müze Gazhane, 125 Kurbağalıdere Caddesi, Hasanpaşa. When the grounds are open, find a spot outside where you can see one of the gasholders. Visit the garden sculptures, then finish at Gazhane Meydan. All three clues can be solved outdoors.",
+    ),
+  },
 ];
 
 function publishedStopURL(address, id) {
@@ -383,7 +486,7 @@ function mountObservations(item, onChange) {
   });
 }
 
-function mountParkClue(item, clue) {
+function mountParkPoint(item, clue) {
   const source = item.querySelector("a");
   const location = document.createElement("div");
   const coordinates = document.createElement("p");
@@ -410,7 +513,10 @@ function mountParkClue(item, clue) {
   location.append(mapLink);
   // Sharing and listening read the stop’s first paragraph and first source link.
   source.after(location);
+}
 
+function mountFieldClue(item, clue) {
+  if (clue.point) mountParkPoint(item, clue);
   const quiz = document.createElement("div");
   quiz.className = "field-notebook";
   const question = document.createElement("p");
@@ -431,8 +537,8 @@ function mountParkClue(item, clue) {
         index === clue.answer
           ? walkText("Doğru. ", "Correct. ") + clue.finding
           : walkText(
-              "Bir kez daha bak ve diğer seçeneği dene.",
-              "Take another look and try the other choice.",
+              "Bir kez daha bak ve başka bir yanıt dene.",
+              "Take another look and try another answer.",
             );
     });
     choices.append(button);
@@ -520,7 +626,7 @@ function mountWalks() {
       <label><input type="checkbox" data-stop="${i}" ${checked.includes(i) ? "checked" : ""}> ${walkText("Durağı tamamladım", "I’ve completed this stop")}</label></li>`,
         )
         .join("")}</ol>
-      <p>${walkText("Üç yürüyüşü de ücretsiz kaydedebilirsin. Her birinde üç durak var.", "Save all three walks for free. Each has three stops.")}</p>
+      <p>${walkText("Yürüyüşleri ücretsiz kaydedip internet olmadan gezebilirsin.", "Save the walks for free to use them offline.")}</p>
       <button id="download">${walkText("Çevrimdışı paketi hazırla", "Save walks for offline use")}</button>
       <p id="offline-status" role="status">${walkText("Durak metinleri paketlenir. Dış kaynak sayfaları bağlantı gerektirir.", "Stop descriptions are saved on this device. External sources need an internet connection.")}</p>`;
     if (stops.some((stop) => stop[4]?.point)) {
@@ -535,7 +641,7 @@ function mountWalks() {
     }
     panel.querySelectorAll(".stops > li").forEach((item, index) => {
       const clue = stops[index][4];
-      if (clue) mountParkClue(item, clue);
+      if (clue) mountFieldClue(item, clue);
       mountObservations(item, renderNotebookIndex);
     });
     const boxes = [...panel.querySelectorAll("[data-stop]")];
@@ -648,8 +754,8 @@ function mountWalks() {
       try {
         await verifyOfflineWalkPack();
         status.textContent = walkText(
-          "Üç rota hazır. Bu sayfayı internet olmadan yeniden açabilirsin.",
-          "All three walks are ready. You can reopen this page offline.",
+          "Yürüyüşler hazır. Bu sayfayı internet olmadan yeniden açabilirsin.",
+          "Your walks are ready. You can reopen this page offline.",
         );
       } catch {
         status.textContent = walkText(

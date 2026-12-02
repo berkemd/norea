@@ -139,6 +139,41 @@ const places = [
       ],
     ],
   },
+  {
+    id: "hasanpasa-gazhane",
+    area: "Hasanpaşa",
+    city: storyText("İstanbul · Türkiye", "Istanbul · Türkiye"),
+    title: storyText(
+      "Gazhaneden mahalle meydanına",
+      "From gasworks to a neighbourhood square",
+    ),
+    before: storyText(
+      "1892’de açılan Hasanpaşa Gazhanesi, Anadolu yakasının aydınlatılması için gaz üretiyordu.",
+      "When the Hasanpaşa gasworks opened in 1892, it produced gas to light Istanbul’s Asian shore.",
+    ),
+    change: storyText(
+      "Üretim 1993’te sona erdi. Restorasyonun tamamlandığı 2021’de yerleşke bir kültür alanı olarak açıldı.",
+      "Production ended in 1993. After restoration, the site opened to the public as a cultural centre in 2021.",
+    ),
+    now: storyText(
+      "Gazometrenin biçimini aklında tut. Bahçedeki heykellerde eski bir sanayi malzemesinin nasıl kullanıldığını ara.",
+      "Remember the shape of the gasholder. In the garden, look for an industrial material put to a different use.",
+    ),
+    map: "Müze Gazhane, Hasanpaşa, Kadıköy, İstanbul",
+    links: [
+      [
+        storyText("Müze Gazhane · tarihçe", "Müze Gazhane · site history"),
+        "https://muzegazhane.istanbul/hakkinda/",
+      ],
+      [
+        storyText(
+          "Müze Gazhane · bahçe ve mekânlar",
+          "Müze Gazhane · garden and venues",
+        ),
+        "https://muzegazhane.istanbul/mekanlar/",
+      ],
+    ],
+  },
 ];
 
 const storageKey = "palimpsest-saved-v1";
