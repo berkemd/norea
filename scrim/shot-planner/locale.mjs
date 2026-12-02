@@ -162,6 +162,11 @@ const TR = {
     "İçe aktarma iptal edildi. Mevcut girdiler değişmedi.",
   "Entries changed. Build the plan again before exporting these edits.":
     "Girdiler değişti. Bu değişiklikleri indirmeden önce planı yeniden oluştur.",
+  "Checklist ready. You can mark shots again.":
+    "Liste hazır. Çekimleri yeniden işaretleyebilirsin.",
+  "Entries changed. Update the plan before marking or clearing shots.":
+    "Plan bilgileri değişti. Çekim işaretlerini değiştirmek için önce planı güncelle.",
+  "Build updated plan": "Planı güncelle",
   "Entries changed. Build the plan again before printing.":
     "Girdiler değişti. Yazdırmadan önce planı yeniden oluştur.",
   "Build a plan first.": "Önce bir plan oluştur.",
