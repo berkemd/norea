@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meetmark — Privacy Policy</title>
+    <meta name="description" content="Meetmark has no account, no server, no analytics and no advertising. Your meeting plans, photos and location stay on your phone; crew phones talk to each other directly, nearby, with no internet." />
+    <link rel="canonical" href="https://berkemd.github.io/norea/meetmark/privacy.html" />
+    <meta name="theme-color" content="#14183a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meetmark" />
+    <meta property="og:title" content="Meetmark — Privacy Policy" />
+    <meta property="og:url" content="https://berkemd.github.io/norea/meetmark/privacy.html" />
+    <meta property="og:description" content="Meetmark has no account, no server, no analytics and no advertising. Your meeting plans, photos and location stay on your phone; crew phones talk to each other directly, nearby, with no internet." />
+    <meta name="twitter:card" content="summary" />
+    <style>
+      :root { --sky:#f6f4fb; --ink:#14183a; --muted:#4d5276; --line:#dcdcec; --card:#ffffff; --coral:#e8472a; --teal:#1a9c90; }
+      @media (prefers-color-scheme: dark) { :root { --sky:#0c0e24; --ink:#f3f2fb; --muted:#a9acc9; --line:#262a52; --card:#151937; --coral:#ff6a4d; --teal:#2ec4b6; } }
+      * { box-sizing: border-box; }
+      body { background: var(--sky); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; line-height: 1.6; margin: 0; -webkit-font-smoothing: antialiased; }
+      .wrap { max-width: 680px; margin: 0 auto; padding: 44px 24px 96px; }
+      .mast { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em; }
+      .pin { width: 30px; height: 30px; }
+      .slug { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin: 0 0 30px; }
+      h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.02em; }
+      h2 { font-size: 1.12rem; margin: 34px 0 8px; border-top: 1px solid var(--line); padding-top: 22px; }
+      p, li { color: var(--muted); font-size: 1rem; }
+      strong { color: var(--ink); }
+      a { color: var(--coral); }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 20px; margin: 22px 0; }
+      .foot { margin-top: 48px; font-size: 0.8rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <p class="mast"><svg class="pin" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14183a"/><path d="M32 10c-9.4 0-17 7.4-17 16.6C15 38 32 54 32 54s17-16 17-27.4C49 17.4 41.4 10 32 10z" fill="#ff5a3c"/><circle cx="28.4" cy="26" r="5" fill="#14183a"/><circle cx="35.6" cy="26" r="5" fill="#14183a"/></svg> Meetmark</p>
+      <p class="slug">Privacy policy &middot; last updated 2 December 2026</p>
+      <h1>Privacy</h1>
+      <p>Meetmark has <strong>no account, no server of its own, no analytics and no advertising</strong>. We, the developer, receive no information about you, your plans or where you are.</p>
+
+      <h2>What stays on your phone</h2>
+      <p>Your meeting plans (event, venue, meeting spots, times, notes), the photos you add of a spot, the pins you place, your display name and your settings are stored only in the app's own storage on your phone. The Lock Screen widget reads a copy of the plan it shows from a keychain item that only Meetmark and its widget can open, kept on this phone only. Everything is deleted when you delete the app.</p>
+
+      <h2>Location</h2>
+      <p>Meetmark asks for your location only <strong>while you use the app</strong>: to point the compass back to a meeting spot and, if you choose, to pin a spot where you are standing. Meetmark never tracks you in the background, never keeps a history of where you have been, and never sends your location anywhere. A pin is saved in the plan only when you place it.</p>
+
+      <h2>Crew Radar and plan updates between phones</h2>
+      <p>When you open Crew Radar, your phone talks <strong>directly</strong> to nearby phones running Meetmark, over Bluetooth and peer-to-peer Wi-Fi (Apple's Multipeer Connectivity) and, on phones with Ultra Wideband, Apple's Nearby Interaction. No internet connection and no server are involved.</p>
+      <ul>
+        <li>Phones exchange the display name you chose, a random one-time code and a token Apple's Nearby Interaction needs to measure distance.</li>
+        <li>A phone learns that another phone carries a plan <strong>only if it carries the same plan itself</strong>: plan identifiers are hashed with the random code, so strangers running Meetmark nearby never see your plans and never appear on your radar.</li>
+        <li>When two crew phones carry the same plan, the newer version is sent to the phone with the older one. A plan is never sent to a phone that does not already have it.</li>
+      </ul>
+      <p>Radar works only while the app is open on both phones. Nothing about these sessions is stored after you close the radar.</p>
+
+      <h2>Sharing</h2>
+      <p>A plan leaves your phone only when you share it yourself: as a QR code someone scans from your screen, a <em>.meetmark</em> file, a card picture, a Lock Screen wallpaper or plain text, sent through the share sheet to the app and people you pick. A QR code carries the plan without photos; a <em>.meetmark</em> file includes them.</p>
+
+      <h2>Purchases</h2>
+      <p>Meetmark Plus and the Event Pass are bought through Apple's App Store. Apple handles payment and tells the app only which purchases are active on your Apple Account. We do not receive your name, email address or payment details.</p>
+
+      <h2>Permissions</h2>
+      <div class="card">
+        <p><strong>Location (while using)</strong> &mdash; compass and pinning a spot.<br />
+        <strong>Camera</strong> &mdash; scanning a friend's plan QR code and taking a photo of a spot.<br />
+        <strong>Local Network and Nearby Interaction</strong> &mdash; Crew Radar and plan updates between nearby crew phones.<br />
+        <strong>Notifications</strong> &mdash; reminders before your regroup times, scheduled on your phone.<br />
+        Photos you add are picked with the system photo picker; Meetmark gets only the picture you choose, not access to your library.</p>
+      </div>
+      <p>Each permission is asked for at the moment you use the feature that needs it, and every feature that does not need it keeps working without it.</p>
+
+      <h2>Children</h2>
+      <p>Meetmark is a planning tool for a general audience and is not directed to children. It collects no information from anyone, including children.</p>
+
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the new text and date will be published on this page. Questions: <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>.</p>
+
+      <p class="foot"><a href="./">About &amp; support</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a> &middot; <a href="../">Norea</a></p>
+    </div>
+  </body>
+</html>
