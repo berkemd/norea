@@ -261,13 +261,13 @@ function isFormerCCPSite(stop) {
   );
 }
 
-function renderWaypoint(current, previous) {
+function renderWaypoint(current, previous, target = panel) {
   if (!hasPin(current) || isFormerCCPSite(current)) return;
   if (hasPin(previous) && !isFormerCCPSite(previous)) {
     const metres = Math.round(
       distance([previous.latitude, previous.longitude], current),
     );
-    panel.append(
+    target.append(
       element(
         "p",
         copy(
@@ -285,8 +285,13 @@ function renderWaypoint(current, previous) {
   map.href = "https://maps.apple.com/place?coordinate=" + pin;
   map.target = "_blank";
   map.rel = "noopener noreferrer";
-  panel.append(
-    element("p", copy("Durak koordinatları: ", "Stop coordinates: ") + pin),
+  target.append(
+    element(
+      "p",
+      (target === panel
+        ? copy("Durak koordinatları: ", "Stop coordinates: ")
+        : copy("Yer koordinatları: ", "Place coordinates: ")) + pin,
+    ),
     map,
   );
 }
@@ -1414,6 +1419,7 @@ function renderFindings() {
     const details = document.createElement("details");
     details.append(element("summary", stopName(stop)));
     findingFacts(details, stop);
+    renderWaypoint(stop, undefined, details);
     const remove = button(copy("Kaydı kaldır", "Remove saved place"), () => {
       try {
         localStorage.removeItem(findingPrefix + stop.id);
