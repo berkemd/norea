@@ -40,6 +40,9 @@ const selectedKey = "palimpsest.discovery.selected.v2";
 const library = document.querySelector("#walk-library");
 const picker = document.querySelector("#saved-walk");
 const download = document.querySelector("#export-walk");
+const invitation = document.querySelector("#discovery-invitation");
+const invitationLink = document.querySelector("#share-discovery");
+const invitationStatus = document.querySelector("#invitation-status");
 const savedWalks = new Map();
 let walk;
 
@@ -107,6 +110,7 @@ function loadLibrary() {
 function renderLibrary() {
   library.hidden = !savedWalks.size;
   prepareDownload(walk);
+  updateInvitation();
   picker.replaceChildren();
   for (const [id, item] of savedWalks) {
     const title = item.stops.map(stopName).join(" → ");
@@ -127,6 +131,7 @@ function renderLibrary() {
 
 picker.addEventListener("change", () => {
   resetSearch();
+  clearInvitationHash();
   walk = savedWalks.get(picker.value);
   rememberSelection();
   status.textContent = "";
@@ -166,6 +171,7 @@ document.querySelector("#remove-walk").addEventListener("click", () => {
     );
     return;
   }
+  clearInvitationHash();
   savedWalks.delete(id);
   walk = savedWalks.values().next().value;
   rememberSelection();
@@ -659,10 +665,13 @@ function nearbyCatalogWalk(input) {
   const pair = /^([+-]?\d+(?:\.\d+)?)\s*,\s*([+-]?\d+(?:\.\d+)?)$/.exec(input);
   const point =
     area ?? (pair && { latitude: Number(pair[1]), longitude: Number(pair[2]) });
-  if (!hasPin(point)) return;
+  if (hasPin(point)) return catalogWalkAt(point);
+}
+
+function catalogWalkAt(point) {
   const stops = [];
   const seen = new Set();
-  for (const region of areas) {
+  for (const region of globalThis.PalimpsestPlaces ?? []) {
     for (const place of region.places) {
       const metres = distance([point.latitude, point.longitude], place);
       if (metres > 900 || seen.has(place.id)) continue;
@@ -700,6 +709,101 @@ function catalogStop(stop) {
     if (place) return { region, place };
   }
 }
+
+// Invitations identify a route reproducible from a published regional center.
+function invitationWalk(id, regions = globalThis.PalimpsestPlaces ?? []) {
+  if (!/^Q\d+(?:-Q\d+){1,2}$/.test(id)) return;
+  const ids = id.split("-");
+  for (const region of regions) {
+    if (!ids.every((qid) => region.places.some((place) => place.id === qid)))
+      continue;
+    const result = catalogWalkAt(region);
+    if (result && walkId(result) === id) return result;
+  }
+}
+
+function updateInvitation() {
+  invitation.hidden = true;
+  invitationLink.removeAttribute("href");
+  invitationStatus.textContent = "";
+  if (!walk) return;
+  const url = new URL(location.href);
+  if (
+    !["https:", "http:"].includes(url.protocol) ||
+    url.username ||
+    url.password
+  )
+    return;
+  const region = catalogStop(walk.stops[0])?.region;
+  if (
+    !region ||
+    !walk.stops.every((stop) => catalogStop(stop)?.region === region)
+  )
+    return;
+  const id = walkId(walk);
+  if (!invitationWalk(id, [region])) return;
+  invitation.hidden = false;
+  url.search = "";
+  url.hash = "discover-" + id;
+  invitationLink.href = url.href;
+}
+
+function clearInvitationHash() {
+  if (location.hash.startsWith("#discover-"))
+    history.replaceState(
+      history.state,
+      "",
+      location.pathname + location.search,
+    );
+}
+
+function openInvitation() {
+  if (!location.hash.startsWith("#discover-")) return false;
+  const result = invitationWalk(location.hash.slice("#discover-".length));
+  if (!result) return false;
+  resetSearch();
+  selectDiscoveryWalk(result, true);
+  status.textContent = copy(
+    "Davet yürüyüşü açıldı.",
+    "Walk invitation opened.",
+  );
+  persist();
+  const stage = renderWalk();
+  stage.tabIndex = -1;
+  stage.focus();
+  void confirmOfflineDiscovery();
+  return true;
+}
+
+document
+  .querySelector("#copy-discovery")
+  .addEventListener("click", async () => {
+    const url = invitationLink.getAttribute("href");
+    if (!url) return;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (url === invitationLink.getAttribute("href"))
+        invitationStatus.textContent = copy(
+          "Davet bağlantısı kopyalandı.",
+          "Invitation link copied.",
+        );
+    } catch {
+      if (url !== invitationLink.getAttribute("href")) return;
+      const field = document.createElement("input");
+      field.readOnly = true;
+      field.value = url;
+      field.setAttribute(
+        "aria-label",
+        copy("Kopyalanacak davet bağlantısı", "Invitation link to copy"),
+      );
+      invitationStatus.replaceChildren(
+        copy("Seçili bağlantıyı kopyala.", "Copy the selected link."),
+        field,
+      );
+      field.focus();
+      field.select();
+    }
+  });
 
 function fieldCard(stop) {
   return catalogStop(stop)?.place.card;
@@ -1065,8 +1169,10 @@ const liveButton = form.querySelector('button[value="live"]');
 const destinationChoices = document.querySelector("#destination-choices");
 let activeSearch;
 let retryChoice;
+let pendingOfflineWalk;
 
 function resetSearch() {
+  pendingOfflineWalk = undefined;
   if (activeSearch || retryChoice || !destinationChoices.hidden)
     status.textContent = "";
   activeSearch?.abort();
@@ -1113,7 +1219,21 @@ for (const region of globalThis.PalimpsestPlaces ?? []) {
   offlineAreas.append(choice);
 }
 loadLibrary();
-renderWalk();
+if (!openInvitation()) renderWalk();
+window.addEventListener("hashchange", openInvitation);
+invitationLink.addEventListener("click", (event) => {
+  if (
+    !event.metaKey &&
+    !event.ctrlKey &&
+    !event.shiftKey &&
+    !event.altKey &&
+    location.href === invitationLink.href
+  ) {
+    event.preventDefault();
+    openInvitation();
+  }
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const live = event.submitter?.value === "live";
@@ -1123,6 +1243,49 @@ form.addEventListener("submit", async (event) => {
       : undefined;
   await searchWalk(live, retry?.candidate, retry?.candidates);
 });
+
+function selectDiscoveryWalk(result, local) {
+  const id = walkId(result);
+  const previous = savedWalks.get(id);
+  if (local && previous) {
+    result.stops.forEach((stop, index) => {
+      const visitorWebsite = visitorURL(
+        previous.stops[index].visitorWebsite,
+      )?.href;
+      if (visitorWebsite) stop.visitorWebsite = visitorWebsite;
+    });
+  }
+  walk = previous
+    ? { ...result, index: previous.index, revealed: previous.revealed }
+    : result;
+  savedWalks.set(id, walk);
+}
+
+async function confirmOfflineDiscovery() {
+  if (!("serviceWorker" in navigator)) return;
+  const selected = walk;
+  pendingOfflineWalk = selected;
+  const isCurrent = () => walk === selected && pendingOfflineWalk === selected;
+  try {
+    await verifyOfflineWalkPack();
+    if (
+      isCurrent() &&
+      localStorage.getItem(prefix + walkId(selected)) ===
+        JSON.stringify(selected)
+    ) {
+      status.textContent += copy(
+        " Yürüyüş bu cihazda çevrimdışı açılabilir.",
+        " This walk is available offline on this device.",
+      );
+    }
+  } catch {
+    if (isCurrent())
+      status.textContent += copy(
+        " Sayfanın çevrimdışı açılışı doğrulanamadı.",
+        " Offline access could not be verified.",
+      );
+  }
+}
 
 async function searchWalk(live, candidate, candidates) {
   globalThis.PalimpsestListening?.stop();
@@ -1158,20 +1321,8 @@ async function searchWalk(live, candidate, candidates) {
       showChoices(result.candidates);
       return;
     }
-    const id = walkId(result);
-    const previous = savedWalks.get(id);
-    if (local && previous) {
-      result.stops.forEach((stop, index) => {
-        const visitorWebsite = visitorURL(
-          previous.stops[index].visitorWebsite,
-        )?.href;
-        if (visitorWebsite) stop.visitorWebsite = visitorWebsite;
-      });
-    }
-    walk = previous
-      ? { ...result, index: previous.index, revealed: previous.revealed }
-      : result;
-    savedWalks.set(id, walk);
+    clearInvitationHash();
+    selectDiscoveryWalk(result, Boolean(local));
     status.textContent = copy(
       (local ? "Çevrimdışı katalogda " : "Canlı kaynaklardan ") +
         walk.stops.length +
@@ -1184,26 +1335,7 @@ async function searchWalk(live, candidate, candidates) {
     stage.tabIndex = -1;
     stage.focus({ preventScroll: true });
     panel.scrollIntoView({ block: "start" });
-    if ("serviceWorker" in navigator) {
-      try {
-        await verifyOfflineWalkPack();
-        if (
-          activeSearch === controller &&
-          localStorage.getItem(prefix + id) ===
-            JSON.stringify(savedWalks.get(id))
-        )
-          status.textContent += copy(
-            " Yürüyüş bu cihazda çevrimdışı açılabilir.",
-            " This walk is available offline on this device.",
-          );
-      } catch {
-        if (activeSearch === controller)
-          status.textContent += copy(
-            " Sayfanın çevrimdışı açılışı doğrulanamadı.",
-            " Offline access could not be verified.",
-          );
-      }
-    }
+    await confirmOfflineDiscovery();
   } catch (error) {
     if (activeSearch !== controller) return;
     if (
