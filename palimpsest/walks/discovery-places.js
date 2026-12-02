@@ -973,5 +973,130 @@ globalThis.PalimpsestPlaces = [
         "supersededRecordYear": "2003"
       }
     ]
+  },
+  {
+    "city": "Wellington",
+    "area": "Wellington Waterfront",
+    "latitude": -41.2906,
+    "longitude": 174.7819,
+    "places": [
+      {
+        "id": "Q915603",
+        "name": "Te Papa Tongarewa",
+        "latitude": -41.29055555555556,
+        "longitude": 174.78194444444443,
+        "year": "1992",
+        "source": "https://www.tepapa.govt.nz/about/what-we-do/our-history",
+        "card": {
+          "name": {
+            "en": "Te Papa Tongarewa",
+            "tr": "Te Papa Tongarewa"
+          },
+          "observation": {
+            "en": "Start at Te Papa on Cable Street. On this waterfront, the age of a museum and the age of its building can tell different stories.",
+            "tr": "Cable Street’teki Te Papa’dan başla. Bu kıyıda bir müzenin geçmişiyle binasının geçmişi farklı tarihlere uzanabiliyor."
+          },
+          "question": {
+            "en": "The record gives 1992. What happened six years later?",
+            "tr": "Kurum kaydında 1992 yazıyor. Altı yıl sonra ne oldu?"
+          },
+          "choices": [
+            {
+              "en": "The Cable Street building welcomed its first visitors",
+              "tr": "Cable Street binası ilk ziyaretçilerini ağırladı"
+            },
+            {
+              "en": "The national museum and art gallery were brought together by law",
+              "tr": "Ulusal müze ve ulusal sanat galerisi yasayla bir araya getirildi"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "A 1992 law brought the two collections together. Visitors entered the new waterfront building on 14 February 1998.",
+            "tr": "İki koleksiyonu 1992’de çıkarılan yasa bir araya getirdi. Kıyıdaki yeni bina 14 Şubat 1998’de ziyarete açıldı."
+          },
+          "source": "https://www.tepapa.govt.nz/about/what-we-do/our-history",
+          "publisher": "Museum of New Zealand Te Papa Tongarewa"
+        }
+      },
+      {
+        "id": "Q9292226",
+        "name": "Wellington Museum",
+        "latitude": -41.2853,
+        "longitude": 174.7781,
+        "year": "1972",
+        "source": "https://www.museumswellington.org.nz/wellington-museum/history/",
+        "card": {
+          "name": {
+            "en": "Wellington Museum",
+            "tr": "Wellington Müzesi"
+          },
+          "observation": {
+            "en": "At Queens Wharf, look for the name Bond Store. The building stood here for eighty years before the maritime museum opened.",
+            "tr": "Queens Wharf’ta “Bond Store” adını ara. Denizcilik müzesi açıldığında bina seksen yıldır buradaydı."
+          },
+          "question": {
+            "en": "What were the goods inside this building waiting for?",
+            "tr": "Bu yapıda bekletilen malların teslim edilmesi neye bağlıydı?"
+          },
+          "choices": [
+            {
+              "en": "A museum curator to catalogue them",
+              "tr": "Müze küratörünün onları kataloğa almasına"
+            },
+            {
+              "en": "The importer to pay customs duty",
+              "tr": "İthalatçının gümrük vergisini ödemesine"
+            }
+          ],
+          "answer": 1,
+          "finding": {
+            "en": "Imported cargo waited here for customs clearance. The warehouse dates to 1892. A maritime museum opened in 1972 and reopened in 1999 with a wider remit to tell the city’s stories.",
+            "tr": "İthal yükler gümrük işlemleri için burada bekletilirdi. Depo 1892’de yapıldı. 1972’de açılan denizcilik müzesi, 1999’da kentin toplumsal ve kültürel tarihini de anlatmak üzere yeniden açıldı."
+          },
+          "source": "https://www.museumswellington.org.nz/wellington-museum/history/",
+          "publisher": "Museums Wellington"
+        }
+      },
+      {
+        "id": "Q28180748",
+        "name": "New Zealand Portrait Gallery",
+        "latitude": -41.283475,
+        "longitude": 174.77824,
+        "year": "1990",
+        "source": "https://www.nzportraitgallery.org.nz/history",
+        "card": {
+          "name": {
+            "en": "New Zealand Portrait Gallery",
+            "tr": "Yeni Zelanda Portre Galerisi"
+          },
+          "observation": {
+            "en": "At Shed 11 on Lady Elizabeth Lane, look above the doors. The rows of openings belonged to a waterfront storehouse before portraits were shown here.",
+            "tr": "Lady Elizabeth Lane’deki Shed 11’in kapı üstlerine bak. Burada portreler sergilenmeden önce sıra sıra kapıları olan bir liman deposu vardı."
+          },
+          "question": {
+            "en": "An early harbour plan labels the two sheds V and W. When did their numbers appear?",
+            "tr": "Eski liman planlarında iki depo V ve W harfleriyle anılır. Depolara ne zaman numara verildi?"
+          },
+          "choices": [
+            {
+              "en": "In 1922, while the sheds still served the port",
+              "tr": "1922’de, depolar hâlâ limana hizmet ederken"
+            },
+            {
+              "en": "In 1990, when the portrait gallery trust was founded",
+              "tr": "1990’da, portre galerisini yöneten vakıf kurulurken"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "The sheds became 11 and 13 in 1922. Cargo storage at Shed 11 continued until 1975. The portrait gallery secured a long-term lease in 2010.",
+            "tr": "Depolara 1922’de 11 ve 13 numaraları verildi. Shed 11, 1975’e kadar yük deposu olarak kullanıldı. Portre galerisi 2010’da uzun süreli kira hakkını aldı."
+          },
+          "source": "https://www.nzportraitgallery.org.nz/history",
+          "publisher": "New Zealand Portrait Gallery"
+        }
+      }
+    ]
   }
 ];
