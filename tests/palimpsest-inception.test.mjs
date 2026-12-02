@@ -680,3 +680,143 @@ test("tiny decimal coordinates can be submitted again after pasting a pin", asyn
   assert.equal(calls.length, 1);
   assert.equal(calls[0].searchParams.get("ggscoord"), "1e-7|-1e-7");
 });
+
+const wellingtonHistory = [
+  {
+    id: "Q18216845",
+    name: "Enjoy Contemporary Art Space",
+    year: "2000",
+    latitude: -41.29355,
+    longitude: 174.77605,
+    history: "https://enjoy.org.nz/lay-in-measures",
+    visit: "https://enjoy.org.nz/about/",
+    closedOrMoved: "2019",
+  },
+  {
+    id: "Q7015550",
+    name: "New Zealand Olympic Museum",
+    year: "1998",
+    latitude: -41.28518,
+    longitude: 174.77839,
+    history:
+      "https://d3kfd396aa7ex4.cloudfront.net/f/273104/x/a2413589e1/annual-report-2014.pdf#page=7",
+    closedOrMoved: "2013",
+  },
+];
+
+test("live Wellington discovery skips the two documented former pins only", () => {
+  for (const { id, latitude, longitude } of wellingtonHistory) {
+    const candidate = (qid, lat) =>
+      context.culturalStop(
+        {
+          ...museum,
+          id: qid,
+          claims: {
+            ...museum.claims,
+            P571: [claim(date("2000-00-00", 9))],
+            P625: [
+              claim({
+                latitude: lat,
+                longitude,
+                globe: "http://www.wikidata.org/entity/Q2",
+              }),
+            ],
+          },
+        },
+        [latitude, longitude],
+        today,
+      );
+    assert.equal(candidate(id, latitude), undefined);
+    assert.equal(candidate(id, latitude + 0.0001)?.id, id);
+    assert.equal(candidate("Q1", latitude)?.id, "Q1");
+  }
+});
+
+test("archived Wellington stops retain progress and sources without offering old wayfinding", async () => {
+  for (const language of ["tr", "en"]) {
+    const { scope, select } = discoverySearchHarness(undefined, language);
+    scope.Blob = Blob;
+    scope.location.href = "https://example.org/palimpsest/walks/";
+    const regular = {
+      id: "Q1",
+      year: "1900",
+      name: "Museum",
+      latitude: -41.29,
+      longitude: 174.77,
+      metres: 1,
+    };
+    for (const {
+      history,
+      visit,
+      closedOrMoved,
+      ...stop
+    } of wellingtonHistory) {
+      const stored = {
+        stops: [
+          regular,
+          {
+            ...stop,
+            metres: 200,
+            visitorWebsite: "https://example.org/old-address",
+          },
+        ],
+        index: 1,
+        revealed: true,
+      };
+      scope.record = JSON.parse(JSON.stringify(stored));
+      vm.runInContext(
+        "walk = record; savedWalks.set(walkId(record), record); renderWalk();",
+        scope,
+      );
+      assert.deepEqual(scope.record, stored);
+      const panel = select("#discovery-cards");
+      const links = panel.children
+        .filter((n) => n.tag === "a")
+        .map((n) => n.href);
+      assert.ok(links.includes(history));
+      assert.ok(
+        links.includes("https://www.wikidata.org/wiki/" + stop.id + "#P571"),
+      );
+      assert.ok(
+        !links.some(
+          (link) => link.includes("maps.apple") || link.includes("old-address"),
+        ),
+      );
+      if (visit) assert.ok(links.includes(visit));
+      assert.ok(
+        panel.children.some((n) => n.textContent.includes(closedOrMoved)),
+      );
+      const exported = await fetch(select("#export-walk").href).then(
+        (response) => response.json(),
+      );
+      assert.equal(exported[0].stops[1].siteHistory, history);
+      assert.equal(exported[0].stops[1].visitorWebsite, visit);
+      assert.equal(exported[0].stops[1].latitude, undefined);
+      assert.equal(exported[0].stops[1].longitude, undefined);
+      assert.equal(exported[0].stops[1].answer, stop.year);
+      assert.equal(exported[0].stops[0].latitude, regular.latitude);
+      const next = select("#next-stop");
+      next.replaceChildren();
+      scope.renderWaypoint(regular, stop, next);
+      assert.equal(next.children.length, 2);
+      assert.ok(
+        next.children.some((n) =>
+          n.href?.startsWith("https://maps.apple.com/"),
+        ),
+      );
+      const saved = select("#saved-place");
+      saved.replaceChildren();
+      scope.findingFacts(saved, stored.stops[1]);
+      scope.renderWaypoint(stored.stops[1], undefined, saved);
+      assert.ok(saved.children.some((n) => n.href === history));
+      assert.ok(
+        !saved.children.some(
+          (n) =>
+            n.href?.includes("maps.apple") || n.href?.includes("old-address"),
+        ),
+      );
+      if (visit) assert.ok(saved.children.some((n) => n.href === visit));
+      URL.revokeObjectURL(select("#export-walk").href);
+    }
+  }
+});

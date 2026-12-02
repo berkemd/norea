@@ -252,18 +252,74 @@ function hasPin(stop) {
   );
 }
 
-const ccpHistorySource = "https://ccp.org.au/about/purpose/";
-function isFormerCCPSite(stop) {
-  return (
+const fitzroyGallery = {
+  note: copy(
+    "CCP’nin Fitzroy’daki eski galerisi buradaydı. Kurum, Ekim 2024’te 404 George Street adresinden ayrıldı.",
+    "This is the former site of CCP’s Fitzroy gallery. The institution left 404 George Street in October 2024.",
+  ),
+  label: copy(
+    "CCP · galerinin adres geçmişi",
+    "CCP · gallery location history",
+  ),
+  source: "https://ccp.org.au/about/purpose/",
+};
+const formerWellingtonSites = {
+  Q18216845: {
+    latitude: -41.29355,
+    longitude: 174.77605,
+    note: copy(
+      "Enjoy galerisi 2019’da 147 Cuba Street’ten 211 Left Bank’e taşındı. Bu kayıttaki koordinatlar eski adresine ait.",
+      "Enjoy moved from 147 Cuba Street to 211 Left Bank in 2019. This record’s coordinates identify its former gallery.",
+    ),
+    label: copy("Enjoy · galerinin taşınması", "Enjoy · gallery relocation"),
+    source: "https://enjoy.org.nz/lay-in-measures",
+    visit: "https://enjoy.org.nz/about/",
+  },
+  Q7015550: {
+    latitude: -41.28518,
+    longitude: 174.77839,
+    note: copy(
+      "Yeni Zelanda Olimpiyat Müzesi 2013’te kapandı. Bu kayıt müzenin eski konumunu gösteriyor.",
+      "The New Zealand Olympic Museum closed its physical museum in 2013. This record marks its former location.",
+    ),
+    label: copy(
+      "Yeni Zelanda Olimpiyat Komitesi · 2014 yıllık raporu",
+      "New Zealand Olympic Committee · 2014 annual report",
+    ),
+    source:
+      "https://d3kfd396aa7ex4.cloudfront.net/f/273104/x/a2413589e1/annual-report-2014.pdf#page=7",
+  },
+};
+
+function formerWellingtonSite(id, point) {
+  const site = formerWellingtonSites[id];
+  if (
+    site &&
+    point?.latitude === site.latitude &&
+    point?.longitude === site.longitude
+  )
+    return site;
+}
+
+function visitorSiteForStop(stop) {
+  const former = formerWellingtonSite(stop.id, stop);
+  return visitorURL(former ? former.visit : stop.visitorWebsite);
+}
+
+function formerVisitSite(stop) {
+  const wellington = formerWellingtonSite(stop?.id, stop);
+  if (wellington) return wellington;
+  if (
     stop?.id === "Q5062389" &&
     hasPin(stop) &&
     distance([-37.7972, 144.982], stop) <= 100
-  );
+  )
+    return fitzroyGallery;
 }
 
 function renderWaypoint(current, previous, target = panel) {
-  if (!hasPin(current) || isFormerCCPSite(current)) return;
-  if (hasPin(previous) && !isFormerCCPSite(previous)) {
+  if (!hasPin(current) || formerVisitSite(current)) return;
+  if (hasPin(previous) && !formerVisitSite(previous)) {
     const metres = Math.round(
       distance([previous.latitude, previous.longitude], current),
     );
@@ -555,6 +611,7 @@ function culturalStop(entity, center, today = new Date()) {
   if (
     !site ||
     !point ||
+    formerWellingtonSite(entity.id, point) ||
     // The former Miller Gallery site closed in spring 2024 (Carnegie Mellon School of Art).
     (entity.id === "Q6859132" && distance([40.4439, -79.9432], point) <= 120) ||
     points.some(
@@ -1109,11 +1166,11 @@ function prepareDownload(item) {
   // Add optional wayfinding details after deriving the established library identity.
   route.stops = stops.map((stop, index) => {
     const place = item.stops[index];
-    const visitorWebsite = visitorURL(place.visitorWebsite)?.href;
-    const formerSite = isFormerCCPSite(place);
+    const formerSite = formerVisitSite(place);
+    const visitorWebsite = visitorSiteForStop(place)?.href;
     return {
       ...stop,
-      ...(formerSite && { siteHistory: ccpHistorySource }),
+      ...(formerSite && { siteHistory: formerSite.source }),
       ...(!formerSite &&
         hasPin(place) && {
           latitude: place.latitude,
@@ -1211,7 +1268,7 @@ function renderWalk() {
     "https://www.wikidata.org/wiki/" + current.id + "#P571",
   );
   let stage = element("h3", card?.name[language] ?? sourceName(current));
-  const formerSite = isFormerCCPSite(current);
+  const formerSite = formerVisitSite(current);
   let spokenText;
   panel.replaceChildren(
     element(
@@ -1221,24 +1278,14 @@ function renderWalk() {
     stage,
     element(
       "p",
-      formerSite
-        ? copy(
-            "CCP’nin Fitzroy’daki eski galerisi buradaydı. Kurum, Ekim 2024’te 404 George Street adresinden ayrıldı.",
-            "This is the former site of CCP’s Fitzroy gallery. The institution left 404 George Street in October 2024.",
-          )
-        : copy(
-            `Hedeften kuş uçuşu ${current.metres} m. Yaya erişimini yerinde kontrol et.`,
-            `${current.metres} m from the destination in a straight line. Check pedestrian access on site.`,
-          ),
+      formerSite?.note ??
+        copy(
+          `Hedeften kuş uçuşu ${current.metres} m. Yaya erişimini yerinde kontrol et.`,
+          `${current.metres} m from the destination in a straight line. Check pedestrian access on site.`,
+        ),
     ),
   );
-  if (formerSite)
-    panel.append(
-      citation(
-        copy("CCP · galerinin adres geçmişi", "CCP · gallery location history"),
-        ccpHistorySource,
-      ),
-    );
+  if (formerSite) panel.append(citation(formerSite.label, formerSite.source));
   if (current.id === "Q170152")
     panel.append(
       element(
@@ -1257,7 +1304,7 @@ function renderWalk() {
       ),
     );
   renderWaypoint(current, walk.stops[walk.index - 1]);
-  const visitorSite = visitorURL(current.visitorWebsite);
+  const visitorSite = visitorSiteForStop(current);
   if (visitorSite)
     panel.append(
       citation(
@@ -1466,12 +1513,16 @@ function findingFacts(target, stop) {
         (correctedYear ? "" : "#P571"),
     ),
   );
+  const former = formerWellingtonSite(stop.id, stop);
+  if (former)
+    target.append(
+      element("p", former.note),
+      citation(former.label, former.source),
+    );
   const grohman = stop.id === "Q16579939";
-  const site = visitorURL(
-    grohman
-      ? "https://mkalodz.pl/lokalizacja/willa-grohmana/"
-      : stop.visitorWebsite,
-  );
+  const site = grohman
+    ? visitorURL("https://mkalodz.pl/lokalizacja/willa-grohmana/")
+    : visitorSiteForStop(stop);
   if (grohman)
     target.append(
       element(
