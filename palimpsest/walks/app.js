@@ -195,7 +195,11 @@ const navigation = document.querySelector("#places");
 const savedButton = document.querySelector("#saved");
 const empty = document.querySelector("#empty");
 const activePlaceKey = "palimpsest.active-place.v1";
-let selected = places.find((place) => "#" + place.id === location.hash)?.id;
+function linkedPlace() {
+  return places.find((place) => "#" + place.id === location.hash);
+}
+const initialPlace = linkedPlace();
+let selected = initialPlace?.id;
 if (!selected) {
   try {
     const previous = sessionStorage.getItem(activePlaceKey);
@@ -205,15 +209,23 @@ if (!selected) {
 selected ??= places[0].id;
 
 function rememberPlace() {
-  if (!selected) return;
-  try {
-    sessionStorage.setItem(activePlaceKey, selected);
-  } catch {}
-  if (
-    places.some((place) => "#" + place.id === location.hash) &&
-    location.hash !== "#" + selected
+  if (selected) {
+    try {
+      sessionStorage.setItem(activePlaceKey, selected);
+    } catch {}
+  }
+  const linked = linkedPlace();
+  if (linked && linked.id !== selected) {
+    const address = selected
+      ? "#" + selected
+      : location.pathname + location.search;
+    history.replaceState(history.state, "", address);
+  } else if (
+    !location.hash &&
+    selected &&
+    history.state?.palimpsestPlace !== selected
   ) {
-    history.replaceState(history.state, "", "#" + selected);
+    history.replaceState({ ...history.state, palimpsestPlace: selected }, "");
   }
 }
 let savedOnly = false;
@@ -256,14 +268,17 @@ function updateSavedPlaces() {
         );
 }
 
+function matchesPlace(place, query) {
+  return normalize(
+    [place.area, place.city, place.title, place.map].join(" "),
+  ).includes(query);
+}
+
 function render() {
   const query = normalize(search.value.trim());
   const visible = places.filter(
     (place) =>
-      (!savedOnly || savedPlaces.has(place.id)) &&
-      normalize(
-        [place.area, place.city, place.title, place.map].join(" "),
-      ).includes(query),
+      (!savedOnly || savedPlaces.has(place.id)) && matchesPlace(place, query),
   );
 
   if (!visible.some((place) => place.id === selected)) {
@@ -298,8 +313,8 @@ function render() {
 
   // All interpolated content comes from the bundled, fixed catalogue.
   story.innerHTML = `
-    <div class="tag">${place.area} · ${place.city}</div>
-    <h2>${place.title}</h2>
+    <div class="tag" id="story-place">${place.area} · ${place.city}</div>
+    <h2 id="${place.id}" tabindex="-1" aria-describedby="story-place">${place.title}</h2>
     <div class="timeline">
       <section><strong>${storyText("Önce", "Before")}</strong><p>${place.before}</p></section>
       <section><strong>${storyText("Dönüşüm", "What changed")}</strong><p>${place.change}</p></section>
@@ -310,6 +325,7 @@ function render() {
       <a id="story-walk" data-walk="${place.id}" hidden></a>
       <button id="save-place" aria-pressed="${savedPlaces.has(place.id)}">${savedPlaces.has(place.id) ? storyText("Kaydedildi", "Saved") : storyText("Yeri kaydet", "Save place")}</button>
       <a href="${mapURL}" target="_blank" rel="noopener noreferrer">${storyText("Haritada aç", "Open in Maps")}</a>
+      <button id="share-story-link">${storyText("Mahalle bağlantısını paylaş", "Share neighborhood link")}</button>
       <button id="share">${storyText("Hikâyeyi kopyala", "Copy story")}</button>
       <span id="result" role="status"></span>
     </div>`;
@@ -335,34 +351,72 @@ function render() {
     }
   });
 
+  const result = story.querySelector("#result");
+  const shareLink = story.querySelector("#share-story-link");
+  const shareURL = new URL(location.href);
+  shareURL.search = "";
+  shareURL.username = "";
+  shareURL.password = "";
+  shareURL.hash = place.id;
+  const canLink = ["http:", "https:"].includes(shareURL.protocol);
+  shareLink.hidden = !canLink;
+  shareLink.addEventListener("click", async () => {
+    result.replaceChildren();
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: place.title, url: shareURL.href });
+        return;
+      } catch (error) {
+        if (error?.name === "AbortError") return;
+      }
+    }
+    await copyStoryContent(
+      shareURL.href,
+      storyText("Mahalle bağlantısı kopyalandı.", "Neighborhood link copied."),
+      storyText("Kopyalanacak mahalle bağlantısı", "Neighborhood link to copy"),
+    );
+  });
   story.querySelector("#share").addEventListener("click", async () => {
-    const result = story.querySelector("#result");
     const content = [
       place.title,
       place.before,
       place.change,
       place.now,
       ...place.links.map(([label, url]) => label + " " + url),
-    ].join("\n");
-    try {
-      await navigator.clipboard.writeText(content);
-      result.textContent = storyText(
+    ];
+    if (canLink) {
+      content.push(
+        storyText(
+          "Mahalle hikâyesi ve yürüyüşü: ",
+          "Neighborhood story and walk: ",
+        ) + shareURL.href,
+      );
+    }
+    await copyStoryContent(
+      content.join("\n"),
+      storyText(
         "Hikâye kaynaklarıyla kopyalandı.",
         "Story and sources copied.",
-      );
+      ),
+      storyText("Kopyalanabilir hikâye", "Story and sources to copy"),
+    );
+  });
+
+  async function copyStoryContent(content, message, label) {
+    try {
+      await navigator.clipboard.writeText(content);
+      result.textContent = message;
     } catch {
+      if (!result.isConnected) return;
       const fallback = document.createElement("textarea");
       fallback.value = content;
       fallback.readOnly = true;
-      fallback.setAttribute(
-        "aria-label",
-        storyText("Kopyalanabilir hikâye", "Story and sources to copy"),
-      );
+      fallback.setAttribute("aria-label", label);
       result.replaceChildren(fallback);
       fallback.focus();
       fallback.select();
     }
-  });
+  }
 }
 
 search.addEventListener("input", render);
@@ -371,4 +425,24 @@ savedButton.addEventListener("click", () => {
   search.value = "";
   render();
 });
-render();
+function openStory(place) {
+  if (!place) return;
+  selected = place.id;
+  if (savedOnly && !savedPlaces.has(selected)) savedOnly = false;
+  if (!matchesPlace(place, normalize(search.value.trim()))) search.value = "";
+  rememberPlace();
+  render();
+  document.getElementById(selected).focus();
+}
+window.addEventListener("hashchange", () => {
+  const target =
+    linkedPlace() ??
+    (!location.hash &&
+      places.find((place) => place.id === history.state?.palimpsestPlace));
+  openStory(target);
+});
+if (initialPlace) openStory(initialPlace);
+else {
+  rememberPlace();
+  render();
+}
