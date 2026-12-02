@@ -64,3 +64,15 @@ header { flex-wrap: wrap; gap: .45rem; }
   min-height: 44px;
   margin: 0.3rem 0.5rem;
 }
+
+.field-notebook { margin-block-start:.75rem; border-inline-start:2px solid var(--route-color); padding-inline-start:.8rem; }
+.field-notebook summary { cursor:pointer; padding-block:.6rem; font-weight:600; }
+.field-notebook textarea { display:block; width:100%; max-width:38rem; font:inherit; color:inherit; padding:.65rem; border:1px solid #66766b; border-radius:.45rem; resize:vertical; background:#fff; }
+.field-notebook [role=listitem] { margin-block:.65rem; border-bottom:1px solid #dddccc; padding-bottom:.65rem; }
+.field-notebook [role=listitem] p { white-space:pre-wrap; overflow-wrap:anywhere; }
+.field-notebook time, .field-notebook form p { color:#425a48; font-size:.9rem; }
+.field-notebook [role=status]:not(:empty) { margin-top:.5rem; }
+
+#noted-stops h3 { font-size:1.2rem; }
+#noted-stops nav { margin-block:.4rem 1rem; }
+#noted-stops a { display:inline-flex; align-items:center; min-height:44px; padding-inline-end:.75rem; }

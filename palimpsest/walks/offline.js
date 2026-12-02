@@ -1,4 +1,4 @@
-const cacheName = "palimpsest-walks-v21";
+const cacheName = "palimpsest-walks-v22";
 const files = [
   "./",
   "./style.css",
@@ -12,54 +12,80 @@ const fileUrls = new Set(
   files.map((path) => new URL(path, self.registration.scope).href),
 );
 
-async function cacheWalkPack() {
-  const cache = await caches.open(cacheName);
+async function cacheWalkPack(cache, urls) {
   const options = { cache: "reload", redirect: "error" };
-  let page = await fetch("./", { ...options, redirect: "manual" });
-  if (
-    page.type === "opaqueredirect" ||
-    page.status === 403 ||
-    page.status === 404
-  ) {
-    page = await fetch("./index.html", options);
+  const shell = self.registration.scope;
+  let page;
+  if (urls.includes(shell)) {
+    page = await fetch(shell, { ...options, redirect: "manual" });
+    if (
+      page.type === "opaqueredirect" ||
+      page.status === 403 ||
+      page.status === 404
+    ) {
+      page = await fetch("./index.html", options);
+    }
+    if (!page.ok) throw new Error("Offline page unavailable");
   }
-  if (!page.ok) throw new Error("Offline page unavailable");
-  await cache.addAll(files.slice(1).map((path) => new Request(path, options)));
-  await cache.put("./", page);
+  const assets = urls.filter((url) => url !== shell);
+  await cache.addAll(assets.map((url) => new Request(url, options)));
+  if (page) await cache.put(shell, page);
+}
+
+async function missingFiles(cache) {
+  const stored = new Set((await cache.keys()).map((request) => request.url));
+  return [...fileUrls].filter((url) => !stored.has(url));
+}
+
+async function ensureWalkPack() {
+  const cache = await caches.open(cacheName);
+  const missing = await missingFiles(cache);
+  if (!missing.length) return true;
+  await cacheWalkPack(cache, missing);
+  return (await missingFiles(cache)).length === 0;
 }
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(cacheWalkPack().then(() => self.skipWaiting()));
-});
-self.addEventListener("activate", (event) => {
-  event.waitUntil(
-    caches
-      .keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter(
-              (key) => key.startsWith("palimpsest-walks-") && key !== cacheName,
-            )
-            .map((key) => caches.delete(key)),
-        ),
-      )
-      .then(() => self.clients.claim()),
-  );
-});
-self.addEventListener("message", (event) => {
-  const port = event.ports[0];
-  if (event.data !== "check-walk-pack" || !port) return;
   event.waitUntil(
     caches
       .open(cacheName)
-      .then(async (cache) => {
-        const stored = new Set(
-          (await cache.keys()).map((request) => request.url),
-        );
-        port.postMessage([...fileUrls].every((url) => stored.has(url)));
-      })
-      .catch(() => port.postMessage(false)),
+      .then((cache) => cacheWalkPack(cache, [...fileUrls]))
+      .then(() => self.skipWaiting()),
+  );
+});
+function packVersion(name) {
+  return Number(/^palimpsest-walks-v(\d+)$/.exec(name)?.[1]);
+}
+async function retireOldPacks() {
+  for (const key of await caches.keys()) {
+    if (!(packVersion(key) < packVersion(cacheName))) continue;
+    const old = await caches.open(key);
+    const requests = await old.keys();
+    // Legacy version names are shared by all registrations on this origin.
+    if (
+      requests.length &&
+      requests.every(
+        (request) => new URL(".", request.url).href === self.registration.scope,
+      )
+    )
+      await caches.delete(key);
+  }
+}
+self.addEventListener("activate", (event) => {
+  event.waitUntil(retireOldPacks().then(() => self.clients.claim()));
+});
+let pendingCheck;
+self.addEventListener("message", (event) => {
+  const port = event.ports[0];
+  if (event.data !== "check-walk-pack" || !port) return;
+  pendingCheck ??= ensureWalkPack().finally(() => {
+    pendingCheck = undefined;
+  });
+  event.waitUntil(
+    pendingCheck.then(
+      (complete) => port.postMessage(complete),
+      () => port.postMessage(false),
+    ),
   );
 });
 self.addEventListener("fetch", (event) => {

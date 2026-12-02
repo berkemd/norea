@@ -183,6 +183,150 @@ async function verifyOfflineWalkPack() {
   }
 }
 
+// One key per observation lets two tabs add notes without replacing each other's work.
+const observationPrefix = "palimpsest.observation.v1.";
+const observationDrafts = new Map();
+const visitDate = new Intl.DateTimeFormat(document.documentElement.lang, {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
+
+function readObservations(stop) {
+  const rows = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key?.startsWith(observationPrefix)) continue;
+    const separator = key.indexOf(".", observationPrefix.length);
+    if (separator === -1) continue;
+    const stopID = key.slice(observationPrefix.length, separator);
+    if (stop && stop !== stopID) continue;
+    const date = new Date(key.slice(separator + 1, separator + 25));
+    const text = localStorage.getItem(key);
+    if (text && Number.isFinite(date.getTime()))
+      rows.push({ key, stopID, date, text });
+  }
+  return rows.sort((a, b) => b.date - a.date || a.key.localeCompare(b.key));
+}
+
+function mountObservations(item, onChange) {
+  const stop = item.querySelector("h4").id;
+  const prefix = observationPrefix + stop + ".";
+  const details = document.createElement("details");
+  details.dataset.observations = "";
+  details.className = "field-notebook";
+  details.innerHTML = `
+    <summary>${walkText("Bu duraktaki gözlemlerim", "My observations at this stop")}</summary>
+    <div data-observation-list role="list"></div>
+    <form>
+      <label for="${stop}-observation">${walkText("Bugün burada ne fark ettin?", "What did you notice here today?")}</label>
+      <textarea id="${stop}-observation" maxlength="1200" rows="3" aria-describedby="${stop}-privacy" required></textarea>
+      <p id="${stop}-privacy">${walkText("Notların bu tarayıcıda kalır. Durağı paylaştığında yalnızca ipucu ve kaynak gönderilir.", "Your notes stay in this browser. Sharing the stop sends the clue and source.")}</p>
+      <button type="submit">${walkText("Gözlemimi kaydet", "Save my observation")}</button>
+    </form>
+    <div role="status"></div>`;
+  item.append(details);
+  const list = details.querySelector("[data-observation-list]");
+  const field = details.querySelector("textarea");
+  const status = details.querySelector('[role="status"]');
+  field.value = observationDrafts.get(stop) ?? "";
+  field.addEventListener("input", () => {
+    field.setCustomValidity("");
+    if (field.value) observationDrafts.set(stop, field.value);
+    else observationDrafts.delete(stop);
+  });
+
+  function refresh() {
+    let rows;
+    try {
+      rows = readObservations(stop);
+    } catch {
+      status.textContent = walkText(
+        "Tarayıcı kayıtlı notları açamadı.",
+        "This browser could not read saved observations.",
+      );
+      return;
+    }
+    list.replaceChildren();
+    for (const { key, date, text } of rows) {
+      const row = document.createElement("div");
+      row.setAttribute("role", "listitem");
+      const time = document.createElement("time");
+      time.dateTime = date.toISOString();
+      time.textContent = visitDate.format(date);
+      const body = document.createElement("p");
+      body.textContent = text;
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.dataset.removeObservation = "";
+      remove.textContent = walkText("Sil", "Delete");
+      remove.setAttribute(
+        "aria-label",
+        walkText("Gözlemi sil", "Delete observation") +
+          " · " +
+          time.textContent +
+          " · " +
+          text.slice(0, 40),
+      );
+      remove.onclick = () => {
+        try {
+          localStorage.removeItem(key);
+        } catch {
+          status.textContent = walkText(
+            "Gözlem silinemedi.",
+            "The observation could not be deleted.",
+          );
+          return;
+        }
+        refresh();
+        onChange();
+        field.focus();
+        status.textContent = walkText(
+          "Gözlem silindi.",
+          "Observation deleted.",
+        );
+      };
+      row.append(time, body, remove);
+      list.append(row);
+    }
+  }
+  details.addEventListener("toggle", () => {
+    if (details.open) refresh();
+  });
+  details.addEventListener("observations-changed", refresh);
+  details.querySelector("form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const note = field.value.trim();
+    if (!note) {
+      field.setCustomValidity(
+        walkText("Önce gözlemini yaz.", "Write your observation first."),
+      );
+      field.reportValidity();
+      return;
+    }
+    try {
+      const suffix = crypto.getRandomValues(new Uint32Array(2)).join("-");
+      localStorage.setItem(
+        prefix + new Date().toISOString() + "." + suffix,
+        note,
+      );
+    } catch {
+      status.textContent = walkText(
+        "Not kaydedilemedi. Yazdıklarını buradan kopyalayabilirsin.",
+        "Couldn’t save your observation. You can still copy your text here.",
+      );
+      return;
+    }
+    field.value = "";
+    observationDrafts.delete(stop);
+    refresh();
+    onChange();
+    status.textContent = walkText(
+      "Gözlem bu cihazda kaydedildi.",
+      "Observation saved on this device.",
+    );
+  });
+}
+
 function mountWalks() {
   const tabs = document.querySelector("#route-tabs");
   const panel = document.querySelector("#route");
@@ -224,6 +368,9 @@ function mountWalks() {
       <p>${walkText("Üç yürüyüşü de ücretsiz kaydedebilirsin. Her birinde üç durak var.", "Save all three walks for free. Each has three stops.")}</p>
       <button id="download">${walkText("Çevrimdışı paketi hazırla", "Save walks for offline use")}</button>
       <p id="offline-status" role="status">${walkText("Durak metinleri paketlenir. Dış kaynak sayfaları bağlantı gerektirir.", "Stop descriptions are saved on this device. External sources need an internet connection.")}</p>`;
+    panel
+      .querySelectorAll(".stops > li")
+      .forEach((item) => mountObservations(item, renderNotebookIndex));
     const boxes = [...panel.querySelectorAll("[data-stop]")];
     if (globalThis.PalimpsestListening) {
       panel.querySelectorAll(".stops li").forEach((item, index) => {
@@ -340,7 +487,7 @@ function mountWalks() {
     const button = document.createElement("button");
     button.textContent = walk.name;
     button.addEventListener("click", () => {
-      if (linkedStop())
+      if (findStop(location.hash))
         history.replaceState(
           history.state,
           "",
@@ -354,18 +501,58 @@ function mountWalks() {
     });
     tabs.append(button);
   }
-  function linkedStop() {
+  // Make earlier observations discoverable even when a new visit starts on a different walk.
+  function renderNotebookIndex() {
+    const section = document.getElementById("noted-stops");
+    if (!section) return;
+    const nav = section.querySelector("nav");
+    nav.replaceChildren();
+    section.hidden = true;
+    let notes;
+    try {
+      notes = readObservations();
+    } catch {
+      return;
+    }
+    const counts = new Map();
+    for (const note of notes)
+      counts.set(note.stopID, (counts.get(note.stopID) ?? 0) + 1);
+    for (const [id, count] of counts) {
+      const target = findStop("#" + id);
+      if (!target) continue;
+      const link = document.createElement("a");
+      link.href = "#" + id;
+      link.textContent =
+        target.walk.name + " · " + target.label + " (" + count + ")";
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        event.preventDefault();
+        history.replaceState(history.state, "", link.hash);
+        openLinkedStop();
+        const details = document
+          .getElementById(id)
+          .closest("li")
+          .querySelector("details");
+        details.open = true;
+        details.querySelector("summary").focus();
+      });
+      nav.append(link);
+    }
+    section.hidden = !nav.childElementCount;
+  }
+  function findStop(hash) {
     for (const walk of walks) {
       for (const stop of walk.stops) {
         const id = "walk-" + walk.id + "-" + stop[3];
-        if (location.hash === "#" + id) return { walk, id };
+        if (hash === "#" + id) return { walk, id, label: stop[0] };
       }
     }
     return null;
   }
 
   function openLinkedStop() {
-    const target = linkedStop();
+    const target = findStop(location.hash);
     if (!target) return false;
     current = target.walk;
     show();
@@ -373,7 +560,17 @@ function mountWalks() {
     return true;
   }
 
+  window.addEventListener("storage", (event) => {
+    if (event.key !== null && !event.key.startsWith(observationPrefix)) return;
+    renderNotebookIndex();
+    for (const view of panel.querySelectorAll(
+      "details[data-observations][open]",
+    )) {
+      view.dispatchEvent(new Event("observations-changed"));
+    }
+  });
   window.addEventListener("hashchange", openLinkedStop);
   if (!openLinkedStop()) show();
+  renderNotebookIndex();
 }
 mountWalks();
