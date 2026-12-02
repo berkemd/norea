@@ -444,21 +444,62 @@ function mountParkClue(item, clue) {
 function mountWalks() {
   const tabs = document.querySelector("#route-tabs");
   const panel = document.querySelector("#route");
+  const story = document.querySelector("#story");
+  const unsavedProgress = new Map();
+  let refreshProgress;
   const activeWalkKey = "palimpsest.active-walk.v1";
   let current = walks[0];
   try {
     const previous = sessionStorage.getItem(activeWalkKey);
     current = walks.find((walk) => walk.id === previous) ?? walks[0];
   } catch {}
+  function completedStops(walk) {
+    if (unsavedProgress.has(walk.id)) return unsavedProgress.get(walk.id);
+    try {
+      const stored = JSON.parse(
+        localStorage.getItem("palimpsest-walk-" + walk.id),
+      );
+      if (Array.isArray(stored))
+        return walk.stops.flatMap((_, i) => (stored.includes(i) ? [i] : []));
+    } catch {}
+    return [];
+  }
+  function updateStoryLink() {
+    const link = story.querySelector("#story-walk");
+    const walk = walks.find((item) => item.id === link?.dataset.walk);
+    if (!walk) return;
+    const done = completedStops(walk);
+    const next = walk.stops.find((_, i) => !done.includes(i));
+    const [name, , , slug] = next ?? walk.stops[0];
+    const action = !next
+      ? walkText("Yürüyüşü yeniden gez", "Revisit walk")
+      : done.length
+        ? walkText("Yürüyüşe devam et", "Continue walk")
+        : walkText("Yürüyüşe başla", "Start walk");
+    link.href = "#walk-" + walk.id + "-" + slug;
+    link.textContent = action + " · " + name;
+    link.hidden = false;
+  }
+  story.addEventListener("story-rendered", updateStoryLink);
+  story.addEventListener("click", (event) => {
+    const link = event.target.closest("#story-walk");
+    if (
+      link &&
+      link.hash === location.hash &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      openLinkedStop();
+    }
+  });
   function show() {
     globalThis.PalimpsestListening?.stop();
     const { id, name, city, title, color, stops, walk } = current;
     const key = "palimpsest-walk-" + id;
-    let checked = [];
-    try {
-      const stored = JSON.parse(localStorage.getItem(key) ?? "[]");
-      if (Array.isArray(stored)) checked = stored;
-    } catch {}
+    const checked = completedStops(current);
     tabs
       .querySelectorAll("button")
       .forEach((button, i) =>
@@ -564,28 +605,37 @@ function mountWalks() {
         }
       });
     });
-    const update = () => {
-      const done = boxes.flatMap((box, i) => (box.checked ? [i] : []));
+    const displayProgress = (done) => {
+      boxes.forEach((box, i) => {
+        box.checked = done.includes(i);
+      });
       panel.querySelector("progress").value = done.length;
       panel.querySelector("#progress").textContent =
         done.length + walkText(" / 3 durak", " / 3 stops");
-      return done;
     };
-    boxes.forEach((box) =>
+    boxes.forEach((box, index) =>
       box.addEventListener("change", () => {
         globalThis.PalimpsestListening?.stop();
-        const done = update();
+        const previous = completedStops(current);
+        const done = stops.flatMap((_, i) =>
+          (i === index ? box.checked : previous.includes(i)) ? [i] : [],
+        );
+        displayProgress(done);
         try {
           localStorage.setItem(key, JSON.stringify(done));
+          unsavedProgress.delete(id);
         } catch {
+          unsavedProgress.set(id, done);
           panel.querySelector("#progress").textContent += walkText(
             " · Bu oturumda saklanıyor.",
             " · Saved for this session only.",
           );
         }
+        updateStoryLink();
       }),
     );
-    update();
+    displayProgress(checked);
+    refreshProgress = () => displayProgress(completedStops(current));
     panel.querySelector("#download").addEventListener("click", async () => {
       const status = panel.querySelector("#offline-status");
       if (!("serviceWorker" in navigator)) {
@@ -687,6 +737,10 @@ function mountWalks() {
   }
 
   window.addEventListener("storage", (event) => {
+    if (event.key === null || event.key === "palimpsest-walk-" + current.id)
+      refreshProgress();
+    if (event.key === null || event.key.startsWith("palimpsest-walk-"))
+      updateStoryLink();
     if (event.key !== null && !event.key.startsWith(observationPrefix)) return;
     renderNotebookIndex();
     for (const view of panel.querySelectorAll(
@@ -697,6 +751,7 @@ function mountWalks() {
   });
   window.addEventListener("hashchange", openLinkedStop);
   if (!openLinkedStop()) show();
+  updateStoryLink();
   renderNotebookIndex();
 }
 mountWalks();

@@ -255,11 +255,13 @@ function render() {
     </div>
     <p>${place.links.map(([label, url]) => `<a href="${url}" target="_blank" rel="noopener noreferrer">${label}</a>`).join("<br>")}</p>
     <div class="actions">
+      <a id="story-walk" data-walk="${place.id}" hidden></a>
       <button id="save-place" aria-pressed="${savedPlaces.has(place.id)}">${savedPlaces.has(place.id) ? storyText("Kaydedildi", "Saved") : storyText("Yeri kaydet", "Save place")}</button>
       <a href="${mapURL}" target="_blank" rel="noopener noreferrer">${storyText("Haritada aç", "Open in Maps")}</a>
       <button id="share">${storyText("Hikâyeyi kopyala", "Copy story")}</button>
       <span id="result" role="status"></span>
     </div>`;
+  story.dispatchEvent(new Event("story-rendered"));
 
   story.querySelector("#save-place").addEventListener("click", () => {
     if (savedPlaces.has(place.id)) savedPlaces.delete(place.id);
