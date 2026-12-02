@@ -181,7 +181,12 @@ document.querySelector("#remove-walk").addEventListener("click", () => {
 });
 
 class SourceRateLimit extends Error {}
-class SparseWalk extends Error {}
+class SparseWalk extends Error {
+  constructor(message, center) {
+    super(message);
+    this.center = center;
+  }
+}
 
 async function request(endpoint, query, signal) {
   const url = new URL(endpoint);
@@ -715,6 +720,7 @@ async function nearbyWalk(center, signal) {
       "Bu hedefin 900 metre çevresinde iki kaynaklı kültür durağı bulunamadı.",
       "Fewer than two documented cultural stops were found within 900 metres of this destination.",
     ),
+    center,
   );
 }
 function nearbyCatalogWalk(input) {
@@ -1231,14 +1237,29 @@ const destinationChoices = document.querySelector("#destination-choices");
 let activeSearch;
 let retryChoice;
 let pendingOfflineWalk;
+const catalogButton = document.querySelector("#open-nearby-catalog");
+let catalogAlternative;
+catalogButton.addEventListener("click", () => {
+  if (!catalogAlternative) return;
+  const selected = catalogAlternative;
+  resetSearch();
+  void openDiscoveryWalk(selected, true);
+});
 
 function resetSearch() {
   pendingOfflineWalk = undefined;
-  if (activeSearch || retryChoice || !destinationChoices.hidden)
+  if (
+    activeSearch ||
+    retryChoice ||
+    catalogAlternative ||
+    !destinationChoices.hidden
+  )
     status.textContent = "";
   activeSearch?.abort();
   activeSearch = undefined;
   retryChoice = undefined;
+  catalogAlternative = undefined;
+  catalogButton.hidden = true;
   liveButton.disabled = false;
   destinationChoices.hidden = true;
   destinationChoices.querySelector(".actions").replaceChildren();
@@ -1348,6 +1369,24 @@ async function confirmOfflineDiscovery() {
   }
 }
 
+async function openDiscoveryWalk(result, local) {
+  clearInvitationHash();
+  selectDiscoveryWalk(result, local);
+  status.textContent = copy(
+    (local ? "Çevrimdışı katalogda " : "Canlı kaynaklardan ") +
+      walk.stops.length +
+      " durak bulundu.",
+    `Found ${walk.stops.length} stops ${local ? "in the offline catalog" : "from live sources"}.`,
+  );
+  persist();
+  const stage = renderWalk();
+  offlineCoverage.open = false;
+  stage.tabIndex = -1;
+  stage.focus({ preventScroll: true });
+  panel.scrollIntoView({ block: "start" });
+  await confirmOfflineDiscovery();
+}
+
 async function searchWalk(live, candidate, candidates) {
   globalThis.PalimpsestListening?.stop();
   resetSearch();
@@ -1382,23 +1421,14 @@ async function searchWalk(live, candidate, candidates) {
       showChoices(result.candidates);
       return;
     }
-    clearInvitationHash();
-    selectDiscoveryWalk(result, Boolean(local));
-    status.textContent = copy(
-      (local ? "Çevrimdışı katalogda " : "Canlı kaynaklardan ") +
-        walk.stops.length +
-        " durak bulundu.",
-      `Found ${walk.stops.length} stops ${local ? "in the offline catalog" : "from live sources"}.`,
-    );
-    persist();
-    const stage = renderWalk();
-    offlineCoverage.open = false;
-    stage.tabIndex = -1;
-    stage.focus({ preventScroll: true });
-    panel.scrollIntoView({ block: "start" });
-    await confirmOfflineDiscovery();
+    await openDiscoveryWalk(result, Boolean(local));
   } catch (error) {
     if (activeSearch !== controller) return;
+    if (error instanceof SparseWalk) {
+      const [latitude, longitude] = error.center;
+      catalogAlternative = catalogWalkAt({ latitude, longitude });
+      catalogButton.hidden = !catalogAlternative;
+    }
     if (
       candidate &&
       (error instanceof SparseWalk || error instanceof SourceRateLimit)

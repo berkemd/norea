@@ -248,6 +248,93 @@ globalThis.PalimpsestPlaces = [
     ]
   },
   {
+    "city": "Frankfurt",
+    "area": "Museumsufer",
+    "latitude": 50.1032,
+    "longitude": 8.6752,
+    "places": [
+      {
+        "id": "Q163804",
+        "name": "Städel Museum",
+        "year": "1815",
+        "latitude": 50.10322,
+        "longitude": 8.67388,
+        "source": "https://www.staedelmuseum.de/en/the-staedel",
+        "card": {
+          "name": {
+            "en": "Städel Museum",
+            "tr": "Städel Museum"
+          },
+          "observation": {
+            "en": "Imagine this museum as a collection in a private house on the Rossmarkt. Which piece of paper could turn those rooms of art into a gift for the city?",
+            "tr": "Bu koleksiyonu Rossmarkt’taki özel bir evin odalarında hayal et. Hangi belge bu eserleri kent halkına armağan edebilir?"
+          },
+          "question": {
+            "en": "Which document does the museum trace its foundation to?",
+            "tr": "Müze kuruluşunu hangi belgeye dayandırıyor?"
+          },
+          "choices": [
+            {
+              "en": "Städel’s will, signed in 1815",
+              "tr": "Städel’in 1815’te imzaladığı vasiyetnameye"
+            },
+            {
+              "en": "The record of his death in 1816",
+              "tr": "1816 tarihli ölüm kaydına"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "In his 1815 will, Städel provided for a public art museum and an art school. He died in 1816. Follow the riverbank toward the Liebieghaus and look for another way a private gift could become public art.",
+            "tr": "Städel, 1815 tarihli vasiyetinde halka açık bir sanat müzesi ve sanat okulu kurulmasını istedi. 1816’da öldü. Kıyı boyunca Liebieghaus yönüne ilerle. Orada özel bir bağışın halka nasıl ulaştığını araştır."
+          },
+          "source": "https://www.staedelmuseum.de/en/the-staedel",
+          "publisher": "Städel Museum"
+        },
+        "supersededRecordYear": "1816"
+      },
+      {
+        "id": "Q1823966",
+        "name": "Liebieghaus",
+        "year": "1909",
+        "latitude": 50.1019,
+        "longitude": 8.67167,
+        "source": "https://liebieghaus.de/en/renaissance-bis-klassizismus/altar-assumption-virgin-madonna-della-cintola",
+        "card": {
+          "name": {
+            "en": "Liebieghaus",
+            "tr": "Liebieghaus"
+          },
+          "observation": {
+            "en": "Picture a Frankfurt resident choosing a gift for the opening of the city’s sculpture collection. Alongside an ancient Athena, the first visitors encountered a Renaissance work by Andrea della Robbia.",
+            "tr": "Frankfurtlu birinin kentin heykel koleksiyonunun açılışı için bir armağan seçtiğini düşün. İlk ziyaretçiler, antik bir Athena heykelinin yanı sıra Andrea della Robbia’nın bir Rönesans eseriyle karşılaştı."
+          },
+          "question": {
+            "en": "What kind of work did the donors give alongside Athena?",
+            "tr": "Bağışçılar Athena ile birlikte ne tür bir eser armağan etti?"
+          },
+          "choices": [
+            {
+              "en": "A portrait medallion",
+              "tr": "Bir portre madalyonu"
+            },
+            {
+              "en": "An altar showing the Virgin Mary",
+              "tr": "Meryem’i tasvir eden bir sunak"
+            }
+          ],
+          "answer": 1,
+          "finding": {
+            "en": "At the opening on 14 October 1909, citizens gave the collection the Frankfurt Athena and a Marian altar. A will at the Städel created an institution. Here, gifts put works directly into a new public collection.",
+            "tr": "14 Ekim 1909’daki açılışta kent sakinleri, Frankfurt Athena’sını ve Meryem’i tasvir eden sunağı koleksiyona bağışladı. Städel’de bir vasiyet kurumun temelini atmıştı. Burada bağışlar doğrudan yeni koleksiyona girdi."
+          },
+          "source": "https://liebieghaus.de/en/renaissance-bis-klassizismus/altar-assumption-virgin-madonna-della-cintola",
+          "publisher": "Liebieghaus"
+        }
+      }
+    ]
+  },
+  {
     "city": "Glasgow",
     "area": "Kelvingrove",
     "latitude": 55.8698,
@@ -329,6 +416,101 @@ globalThis.PalimpsestPlaces = [
           },
           "source": "https://www.gla.ac.uk/myglasgow/library/files/special/exhibns/timeline/index.html",
           "publisher": "University of Glasgow Library"
+        }
+      }
+    ]
+  },
+  {
+    "city": "Karlsruhe",
+    "area": "Hallenbau",
+    "latitude": 49.0014,
+    "longitude": 8.3832,
+    "places": [
+      {
+        "id": "Q191228",
+        "name": "ZKM · Hallenbau",
+        "latitude": 49.001388888889,
+        "longitude": 8.3836111111111,
+        "year": "1989",
+        "source": "https://zkm.de/en/founding-history",
+        "card": {
+          "name": {
+            "en": "ZKM · Hallenbau",
+            "tr": "ZKM · Hallenbau"
+          },
+          "observation": {
+            "en": "Find the long factory facade on Lorenzstraße. Picture the centre’s artists making sounds and images in studios scattered around the city. Could their work here have begun before this building opened to visitors?",
+            "tr": "Lorenzstraße’deki uzun fabrika cephesini bul. Merkezin sanatçılarını kentin farklı yerlerindeki stüdyolarda ses ve görüntü üretirken düşün. Merkez, bu bina ziyaretçilere açılmadan önce çalışıyor olabilir miydi?"
+          },
+          "question": {
+            "en": "An invitation bears the date 18 October 1997. Which event would it admit you to?",
+            "tr": "18 Ekim 1997 tarihli bir davetiye buldun. Hangi etkinliğe katılabilirdin?"
+          },
+          "choices": [
+            {
+              "en": "The founding of ZKM",
+              "tr": "ZKM’nin kuruluşuna"
+            },
+            {
+              "en": "The opening of the restored Hallenbau",
+              "tr": "Yenilenen Hallenbau’nun açılışına"
+            }
+          ],
+          "answer": 1,
+          "finding": {
+            "en": "ZKM was founded in 1989. Its studios worked at other addresses before the Hallenbau opened in 1997. Follow the facade toward the Kunstmuseum and look for a second institution with its own beginning.",
+            "tr": "ZKM 1989’da kuruldu. Hallenbau 1997’de açılana kadar stüdyoları başka adreslerde çalışıyordu. Cepheyi Kunstmuseum yönünde takip et. Aynı çatının altında farklı bir kuruluş öyküsü bulacaksın."
+          },
+          "source": "https://zkm.de/en/founding-history",
+          "publisher": "ZKM",
+          "comparisonSource": {
+            "name": "ZKM · Hallenbau",
+            "url": "https://zkm.de/en/from-the-munitions-factory-to-a-culture-factory"
+          }
+        },
+        "supersededRecordYear": "1997"
+      },
+      {
+        "id": "Q831411",
+        "name": "Kunstmuseum Karlsruhe",
+        "latitude": 49.0002,
+        "longitude": 8.3837,
+        "year": "1981",
+        "source": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/staedtische-galerie-wird-zum-kunstmuseum-karlsruhe",
+        "card": {
+          "name": {
+            "en": "Kunstmuseum Karlsruhe",
+            "tr": "Kunstmuseum Karlsruhe"
+          },
+          "observation": {
+            "en": "At the museum end of the Hallenbau, imagine finding a catalogue stamped “Städtische Galerie”. You have reached the Kunstmuseum. Could both names belong on the same catalogue shelf?",
+            "tr": "Hallenbau’nun müze tarafında «Städtische Galerie» damgalı eski bir katalog bulduğunu düşün. Geldiğin yerin adı Kunstmuseum. İki ad aynı müzenin rafında yan yana durabilir mi?"
+          },
+          "question": {
+            "en": "What links the old gallery and the Kunstmuseum?",
+            "tr": "Eski galeri ile Kunstmuseum arasındaki bağ nedir?"
+          },
+          "choices": [
+            {
+              "en": "The municipal institution kept its collection and changed its name",
+              "tr": "Belediyenin kurumu koleksiyonunu koruyarak adını değiştirdi"
+            },
+            {
+              "en": "ZKM opened a new branch for its media collection",
+              "tr": "ZKM medya koleksiyonu için yeni bir şube açtı"
+            }
+          ],
+          "answer": 0,
+          "finding": {
+            "en": "The city founded the gallery in 1981. The Kunstmuseum name introduced in 2026 reflects decades of collecting and research. One address now holds two timelines: the media centre moved here, and its museum neighbour changed its name.",
+            "tr": "Belediye galeriyi 1981’de kurdu. 2026’da kullanıma giren Kunstmuseum adı, yıllardır süren koleksiyon ve araştırma çalışmalarını yansıtıyor. Aynı adreste iki farklı değişimin izini sürdün. Medya merkezi buraya taşındı, komşu müze ise adını değiştirdi."
+          },
+          "source": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/staedtische-galerie-wird-zum-kunstmuseum-karlsruhe",
+          "publisher": "Stadt Karlsruhe",
+          "comparisonSource": {
+            "name": "Stadt Karlsruhe · Städtische Galerie",
+            "url": "https://www.karlsruhe.de/stadt-rathaus/aktuelles/meldungen/wiedereroeffnung-der-staedtische-galerie-nach-sanierungspause"
+          }
         }
       }
     ]

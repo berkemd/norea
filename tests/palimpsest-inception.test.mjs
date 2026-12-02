@@ -157,7 +157,7 @@ test("uncertain museum date cannot fall back to a building or unscoped year", ()
 
 test("activation retires the previously cached discovery script in this scope", async () => {
   const scope = "https://example.org/palimpsest/walks/";
-  const old = "palimpsest-walks-v28";
+  const old = "palimpsest-walks-v29";
   const other = "unrelated-cache";
   const stores = new Map([
     [old, scope + "discovery.js"],
@@ -193,4 +193,63 @@ test("activation retires the previously cached discovery script in this scope", 
   await done;
   assert.deepEqual([...stores.keys()], [other]);
   assert.ok(claimed);
+});
+
+test("Karlsruhe’s reviewed cards distinguish institutions at the same building", () => {
+  vm.runInContext(readWalkScript("discovery-places.js"), context);
+  const walk = context.nearbyCatalogWalk("49.0014,8.3832");
+  assert.deepEqual(
+    Array.from(walk.stops, (s) => [s.id, s.year]),
+    [
+      ["Q191228", "1989"],
+      ["Q831411", "1981"],
+    ],
+  );
+  assert.equal(
+    context.walkId(context.nearbyCatalogWalk("Hallenbau")),
+    context.walkId(walk),
+  );
+  const liveRecord = { ...walk.stops[0], year: "1997" };
+  const zkm = context.catalogStop(liveRecord)?.place;
+  assert.equal(zkm?.year, "1989");
+  assert.equal(zkm?.supersededRecordYear, "1997");
+  assert.equal(
+    context.catalogStop({ ...liveRecord, latitude: 49.05 }),
+    undefined,
+  );
+  assert.equal(context.catalogStop({ ...liveRecord, year: "1975" }), undefined);
+  const museum = context.catalogStop(walk.stops[1]).place;
+  for (const [place, publisher] of [
+    [zkm, "zkm.de"],
+    [museum, "www.karlsruhe.de"],
+  ]) {
+    const card = place.card;
+    assert.equal(new URL(card.source).hostname, publisher);
+    assert.equal(new URL(card.comparisonSource.url).hostname, publisher);
+    assert.notEqual(card.source, card.comparisonSource.url);
+    for (const lang of ["tr", "en"]) {
+      assert.ok(card.choices[card.answer][lang]);
+      assert.ok(card.finding[lang].includes(place.year));
+    }
+  }
+  const exported = context.portableStop(liveRecord, zkm.card);
+  assert.ok(exported.answer.includes("1989"));
+  assert.ok(exported.answer.includes("1997"));
+  assert.ok(exported.answer.includes(zkm.card.comparisonSource.url));
+  assert.equal(exported.source, zkm.card.source);
+});
+
+test("Frankfurt’s saved 1816 record resolves to the institution’s 1815 founding", () => {
+  vm.runInContext(readWalkScript("discovery-places.js"), context);
+  const walk = context.nearbyCatalogWalk("50.1032,8.6752");
+  assert.deepEqual(Array.from(walk.stops, (s) => [s.id, s.year]).sort(), [
+    ["Q163804", "1815"],
+    ["Q1823966", "1909"],
+  ]);
+  const live = { ...walk.stops.find((s) => s.id === "Q163804"), year: "1816" };
+  const card = context.fieldCard(live);
+  assert.equal(card.source, "https://www.staedelmuseum.de/en/the-staedel");
+  assert.match(card.finding.en, /1815 will/);
+  assert.match(card.finding.en, /died in 1816/);
+  assert.equal(context.fieldCard({ ...live, latitude: 49 }), undefined);
 });
