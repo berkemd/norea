@@ -278,6 +278,10 @@ function renderWaypoint(current, previous, target = panel) {
     );
   }
   const pin = current.latitude + "," + current.longitude;
+  const degrees = new Intl.NumberFormat(language, { maximumFractionDigits: 5 });
+  const label = [current.latitude, current.longitude]
+    .map((value) => degrees.format(value) + "°")
+    .join(" · ");
   const map = element(
     "a",
     copy("Apple Haritalar’da göster", "Open in Apple Maps"),
@@ -290,7 +294,7 @@ function renderWaypoint(current, previous, target = panel) {
       "p",
       (target === panel
         ? copy("Durak koordinatları: ", "Stop coordinates: ")
-        : copy("Yer koordinatları: ", "Place coordinates: ")) + pin,
+        : copy("Yer koordinatları: ", "Place coordinates: ")) + label,
     ),
     map,
   );

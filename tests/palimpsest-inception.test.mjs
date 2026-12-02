@@ -158,7 +158,7 @@ test("uncertain museum date cannot fall back to a building or unscoped year", ()
 
 test("activation retires the previously cached discovery script in this scope", async () => {
   const scope = "https://example.org/palimpsest/walks/";
-  const old = "palimpsest-walks-v33";
+  const old = "palimpsest-walks-v34";
   const other = "unrelated-cache";
   const stores = new Map([
     [old, scope + "discovery.js"],
@@ -564,4 +564,21 @@ test("saved nearby places reopen in Turkish, deduplicate by item and delete inde
   assert.match(failed.textContent, /Kaydedilemedi/);
   assert.equal(failed.disabled, false);
   assert.equal(list.children.length, 1);
+});
+
+test("waypoint labels round degrees in the page language and retain the exact map pin", () => {
+  const stop = { latitude: 51.753008333333334, longitude: 19.477841666666666 };
+  for (const [language, label] of [
+    ["tr", "Yer koordinatları: 51,75301° · 19,47784°"],
+    ["en", "Place coordinates: 51.75301° · 19.47784°"],
+  ]) {
+    const { scope, select } = discoverySearchHarness(undefined, language);
+    const target = select("#place");
+    scope.renderWaypoint(stop, undefined, target);
+    assert.equal(target.children[0].textContent, label);
+    assert.equal(
+      target.children[1].href,
+      "https://maps.apple.com/place?coordinate=51.753008333333334,19.477841666666666",
+    );
+  }
 });
