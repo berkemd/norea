@@ -119,7 +119,7 @@
         プライバシーポリシー
       </h1>
       <p class="lang">
-        <em>Last updated / Son güncelleme: 15 October 2026</em><br />
+        <em>Last updated / Son güncelleme: 3 December 2026</em><br />
         All four versions say the same thing; if they ever differ, the English
         text is the reference. / Dört sürüm aynı şeyi söyler; bir farklılık
         olursa İngilizce metin esas alınır. / Alle vier Fassungen sagen
@@ -146,10 +146,14 @@
       <p>
         With your permission, and only after you grant it in Apple's own Health
         permission sheet: heart rate variability (SDNN), resting heart rate,
-        heart rate, respiratory rate, sleep, workouts, steps, walking and
-        running distance, flights climbed, swimming strokes, date of birth and
-        biological sex (used only for the heart-rate range), and — from version
-        2.0 — mindful minutes.
+        heart rate, respiratory rate, sleep, workouts, walking and running
+        distance, date of birth and biological sex (used only for the heart-rate
+        range), and — from version 2.0 — mindful minutes.
+      </p>
+      <p>
+        Versions before 2.3 also requested permission for step count, flights
+        climbed and swimming stroke count. Tonus removed those requests in
+        version 2.3.
       </p>
       <p>
         In version 2.1, an optional cardio-fitness flow requests permission to
@@ -158,16 +162,16 @@
         selected region are kept in the app’s local storage.
       </p>
       <p>
-        Up to version 1.x Tonus requested <strong>read access only</strong>.
-        From version 2.0 the Apple Watch app asks for
-        <strong>one write permission</strong>: each breathing session you start
-        is saved as Mindful Minutes, with the breathing pattern and the measured
-        heart–breath swing in the entry's details. During a session the watch
-        runs a Mind &amp; Body workout only to read your heart rate; that
-        workout is discarded, not saved. Tonus never changes or deletes anything
-        in your Health data. You can withdraw any part of this at any time in
-        Settings → Privacy &amp; Security → Health → Tonus; the app then reports
-        the missing signal instead of guessing.
+        Tonus requested <strong>read access only</strong> in version 1.x. When
+        you start a breathing session on Apple Watch, Tonus asks for permission
+        to write <strong>Workouts and Mindful Minutes</strong>. It starts a Mind
+        &amp; Body workout to read your heart rate during the session and
+        discards the workout afterward. With your permission, Tonus can save the
+        session as Mindful Minutes, including the breathing pattern and measured
+        heart–breath swing. Tonus never changes or deletes anything in your
+        Health data. You can withdraw any part of this at any time in Settings →
+        Privacy &amp; Security → Health → Tonus; the app then reports the
+        missing signal instead of guessing.
       </p>
       <h3>Breathing experiment (version 2.0)</h3>
       <p>
@@ -232,9 +236,14 @@
       <p>
         İzin verdiğinde ve yalnızca Apple'ın kendi izin ekranında onayladıktan
         sonra: kalp hızı değişkenliği (SDNN), dinlenme nabzı, nabız, solunum
-        sayısı, uyku, antrenmanlar, adım, yürüme ve koşu mesafesi, çıkılan kat,
-        yüzme kulaçları, doğum tarihi ve biyolojik cinsiyet (yalnız nabız
-        aralığı için) ve — 2.0'dan itibaren — farkındalık dakikaları.
+        sayısı, uyku, antrenmanlar, yürüme ve koşu mesafesi, doğum tarihi ve
+        biyolojik cinsiyet (yalnız nabız aralığı için) ve — 2.0'dan itibaren —
+        farkındalık dakikaları.
+      </p>
+      <p>
+        Tonus, 2.3 sürümünden önce adım sayısı, çıkılan kat sayısı ve yüzme
+        kulaç sayısı için de izin istiyordu. Bu üç izin isteği 2.3 sürümünde
+        kaldırıldı.
       </p>
       <p>
         2.1 sürümünde isteğe bağlı kardiyo kondisyonu akışı, Apple Sağlık’taki
@@ -243,16 +252,16 @@
         seçtiğin bölge uygulamanın yerel deposunda tutulur.
       </p>
       <p>
-        1.x sürümlerine kadar Tonus <strong>yalnız okuma</strong> izni istedi.
-        2.0'dan itibaren Apple Watch uygulaması
-        <strong>tek bir yazma izni</strong> ister: başlattığın her nefes seansı
-        Farkındalık Dakikaları olarak kaydedilir; kaydın ayrıntısında nefes
-        deseni ve ölçülen kalp–nefes salınımı durur. Seans sırasında saat,
-        yalnızca nabzını okumak için bir Zihin ve Beden antrenmanı açar; bu
-        antrenman kaydedilmez, atılır. Tonus Sağlık verinde hiçbir şeyi
-        değiştirmez ya da silmez. İstediğin an Ayarlar → Gizlilik ve Güvenlik →
-        Sağlık → Tonus'tan herhangi bir izni geri alabilirsin; uygulama o
-        sinyali tahmin etmez, eksik olduğunu söyler.
+        Tonus, 1.x sürümlerinde <strong>yalnızca okuma izni</strong> istiyordu.
+        Apple Watch’ta bir nefes seansı başlattığında Tonus,
+        <strong>Antrenmanlar ve Farkındalık Dakikaları</strong> için yazma izni
+        ister. Seans sırasında nabzını okumak için bir Zihin ve Beden antrenmanı
+        başlatır ve sonunda bu geçici antrenmanı kaydetmeden kapatır. İzin
+        verirsen seansı, nefes desenini ve ölçülen kalp–nefes salınımını
+        Farkındalık Dakikaları olarak kaydedebilir. Tonus Sağlık verinde hiçbir
+        şeyi değiştirmez ya da silmez. İstediğin an Ayarlar → Gizlilik ve
+        Güvenlik → Sağlık → Tonus'tan herhangi bir izni geri alabilirsin;
+        uygulama o sinyali tahmin etmez, eksik olduğunu söyler.
       </p>
       <h3>Nefes deneyi (2.0 sürümü)</h3>
       <p>
@@ -319,10 +328,14 @@
       <p>
         Mit deiner Erlaubnis und erst nachdem du sie in Apples eigenem
         Health-Dialog erteilt hast: Herzfrequenzvariabilität (SDNN), Ruhepuls,
-        Herzfrequenz, Atemfrequenz, Schlaf, Trainings, Schritte, Geh- und
-        Laufdistanz, erklommene Etagen, Schwimmzüge, Geburtsdatum und
-        biologisches Geschlecht (nur für den Pulsbereich) und — ab Version 2.0 —
-        Achtsamkeitsminuten.
+        Herzfrequenz, Atemfrequenz, Schlaf, Trainings, Geh- und Laufdistanz,
+        Geburtsdatum und biologisches Geschlecht (nur für den Pulsbereich) und —
+        ab Version 2.0 — Achtsamkeitsminuten.
+      </p>
+      <p>
+        Frühere Versionen fragten auch nach der Erlaubnis, Schritte, erklommene
+        Etagen und Schwimmzüge zu lesen. Diese drei Abfragen entfallen seit
+        Version 2.3.
       </p>
       <p>
         In Version 2.1 bittet eine optionale Funktion zur kardiorespiratorischen
@@ -332,17 +345,17 @@
         gespeichert.
       </p>
       <p>
-        Bis Version 1.x verlangte Tonus
-        <strong>ausschließlich Lesezugriff</strong>. Ab Version 2.0 fragt die
-        Apple-Watch-App nach <strong>einem Schreibrecht</strong>: Jede
-        Atemübung, die du startest, wird als Achtsamkeitsminuten gespeichert,
-        mit dem Atemmuster und der gemessenen Herz-Atem-Schwingung in den
-        Details des Eintrags. Während der Übung startet die Uhr ein
-        Geist-und-Körper-Training nur, um deinen Puls zu lesen; dieses Training
-        wird verworfen, nicht gespeichert. Tonus ändert oder löscht nie etwas in
-        deinen Health-Daten. Du kannst jede Freigabe jederzeit unter
-        Einstellungen → Datenschutz &amp; Sicherheit → Health → Tonus
-        zurücknehmen; die App meldet dann das fehlende Signal, statt zu raten.
+        In Version 1.x benötigte Tonus <strong>nur Lesezugriff</strong>. Wenn du
+        auf der Apple Watch eine Atemübung startest, bittet Tonus um
+        Schreibzugriff für <strong>Trainings und Achtsamkeitsminuten</strong>.
+        Für die Pulsmessung während der Übung startet die Uhr ein
+        Geist-und-Körper-Training und verwirft es anschließend. Mit deiner
+        Erlaubnis kann Tonus die Übung mit dem Atemmuster und der gemessenen
+        Herz-Atem-Schwingung als Achtsamkeitsminuten speichern. Tonus ändert
+        oder löscht nie etwas in deinen Health-Daten. Du kannst jede Freigabe
+        jederzeit unter Einstellungen → Datenschutz &amp; Sicherheit → Health →
+        Tonus zurücknehmen; die App meldet dann das fehlende Signal, statt zu
+        raten.
       </p>
       <h3>Atemexperiment (Version 2.0)</h3>
       <p>
@@ -407,9 +420,10 @@
       <h3>Tonus が読み取るもの</h3>
       <p>
         あなたの許可があり、Apple
-        自身の許可画面で許可した後にのみ、次を読み取ります。心拍変動（SDNN）、安静時心拍、心拍数、呼吸数、睡眠、ワークアウト、歩数、
-        ウォーキング＋ランニングの距離、上った階数、水泳のストローク、生年月日と生物学的性別（心拍数の範囲にのみ使用）、そしてバージョン2.0からはマインドフルネスの時
-        間。
+        自身の許可画面で許可した後にのみ、次を読み取ります。心拍変動（SDNN）、安静時心拍、心拍数、呼吸数、睡眠、ワークアウト、ウォーキング＋ランニングの距離、生年月日と生物学的性別（心拍数の範囲にのみ使用）、そしてバージョン2.0からはマインドフルネスの時間。
+      </p>
+      <p>
+        2.3より前のバージョンでは、歩数、上った階数、水泳のストローク数についても読み取りの許可を求めていました。バージョン2.3以降、この3項目の許可は求めません。
       </p>
       <p>
         バージョン2.1の任意の心肺機能表示では、AppleヘルスケアにあるVO₂
@@ -417,12 +431,9 @@
         maxを測定するわけではありません。計画、習慣の記録、食事メモ、選択した地域はアプリ内のローカル領域に保存します。
       </p>
       <p>
-        Tonus
-        はバージョン1.xまで<strong>読み取り権限のみ</strong>を求めていました。バージョン2.0から、Apple
-        Watch
-        アプリは<strong>1つの書き込み権限</strong>を求めます：あなたが始めた呼吸セッションを「マインドフルネスの時間」として保存し、記録の詳細に呼吸パターンと測定した心拍と呼吸の揺れを含めます。セッション中、ウォッチは心拍数を読み取るためだけに「マインド＆ボディ」ワークアウトを実行しますが、そのワークアウトは保存されず破棄されます。Tonus
-        がヘルスケアのデータを変更・削除することはありません。設定 →
-        プライバシーとセキュリティ → ヘルスケア → Tonus
+        バージョン1.xでTonusが求めていたのは<strong>読み取り権限のみ</strong>です。Apple
+        Watchで呼吸セッションを始めると、Tonusは<strong>ワークアウトとマインドフルネスの時間</strong>の書き込み許可を求めます。セッション中の心拍数を読み取るために「マインド＆ボディ」ワークアウトを一時的に開始し、終了後に破棄します。許可があれば、呼吸パターンと測定した心拍の呼吸性変動を含むセッションを「マインドフルネスの時間」として記録できます。Tonusがヘルスケアのデータを変更・削除することはありません。設定
+        → プライバシーとセキュリティ → ヘルスケア → Tonus
         からいつでも取り消せます。取り消された信号について、アプリは推測せず「ない」と伝えます。
       </p>
       <h3>呼吸の実験（バージョン2.0）</h3>
