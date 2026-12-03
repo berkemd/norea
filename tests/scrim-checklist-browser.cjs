@@ -73,6 +73,104 @@ async function check(page, path, action) {
   assert.equal(await visibleRows.count(), 1);
 }
 
+async function checkLanguageSwitch(page, path, alternate) {
+  await page.goto(new URL(path, process.argv[2]).href);
+  const original = await page.locator("html").getAttribute("lang");
+  const switchTo = (language) =>
+    page.locator(`nav a[hreflang="${language}"]`).click();
+  const waitForLanguage = (language) =>
+    page.waitForFunction(
+      (expected) => document.documentElement.lang === expected,
+      language,
+    );
+  const fields = page.locator("#products");
+  await page.locator("#example").click();
+  await page.locator("#shots input").first().check();
+  await page.locator("#remaining-only").check();
+  const title = await page.locator("#title").inputValue();
+  const raw = "Kupa 02\n Şişe 03  \n";
+  await fields.fill(raw);
+  await page.locator("#planner details").first().locator("summary").click();
+  await page.locator("#notes").fill("Işık soldan.");
+  const origin = new URL(page.url()).origin;
+  const requests = [];
+  let failTranslation = true;
+  await page.route("**/*", (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    assert.equal(url.origin, origin);
+    assert.equal(request.method(), "GET");
+    assert(!decodeURI(url.href).includes("Kupa 02"));
+    assert(!decodeURI(url.href).includes("Şişe 03"));
+    assert(!request.postData());
+    if (request.resourceType() === "fetch") {
+      requests.push(url.pathname);
+      assert.equal(url.search + url.hash, "");
+      if (failTranslation) return route.abort();
+    }
+    return route.continue();
+  });
+  await switchTo(alternate);
+  await page.locator("#status.error").waitFor();
+  assert.equal(await fields.inputValue(), raw);
+  assert.equal(await page.locator("html").getAttribute("lang"), original);
+  failTranslation = false;
+  await switchTo(alternate);
+  await waitForLanguage(alternate);
+  assert.deepEqual(
+    await page.evaluate(() => ({
+      query: location.search,
+      fragment: location.hash,
+      entry: history.state,
+      windowName: window.name,
+      localKeys: Object.keys(localStorage),
+      sessionKeys: Object.keys(sessionStorage),
+      cookie: document.cookie,
+    })),
+    {
+      query: "",
+      fragment: "",
+      entry: null,
+      windowName: "",
+      localKeys: [],
+      sessionKeys: [],
+      cookie: "",
+    },
+  );
+  assert.equal(await fields.inputValue(), raw);
+  assert.equal(await page.locator("#title").inputValue(), title);
+  assert.equal(await page.locator("#notes").inputValue(), "Işık soldan.");
+  assert.equal(
+    await page.locator("#planner details").first().getAttribute("open"),
+    "",
+  );
+  assert.equal(await page.locator("#remaining-only").isChecked(), true);
+  assert.equal(await page.locator("#shots input:checked").count(), 1);
+  assert.equal(await page.locator("#checklist-edits").isVisible(), true);
+  assert.equal(await page.locator("#shots input").first().isDisabled(), true);
+  await page.goBack();
+  await waitForLanguage(original);
+  assert.equal(await fields.inputValue(), raw);
+  await page.goForward();
+  await waitForLanguage(alternate);
+  assert.equal(await fields.inputValue(), raw);
+  await page.locator("#checklist-edits button").click();
+  assert.equal(await page.locator("#shots input").first().isDisabled(), false);
+  assert.equal(await page.locator("#shots input:checked").count(), 0);
+  assert.match(await page.locator("#shots").innerText(), /Kupa 02/);
+  await switchTo(original);
+  await waitForLanguage(original);
+  assert.match(await page.locator("#shots").innerText(), /Şişe 03/);
+  assert.equal(
+    requests.length,
+    2,
+    "one failed HTML request, one successful retry; history navigation is in memory",
+  );
+  console.log(
+    `${original} → ${alternate}: raw draft, marks, filter, retry, back/forward and privacy checks passed`,
+  );
+}
+
 async function run() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -83,6 +181,9 @@ async function run() {
       const page = await browser.newPage();
       try {
         await check(page, path, action);
+        // The earlier workflow leaves a draft; explicitly accept navigating away to reset the fixture.
+        page.once("dialog", (dialog) => dialog.accept());
+        await checkLanguageSwitch(page, path, path === "./" ? "tr" : "en");
       } finally {
         await page.close();
       }

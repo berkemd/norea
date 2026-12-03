@@ -1,5 +1,7 @@
 import { cards, summary, validate, FIELDS, LABELS } from "./model.mjs";
 const TR = {
+  "Could not open that language. Your entries are still here. Try again.":
+    "Diğer dil açılamadı. Girdilerin burada duruyor. Tekrar dene.",
   "Product Photography Shot List Planner — Free, Printable | Scrim":
     "Ürün Fotoğrafı Çekim Listesi — Ücretsiz ve Yazdırılabilir | Scrim",
   "Skip to planner": "Planlayıcıya geç",
