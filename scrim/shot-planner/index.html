@@ -28,7 +28,7 @@
       content="https://berkemd.github.io/norea/scrim/shot-planner/"
     />
     <meta name="theme-color" content="#f5f3ed" />
-    <link rel="stylesheet" href="planner.css" />
+    <link rel="stylesheet" href="planner.css?v=6" />
 
     <link
       rel="alternate"
@@ -243,6 +243,19 @@
             <dl id="setup-list"></dl>
             <p id="result-notes"></p>
             <p id="progress" aria-live="polite"></p>
+            <div class="choices no-print" id="checklist-filter" hidden>
+              <label
+                ><input
+                  type="checkbox"
+                  id="remaining-only"
+                  aria-controls="shots"
+                />
+                Show remaining shots only</label
+              >
+            </div>
+            <p class="hint no-print" id="remaining-empty" hidden>
+              All shots are marked complete. Turn off the filter to review them.
+            </p>
             <ol id="shots"></ol>
             <div class="actions no-print">
               <button id="export" type="button">Export reusable file</button
@@ -356,6 +369,6 @@
       <a href="../privacy.html">App privacy</a> · This tool uses no analytics,
       cookies or photo uploads.
     </footer>
-    <script type="module" src="planner.mjs?v=5"></script>
+    <script type="module" src="planner.mjs?v=6"></script>
   </body>
 </html>

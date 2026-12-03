@@ -28,7 +28,7 @@
       content="https://berkemd.github.io/norea/scrim/shot-planner/tr/"
     />
     <meta name="theme-color" content="#f5f3ed" />
-    <link rel="stylesheet" href="../planner.css" />
+    <link rel="stylesheet" href="../planner.css?v=6" />
 
     <link
       rel="alternate"
@@ -254,6 +254,20 @@ Kum rengi kase, orta"
             <dl id="setup-list"></dl>
             <p id="result-notes"></p>
             <p id="progress" aria-live="polite"></p>
+            <div class="choices no-print" id="checklist-filter" hidden>
+              <label
+                ><input
+                  type="checkbox"
+                  id="remaining-only"
+                  aria-controls="shots"
+                />
+                Yalnızca kalan çekimleri göster</label
+              >
+            </div>
+            <p class="hint no-print" id="remaining-empty" hidden>
+              Tüm çekimler tamamlandı. Listeyi gözden geçirmek için filtreyi
+              kapat.
+            </p>
             <ol id="shots"></ol>
             <div class="actions no-print">
               <button id="export" type="button">
@@ -373,6 +387,6 @@ Kum rengi kase, orta"
         >Uygulama gizliliği (İngilizce)</a
       >· Bu araç analiz hizmeti, çerez veya fotoğraf yükleme kullanmaz.
     </footer>
-    <script type="module" src="../planner.mjs?v=5"></script>
+    <script type="module" src="../planner.mjs?v=6"></script>
   </body>
 </html>
