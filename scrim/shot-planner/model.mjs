@@ -40,6 +40,18 @@ function fieldError(field, message) {
   error.field = field;
   return error;
 }
+// A null position means several rows share this key. Keep their V1 positional IDs separate.
+function productPositions(products, key) {
+  const positions = new Map();
+  products.forEach((product, index) => {
+    const name = key(product);
+    positions.set(name, positions.has(name) ? null : index);
+  });
+  return positions;
+}
+const canonicalName = (name) => name.normalize("NFC");
+const duplicateKey = (name) => canonicalName(name.toLowerCase());
+
 export function validate(value) {
   if (
     !value ||
@@ -64,9 +76,9 @@ export function validate(value) {
       "products",
       "Add 1–20 product names, up to 80 characters each.",
     );
+  const products = value.products.map((product) => product.trim());
   if (
-    new Set(value.products.map((p) => p.trim().toLowerCase())).size !==
-    value.products.length
+    new Set(products.map((name) => name.toLowerCase())).size !== products.length
   )
     throw fieldError("products", "Give each product a different name or SKU.");
   if (
@@ -104,13 +116,29 @@ export function validate(value) {
   return {
     version: 1,
     title: value.title.trim(),
-    products: value.products.map((p) => p.trim()),
+    products,
     shots: [...value.shots],
     setup: Object.fromEntries(FIELDS.map((k) => [k, value.setup[k]])),
     notes: value.notes,
     completed: [...value.completed],
   };
 }
+// Existing V1 files may use canonically equivalent names for separate rows.
+export function validateEdits(value, savedProducts = []) {
+  const plan = validate(value);
+  const products = plan.products;
+  const unchanged =
+    products.length === savedProducts.length &&
+    products.every((name, index) => name === savedProducts[index]);
+  if (
+    !unchanged &&
+    productPositions(products, duplicateKey).size !== products.length
+  ) {
+    throw fieldError("products", "Give each product a different name or SKU.");
+  }
+  return plan;
+}
+
 export function parsePlan(text) {
   if (typeof text !== "string" || text.length > 32768)
     throw Error("Choose a shot plan file smaller than 32 KB.");
@@ -122,11 +150,15 @@ export function parsePlan(text) {
   }
   return validate(value);
 }
-export function cards(plan) {
+export function cards(plan, labelRow = (name, row) => `${name} (row ${row})`) {
+  const positions = productPositions(plan.products, duplicateKey);
   return plan.products.flatMap((product, i) =>
     plan.shots.map((type) => ({
       id: `${i}:${type}`,
-      product,
+      product:
+        positions.get(duplicateKey(product)) === null
+          ? labelRow(product, i + 1)
+          : product,
       type,
       ...TYPES[type],
     })),
@@ -138,11 +170,21 @@ export function retainedCompletions(previous, next) {
   // Version 1 files identify a shot by position. On edit, match the product
   // name first so a moved row cannot inherit a different product's progress.
   const positions = new Map(next.products.map((name, index) => [name, index]));
+  const oldNames = productPositions(previous.products, canonicalName);
+  const nextNames = productPositions(next.products, canonicalName);
   const completed = [];
   for (const id of previous.completed) {
     const [oldPosition, type] = id.split(":");
-    const position = positions.get(previous.products[Number(oldPosition)]);
-    if (position !== undefined && next.shots.includes(type)) {
+    const oldIndex = Number(oldPosition);
+    const name = previous.products[oldIndex];
+    let position = positions.get(name);
+    if (
+      position === undefined &&
+      oldNames.get(canonicalName(name)) === oldIndex
+    ) {
+      position = nextNames.get(canonicalName(name));
+    }
+    if (Number.isInteger(position) && next.shots.includes(type)) {
       completed.push(`${position}:${type}`);
     }
   }
