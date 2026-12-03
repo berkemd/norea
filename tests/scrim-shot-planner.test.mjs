@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {
   validate,
+  validateEdits,
   parsePlan,
   cards,
   summary,
@@ -165,4 +166,71 @@ test("form validation identifies the first field the photographer can correct", 
   ]) {
     assert.throws(() => validate({ ...p, ...change }), { field });
   }
+});
+
+test("canonical equivalents retain progress without changing raw SKU text", () => {
+  const name = "Çanta";
+  const decomposed = name.normalize("NFD");
+  const old = validateEdits({
+    ...seed(),
+    products: [name, "Ｓ", "S"],
+    completed: ["0:hero", "1:detail"],
+  });
+  const next = validateEdits({
+    ...old,
+    products: ["S", "Ｓ", decomposed],
+    completed: [],
+  });
+  assert.equal(next.products[2], decomposed);
+  assert.deepEqual(retainedCompletions(old, next), ["2:hero", "1:detail"]);
+  assert.throws(() => validateEdits({ ...old, products: [name, decomposed] }), {
+    field: "products",
+  });
+});
+
+test("old canonically duplicated rows keep separate names and progress", () => {
+  const name = "Café";
+  const decomposed = name.normalize("NFD");
+  const legacy = {
+    ...seed(),
+    products: [name, decomposed, "Cup"],
+    completed: ["0:hero", "1:detail"],
+  };
+  const old = parsePlan(JSON.stringify(legacy));
+  assert.deepEqual(old, legacy);
+  assert.deepEqual(validateEdits(old, old.products), old);
+  assert.match(summary(old), /Café \(row 1\)/u);
+  assert.match(summary(old), /Cafe\u0301 \(row 2\)/u);
+  assert.throws(
+    () =>
+      validateEdits(
+        { ...old, products: [decomposed, name, "Cup"] },
+        old.products,
+      ),
+    { field: "products" },
+  );
+  const unique = validateEdits({ ...old, products: [decomposed, "Cup"] });
+  assert.deepEqual(retainedCompletions(old, unique), ["0:detail"]);
+  const ambiguousNext = { ...old, products: ["Cup", name, decomposed] };
+  assert.deepEqual(retainedCompletions(old, ambiguousNext), [
+    "1:hero",
+    "2:detail",
+  ]);
+});
+
+test("fallback never transfers marks to or from an ambiguous canonical row", () => {
+  const single = validateEdits({
+    ...seed(),
+    products: ["Å"],
+    completed: ["0:hero"],
+  });
+  const pair = parsePlan(
+    JSON.stringify({
+      ...single,
+      products: ["Å", "A\u030a"],
+      completed: ["0:hero", "1:detail"],
+    }),
+  );
+  assert.deepEqual(retainedCompletions(pair, single), []);
+  assert.deepEqual(retainedCompletions(single, pair), []);
 });

@@ -1,11 +1,12 @@
 import {
   validate,
+  validateEdits,
   parsePlan,
   retainedCompletions,
   FIELDS,
   LABELS,
-} from "./model.mjs";
-import { createLocale } from "./locale.mjs?v=6";
+} from "./model.mjs?v=8";
+import { createLocale } from "./locale.mjs?v=8";
 import { switchPlannerLanguage } from "./language.mjs";
 
 switchPlannerLanguage(mountPlanner);
@@ -144,20 +145,23 @@ function mountPlanner(draft) {
     );
   }
   function readForm() {
-    return validate({
-      version: 1,
-      title: $("title").value,
-      products: $("products")
-        .value.split(/\r?\n/)
-        .map((s) => s.trim())
-        .filter(Boolean),
-      shots: shotChoices
-        .filter((shot) => shot.checked)
-        .map((shot) => shot.value),
-      setup: Object.fromEntries(FIELDS.map((k) => [k, $(k).value])),
-      notes: $("notes").value,
-      completed: [],
-    });
+    return validateEdits(
+      {
+        version: 1,
+        title: $("title").value,
+        products: $("products")
+          .value.split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean),
+        shots: shotChoices
+          .filter((shot) => shot.checked)
+          .map((shot) => shot.value),
+        setup: Object.fromEntries(FIELDS.map((k) => [k, $(k).value])),
+        notes: $("notes").value,
+        completed: [],
+      },
+      plan?.products,
+    );
   }
   function fill(p) {
     $("title").value = p.title;

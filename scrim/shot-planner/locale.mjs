@@ -1,4 +1,4 @@
-import { cards, summary, validate, FIELDS, LABELS } from "./model.mjs";
+import { cards, summary, validate, FIELDS, LABELS } from "./model.mjs?v=8";
 const TR = {
   "Could not open that language. Your entries are still here. Try again.":
     "Diğer dil açılamadı. Girdilerin burada duruyor. Tekrar dene.",
@@ -208,7 +208,10 @@ export function createLocale(language) {
   const turkish = language === "tr";
   const t = (value) => (turkish ? (TR[value] ?? value) : value);
   const viewCards = (plan) =>
-    cards(plan).map((card) => ({
+    cards(
+      plan,
+      turkish ? (name, row) => `${name} (${row}. satır)` : undefined,
+    ).map((card) => ({
       ...card,
       label: t(card.label),
       prompt: t(card.prompt),

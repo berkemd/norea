@@ -1,6 +1,7 @@
 // Serve the site locally, then run with Playwright and Chrome installed:
 // node tests/scrim-checklist-browser.cjs http://localhost:8000/scrim/shot-planner/
 const assert = require("node:assert/strict");
+const { readFile } = require("node:fs/promises");
 const { chromium } = require("playwright");
 
 async function check(page, path, action) {
@@ -171,6 +172,72 @@ async function checkLanguageSwitch(page, path, alternate) {
   );
 }
 
+async function checkProductIdentity(page, path) {
+  await page.goto(new URL(path, process.argv[2]).href);
+  const products = page.locator("#products");
+  const build = page.locator('#planner button[type="submit"]');
+  const rows = page.locator("#shots li");
+  const name = path === "./" ? "Café" : "Çanta";
+  const alternate = name.normalize("NFD");
+  const exportFile = async () => {
+    const download = page.waitForEvent("download");
+    await page.locator("#export").click();
+    return JSON.parse(await readFile(await (await download).path(), "utf8"));
+  };
+
+  await page.locator("#title").fill("Lab");
+  await products.fill([name, "SKU-01", "SKU-10"].join("\n"));
+  await build.click();
+  await rows.nth(0).locator("input").check();
+  await rows.nth(3).locator("input").check();
+  await products.fill(["SKU-10", alternate, "SKU-01"].join("\n"));
+  await build.click();
+  const current = await exportFile();
+  assert.deepEqual(current.products, ["SKU-10", alternate, "SKU-01"]);
+  assert.deepEqual(current.completed, ["1:hero", "2:detail"]);
+  await products.fill([name, alternate].join("\n"));
+  await build.click();
+  assert.equal(await products.getAttribute("aria-invalid"), "true");
+  assert.equal(await rows.count(), 6);
+
+  // Old version-1 files may contain the two spellings as distinct positional rows.
+  const legacy = {
+    ...current,
+    products: [name, alternate, "SKU-01"],
+    completed: ["0:hero", "1:detail"],
+  };
+  await page.locator("#import").setInputFiles({
+    name: "older.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(legacy)),
+  });
+  await page.locator("#apply-import").click();
+  assert.deepEqual(await exportFile(), legacy);
+  const rowLabel = (index) =>
+    path === "./" ? `(row ${index})` : `(${index}. satır)`;
+  assert.ok((await rows.nth(0).innerText()).includes(name + " " + rowLabel(1)));
+  assert.ok(
+    (await rows.nth(3).innerText()).includes(alternate + " " + rowLabel(2)),
+  );
+  assert.ok(await rows.nth(0).locator("input").isChecked());
+  assert.ok(await rows.nth(3).locator("input").isChecked());
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"], {
+    origin: new URL(page.url()).origin,
+  });
+  await page.locator("#copy").click();
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert.ok(copied.includes(`[x] 1. ${name} ${rowLabel(1)}`));
+  assert.ok(copied.includes(`[x] 4. ${alternate} ${rowLabel(2)}`));
+  await products.fill([alternate, name, "SKU-01"].join("\n"));
+  await build.click();
+  assert.equal(await products.getAttribute("aria-invalid"), "true");
+  await products.fill(["SKU-01", alternate].join("\n"));
+  await build.click();
+  const distinct = await exportFile();
+  assert.deepEqual(distinct.products, ["SKU-01", alternate]);
+  assert.deepEqual(distinct.completed, ["1:detail"]);
+}
+
 async function run() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -186,6 +253,17 @@ async function run() {
         await checkLanguageSwitch(page, path, path === "./" ? "tr" : "en");
       } finally {
         await page.close();
+      }
+      const mobile = await browser.newPage({
+        viewport: { width: 375, height: 812 },
+        isMobile: true,
+        hasTouch: true,
+        reducedMotion: "reduce",
+      });
+      try {
+        await checkProductIdentity(mobile, path);
+      } finally {
+        await mobile.close();
       }
     }
   } finally {
