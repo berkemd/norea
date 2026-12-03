@@ -155,6 +155,12 @@ summary {
   font-weight: 650;
   cursor: pointer;
 }
+.faq details {
+  padding: 0;
+}
+.faq summary {
+  padding: 18px 0;
+}
 details p,
 .pro-plans p {
   max-width: 850px;
