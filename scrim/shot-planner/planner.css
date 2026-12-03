@@ -358,6 +358,10 @@ footer {
     content: "✓";
     font-size: 11px;
   }
+  /* The printout is the full plan, including its completed shots. */
+  #shots li[hidden] {
+    display: list-item !important;
+  }
   #shots li {
     break-inside: avoid;
   }

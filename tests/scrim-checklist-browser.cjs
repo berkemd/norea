@@ -44,6 +44,33 @@ async function check(page, path, action) {
   const movedProductShot = page.locator('#shots input[data-shot="1:hero"]');
   assert.equal(await movedProductShot.isChecked(), true);
   assert.equal(await movedProductShot.isEnabled(), true);
+
+  const filter = page.locator("#remaining-only");
+  const visibleRows = page.locator("#shots li:visible");
+  const total = await marks.count();
+  await filter.check();
+  assert.equal(await movedProductShot.isVisible(), false);
+  assert.equal(await visibleRows.count(), total - 1);
+  await page.emulateMedia({ media: "print" });
+  assert.equal(await visibleRows.count(), total);
+  await page.emulateMedia({ media: "screen" });
+  while (await visibleRows.count()) {
+    await visibleRows.first().locator("input").check();
+  }
+  assert.equal(
+    await filter.evaluate((node) => node === document.activeElement),
+    true,
+  );
+  assert.equal(await page.locator("#remaining-empty").isVisible(), true);
+  await filter.uncheck();
+  assert.equal(await visibleRows.count(), total);
+  assert.equal(
+    await marks.evaluateAll((nodes) => nodes.every((n) => n.checked)),
+    true,
+  );
+  await marks.first().uncheck();
+  await filter.check();
+  assert.equal(await visibleRows.count(), 1);
 }
 
 async function run() {

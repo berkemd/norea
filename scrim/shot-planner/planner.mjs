@@ -162,12 +162,29 @@ function fill(p) {
   });
   $("notes").value = p.notes;
 }
+const remainingOnly = $("remaining-only");
+function filterShots() {
+  if (!remainingOnly) return;
+  const checks = $("shots").querySelectorAll("input");
+  for (const check of checks) {
+    check.closest("li").hidden = remainingOnly.checked && check.checked;
+  }
+  $("remaining-empty").hidden =
+    !remainingOnly.checked ||
+    !checks.length ||
+    plan.completed.length !== checks.length;
+}
+if (remainingOnly) {
+  $("checklist-filter").hidden = false;
+  remainingOnly.addEventListener("change", filterShots);
+}
 function progress() {
   $("new-batch").disabled = plan.completed.length === 0;
   $("progress").textContent = progressText(
     plan.completed.length,
     cards(plan).length,
   );
+  filterShots();
 }
 function setChecklistStale(stale) {
   checklistStale = stale;
@@ -200,8 +217,9 @@ function render() {
   });
   $("result-notes").textContent = plan.notes ? notesText(plan.notes) : "";
   $("shots").replaceChildren();
-  cards(plan).forEach((c) => {
+  cards(plan).forEach((c, index) => {
     const li = document.createElement("li");
+    li.value = index + 1;
     const label = document.createElement("label");
     const check = document.createElement("input");
     const span = document.createElement("span");
@@ -223,6 +241,12 @@ function render() {
       if (dismissStaleImport()) status(reselectFileMessage(), true);
       showBatchConfirmation(false);
       progress();
+      if (li.hidden) {
+        let next = li.nextElementSibling;
+        while (next?.hidden) next = next.nextElementSibling;
+        next ??= $("shots").querySelector("li:not([hidden])");
+        (next?.querySelector("input") ?? remainingOnly).focus();
+      }
     });
   });
   progress();
