@@ -6,7 +6,7 @@ import {
   FIELDS,
   LABELS,
 } from "./model.mjs?v=8";
-import { createLocale } from "./locale.mjs?v=8";
+import { createLocale } from "./locale.mjs?v=9";
 import { switchPlannerLanguage } from "./language.mjs";
 
 switchPlannerLanguage(mountPlanner);
@@ -17,6 +17,7 @@ function mountPlanner(draft) {
     t,
     cards,
     summary,
+    remainingSummary,
     progress: progressText,
     notes: notesText,
     importDescription,
@@ -181,14 +182,23 @@ function mountPlanner(draft) {
     for (const check of checks) {
       check.closest("li").hidden = remainingOnly.checked && check.checked;
     }
+    $("copy").textContent = t(
+      remainingOnly.checked ? "Copy remaining shots" : "Copy checklist",
+    );
     $("remaining-empty").hidden =
       !remainingOnly.checked ||
       !checks.length ||
       plan.completed.length !== checks.length;
+    $("copy").disabled = !$("remaining-empty").hidden;
   }
   if (remainingOnly) {
     $("checklist-filter").hidden = false;
-    remainingOnly.addEventListener("change", filterShots);
+    remainingOnly.addEventListener("change", () => {
+      // A pending clipboard response and any manual text belong to the old view.
+      status("");
+      $("manual-copy")?.remove();
+      filterShots();
+    });
   }
   function progress() {
     $("new-batch").disabled = plan.completed.length === 0;
@@ -506,7 +516,9 @@ function mountPlanner(draft) {
       status(t(error.message), true);
       return;
     }
-    const text = summary(plan);
+    const text = remainingOnly?.checked
+      ? remainingSummary(plan)
+      : summary(plan);
     const focusAtRequest = document.activeElement;
     try {
       await navigator.clipboard.writeText(text);
