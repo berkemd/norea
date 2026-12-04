@@ -59,6 +59,8 @@ const TR = {
   "Free download. Optional in-app subscription; see local terms in the App Store. Export your plan below before leaving this page.":
     "İndirmesi ücretsizdir. Uygulama içi abonelik isteğe bağlıdır; yerel koşulları App Store’da gör. Sayfadan ayrılmadan önce aşağıdan planını dışa aktar.",
   "Export reusable file": "Yeniden kullanılabilir dosyayı indir",
+  "Copy remaining shots": "Kalan çekimleri kopyala",
+  "Remaining shots": "Kalan çekimler",
   "Copy checklist": "Listeyi kopyala",
   "Print / Save PDF": "Yazdır / PDF kaydet",
   "Export includes your setup, products, notes and completion marks. Only share it with people you choose.":
@@ -245,6 +247,16 @@ export function createLocale(language) {
     t,
     cards: viewCards,
     summary: viewSummary,
+    remainingSummary: (plan) => {
+      const lines = [`${plan.title} — ${t("Remaining shots")}`, ""];
+      viewCards(plan).forEach((card, index) => {
+        if (!plan.completed.includes(card.id))
+          lines.push(
+            `[ ] ${index + 1}. ${card.product} — ${card.label}\n    ${card.prompt}`,
+          );
+      });
+      return lines.join("\n");
+    },
     progress,
     notes: (value) =>
       turkish ? `Çekim notları: ${value}` : `Shoot notes: ${value}`,

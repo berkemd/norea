@@ -63,7 +63,9 @@ async function check(page, path, action) {
     true,
   );
   assert.equal(await page.locator("#remaining-empty").isVisible(), true);
+  assert.equal(await page.locator("#copy").isDisabled(), true);
   await filter.uncheck();
+  assert.equal(await page.locator("#copy").isEnabled(), true);
   assert.equal(await visibleRows.count(), total);
   assert.equal(
     await marks.evaluateAll((nodes) => nodes.every((n) => n.checked)),
@@ -228,6 +230,31 @@ async function checkProductIdentity(page, path) {
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   assert.ok(copied.includes(`[x] 1. ${name} ${rowLabel(1)}`));
   assert.ok(copied.includes(`[x] 4. ${alternate} ${rowLabel(2)}`));
+  const remaining = page.locator("#remaining-only");
+  const copy = page.locator("#copy");
+  await remaining.check();
+  const remainingLabel =
+    path === "./" ? "Copy remaining shots" : "Kalan çekimleri kopyala";
+  assert.equal(await copy.innerText(), remainingLabel);
+  await copy.click();
+  const handoff = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(handoff.includes("[x]"), false);
+  assert.ok(handoff.includes(`[ ] 2. ${name} ${rowLabel(1)}`));
+  assert.ok(handoff.includes(`[ ] 3. ${alternate} ${rowLabel(2)}`));
+  assert.equal(handoff.match(/^\[ \]/gm).length, 4);
+  assert.deepEqual(await exportFile(), legacy);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async () => {
+      throw new Error("Test: clipboard unavailable");
+    };
+  });
+  await copy.click();
+  const manual = page.locator("#manual-copy textarea");
+  assert.equal(await manual.inputValue(), handoff);
+  await remaining.uncheck();
+  assert.equal(await manual.count(), 0);
+  await copy.click();
+  assert.equal(await manual.inputValue(), copied);
   await products.fill([alternate, name, "SKU-01"].join("\n"));
   await build.click();
   assert.equal(await products.getAttribute("aria-invalid"), "true");
