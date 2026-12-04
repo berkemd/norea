@@ -1,7 +1,9 @@
 // Serve the site locally, then run with Playwright and Chrome installed:
 // node tests/scrim-checklist-browser.cjs http://localhost:8000/scrim/shot-planner/
 const assert = require("node:assert/strict");
-const { readFile } = require("node:fs/promises");
+const { readFile, mkdtemp, rm } = require("node:fs/promises");
+const { tmpdir } = require("node:os");
+const { join } = require("node:path");
 const { chromium } = require("playwright");
 
 async function check(page, path, action) {
@@ -265,6 +267,39 @@ async function checkProductIdentity(page, path) {
   assert.deepEqual(distinct.completed, ["1:detail"]);
 }
 
+async function checkSavedShoots(page, path) {
+  await page.goto(new URL(path, process.argv[2]).href);
+  const folder = await mkdtemp(join(tmpdir(), "scrim-saved-shoots-"));
+  const summer = "Yaz: Çanta / 東京";
+  const examples = [
+    [summer.normalize("NFD"), "scrim-shot-plan-Yaz-Çanta-東京.json"],
+    ["Winter / Studio", "scrim-shot-plan-Winter-Studio.json"],
+    ["../???", "scrim-shot-plan.json"],
+    ["海".repeat(100), `scrim-shot-plan-${"海".repeat(48)}.json`],
+  ];
+  try {
+    for (const [title, name] of examples) {
+      await page.locator("#title").fill(title);
+      await page.locator("#products").fill("SKU-440");
+      await page.locator('#planner button[type="submit"]').click();
+      await page.locator("#shots input").first().check();
+      const pending = page.waitForEvent("download");
+      await page.locator("#export").click();
+      const download = await pending;
+      assert.equal(download.suggestedFilename(), name);
+      await download.saveAs(join(folder, name));
+    }
+    const choose = page.waitForEvent("filechooser");
+    await page.locator("#import").click();
+    await (await choose).setFiles(join(folder, examples[0][1]));
+    await page.locator("#apply-import").click();
+    assert.equal(await page.locator("#title").inputValue(), examples[0][0]);
+    assert.ok(await page.locator("#shots input").first().isChecked());
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+}
+
 async function run() {
   const browser = await chromium.launch({ channel: "chrome" });
   try {
@@ -289,6 +324,7 @@ async function run() {
       });
       try {
         await checkProductIdentity(mobile, path);
+        await checkSavedShoots(mobile, path);
       } finally {
         await mobile.close();
       }

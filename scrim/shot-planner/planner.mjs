@@ -493,7 +493,17 @@ function mountPlanner(draft) {
       );
       const a = document.createElement("a");
       a.href = url;
-      a.download = "scrim-shot-plan.json";
+      const words =
+        plan.title.normalize("NFC").match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*/gu) ??
+        [];
+      // Leave room for the extension even on filesystems with a 255-byte name limit.
+      const label = Array.from(words.join("-"))
+        .slice(0, 48)
+        .join("")
+        .replace(/-$/, "");
+      a.download = label
+        ? `scrim-shot-plan-${label}.json`
+        : "scrim-shot-plan.json";
       document.body.append(a);
       a.click();
       a.remove();
