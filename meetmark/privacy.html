@@ -34,9 +34,9 @@
   <body>
     <div class="wrap">
       <p class="mast"><svg class="pin" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#14183a"/><path d="M32 10c-9.4 0-17 7.4-17 16.6C15 38 32 54 32 54s17-16 17-27.4C49 17.4 41.4 10 32 10z" fill="#ff5a3c"/><circle cx="28.4" cy="26" r="5" fill="#14183a"/><circle cx="35.6" cy="26" r="5" fill="#14183a"/></svg> Meetmark</p>
-      <p class="slug">Privacy policy &middot; last updated 5 December 2026</p>
+      <p class="slug">Privacy policy &middot; last updated 7 December 2026</p>
       <h1>Privacy</h1>
-      <p>Meetmark has <strong>no account, no server of its own, no analytics and no advertising</strong>. We, the developer, receive no information about you, your plans or where you are.</p>
+      <p>Meetmark has <strong>no account, no server of its own, no analytics and no advertising</strong>. Meetmark does not send your plans, photos or location to the developer. The sections below explain the copies shared with other devices and apps.</p>
 
       <h2>Device storage</h2>
       <p>Your meeting plans (event, venue, meeting spots, times, notes), the photos you add of a spot, the pins you place, your display name and your settings are stored in the app on your phone. The Lock Screen widget reads a copy of the plan it shows from a keychain item that only Meetmark and its widget can open, kept on this phone only. Removing the app deletes its local plan and photo files. Device-only keychain items may remain after removal. Copies already shared with other people stay on their devices.</p>
@@ -47,14 +47,17 @@
       <h2>Crew Radar and plan updates between phones</h2>
       <p>When you open Crew Radar, your phone talks <strong>directly</strong> to nearby phones running Meetmark, over Bluetooth and peer-to-peer Wi-Fi (Apple's Multipeer Connectivity) and, on phones with Ultra Wideband, Apple's Nearby Interaction. No internet connection and no server are involved.</p>
       <ul>
-        <li>Phones exchange the display name you chose, a random one-time code and a token Apple's Nearby Interaction needs to measure distance.</li>
-        <li>A phone learns that another phone carries a plan <strong>only if it carries the same plan itself</strong>: plan identifiers are hashed with the random code, so strangers running Meetmark nearby never see your plans and never appear on your radar.</li>
-        <li>When two crew phones carry the same plan, the newer version is sent to the phone with the older one. A plan is never sent to a phone that does not already have it.</li>
+        <li>Nearby phones running Meetmark can receive your chosen display name, a random one-time code and, on supported devices, a token used by Apple's Nearby Interaction. Meetmark checks for a shared plan before showing a phone on the radar.</li>
+        <li>Phones exchange hashed plan identifiers to check for an active plan they already share. The app shows only phones that pass that check.</li>
+        <li>When two phones carry the same active plan, the phone with the older version can receive an update. Nearby updates cannot add a new plan or update a plan you have archived.</li>
       </ul>
-      <p>Radar works only while the app is open on both phones. Nothing about these sessions is stored after you close the radar.</p>
+      <p>Radar works only while the app is open on both phones. Radar keeps proximity information for the session. A newer plan accepted by another phone is saved in Meetmark on that phone.</p>
 
       <h2>Sharing</h2>
-      <p>A plan leaves your phone only when you share it yourself: as a QR code someone scans from your screen, a <em>.meetmark</em> file, a card picture, a Lock Screen wallpaper or plain text, sent through the share sheet to the app and people you pick. A QR code carries the plan without photos; a <em>.meetmark</em> file includes them.</p>
+      <p>You can share a plan as a QR code, a <em>.meetmark</em> file, a card picture, a Lock Screen wallpaper or plain text. You choose who can scan the code or where the share sheet sends the copy. A QR code carries the plan without photos; a <em>.meetmark</em> file includes them.</p>
+
+      <h2>Calendar</h2>
+      <p>In versions that offer Add to Calendar, the button opens Apple's event editor with your plan title, venue, time, plan details and a link back to Meetmark. The editor may also include a reminder. You choose whether to save the event and which calendar to use. Events saved in a synced or shared calendar follow that calendar's settings. Meetmark does not request access to read your calendar.</p>
 
       <h2>Purchases</h2>
       <p>Meetmark Plus and the Event Pass are bought through Apple's App Store. Apple handles payment and tells the app only which purchases are active on your Apple Account. We do not receive your name, email address or payment details.</p>
@@ -70,7 +73,7 @@
       <p>Each permission is asked for at the moment you use the feature that needs it, and every feature that does not need it keeps working without it.</p>
 
       <h2>Children</h2>
-      <p>Meetmark is a planning tool for a general audience and is not directed to children. It collects no information from anyone, including children.</p>
+      <p>Meetmark is a planning tool for a general audience and is not directed to children. The same app data practices apply to everyone.</p>
 
       <h2>Changes and contact</h2>
       <p>If this policy changes, the new text and date will be published on this page. Questions: <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>.</p>
