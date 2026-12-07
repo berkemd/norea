@@ -47,7 +47,7 @@
       <h2>Crew Radar and plan updates between phones</h2>
       <p>When you open Crew Radar, your phone talks <strong>directly</strong> to nearby phones running Meetmark, over Bluetooth and peer-to-peer Wi-Fi (Apple's Multipeer Connectivity) and, on phones with Ultra Wideband, Apple's Nearby Interaction. No internet connection and no server are involved.</p>
       <ul>
-        <li>Nearby phones running Meetmark can receive your chosen display name, a random one-time code and, on supported devices, a token used by Apple's Nearby Interaction. Meetmark checks for a shared plan before showing a phone on the radar.</li>
+        <li>Nearby phones running Meetmark first exchange temporary identifiers and proofs derived from active plans. After Meetmark finds a shared active plan, the phones can exchange your chosen display name and, on supported devices, a token used by Apple’s Nearby Interaction.</li>
         <li>Phones exchange hashed plan identifiers to check for an active plan they already share. The app shows only phones that pass that check.</li>
         <li>When two phones carry the same active plan, the phone with the older version can receive an update. Nearby updates cannot add a new plan or update a plan you have archived.</li>
       </ul>
