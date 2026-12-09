@@ -170,7 +170,7 @@
 
       <h1>Eidos — Privacy Policy</h1>
       <p class="tag">
-        Last updated 20 November 2026. Separate sections cover the browser
+        Last updated 10 December 2026 (covers Eidos 2.3). Separate sections cover the browser
         worksheet, the released Eidos app, and a planned update clearly marked
         below.
       </p>
@@ -199,17 +199,14 @@
       </p>
       <h2>The Eidos app</h2>
       <div class="kutu">
-        <p>
-          <strong
-            >The Eidos app has no account, no server and no analytics. It makes
-            no network requests of its own. It asks for one optional device
-            permission, notifications, and only if you turn on the weekly
-            reminder (version 1.3.2 and later). The only outside service
-            involved is Apple's App Store, if you choose to buy Eidos
-            Pro.</strong
-          >
-        </p>
-      </div>
+          <p>
+            <strong>The Eidos app has no account, no server and no analytics. It makes
+            no network requests of its own and sends nothing to Norea Studio or to
+            any third-party AI. Every optional permission below is requested only when
+            you tap the feature that needs it. The only outside service involved is
+            Apple's App Store, if you choose to buy Eidos Pro.</strong>
+          </p>
+        </div>
 
       <h2>What Eidos stores, and where</h2>
       <p>
@@ -258,22 +255,55 @@
         </li>
       </ul>
 
-      <h2>Device permissions</h2>
-      <p>
-        One, and it is optional: notifications, from version 1.3.2. Eidos asks
-        only when you tap <em>Remind me weekly</em>; it is never requested at
-        launch. The weekly reminder is a local notification scheduled on your
-        device. Eidos does not register for push notifications, no device token
-        is created and nothing is sent anywhere. If you decline, everything else
-        works the same, and you can turn the reminder off in the app or in
-        Settings at any time. Attaching a PDF uses the system file picker, which
-        needs no permission. Eidos contains no usage-description strings for
-        camera, microphone, location, contacts, photos, health, or tracking,
-        because it uses none of those. There is no advertising identifier and no
-        App Tracking Transparency prompt, because there is nothing to track.
-      </p>
+      <h2>Device permissions (all optional)</h2>
+        <ul>
+          <li><strong>Notifications</strong> — only if you turn on the weekly
+          reminder. It is a local notification scheduled on your device; Eidos does
+          not register for push notifications and no device token is created.</li>
+          <li><strong>Microphone and Speech Recognition</strong> (Eidos 2.3 and later)
+          — only when you tap <em>Dictate win</em>. Dictation is offered only on
+          devices and languages where Apple's speech recognition runs entirely on
+          the device; Eidos requires on-device recognition, so audio is never sent
+          to Apple's or anyone's servers. Audio is not recorded or stored; only the
+          text you choose to save is kept.</li>
+          <li><strong>Face ID / Touch ID / passcode</strong> (2.3 and later) — only if
+          you turn on App Lock. The check is performed by iOS; Eidos never receives
+          biometric data.</li>
+          <li><strong>Photos (screenshot reading)</strong> (2.3 and later) — when you
+          tap <em>Read screenshot</em>, the system photo picker lets you choose one
+          image; Eidos gets access to that image only, without a library
+          permission. Text is recognised on the device with Apple's Vision
+          framework, person names can be masked on the device, and the image itself
+          is not stored.</li>
+        </ul>
+        <p>
+          If you decline any permission, everything else works the same. Eidos has no
+          advertising identifier and no App Tracking Transparency prompt, because
+          there is nothing to track.
+        </p>
 
-      <h2>The consent ledger</h2>
+        <h2>System features on your device</h2>
+        <ul>
+          <li><strong>Widgets and Control Center</strong> — a small summary (win
+          count, review countdown, coverage and, unless App Lock is on, the title of
+          your latest win) is stored in your device's keychain so the widget can show
+          it. It never leaves the device.</li>
+          <li><strong>Siri and Shortcuts</strong> — a win you dictate to Siri is held
+          in the app's local queue until Eidos files it. Apple's Siri handles the
+          speech under Apple's own privacy terms.</li>
+          <li><strong>Spotlight</strong> — win titles and topics are indexed in your
+          device's private Spotlight index so you can search them. When App Lock is
+          on, Eidos removes its items from Spotlight.</li>
+          <li><strong>On-device writing</strong> — on devices with Apple Intelligence,
+          review prose is written by Apple's on-device model; nothing is sent to a
+          server.</li>
+        </ul>
+        <p>
+          <em>Erase everything</em> in the Privacy tab deletes all records together
+          with pending Siri wins, Spotlight items, widget snapshots and undo backups.
+        </p>
+
+        <h2>The consent ledger</h2>
       <p>
         The permissions on the Fidelity screen are Eidos's own, internal to the
         app: they describe which of your own evidence sources the fidelity
