@@ -260,8 +260,16 @@
           <li><strong>Notifications</strong> — only if you turn on the weekly
           reminder. It is a local notification scheduled on your device; Eidos does
           not register for push notifications and no device token is created.</li>
+          <li><strong>Calendar</strong> (Eidos 2.3 and later) — only when you choose
+          <em>From my calendar</em> or <em>Find wins in my calendar</em>. Eidos asks for
+          full (read) access because iOS offers no read-only level; it never creates,
+          changes or deletes an event. The titles and times of the last 12 months are
+          read and grouped on your device to suggest the work that took your time;
+          nothing from your calendar is uploaded, shared or sent to any AI service.
+          Only the suggestions you keep (a title and a date range) are stored, in the
+          app's local storage.</li>
           <li><strong>Microphone and Speech Recognition</strong> (Eidos 2.3 and later)
-          — only when you tap <em>Dictate win</em>. Dictation is offered only on
+          — only when you tap the microphone (<em>Say a win</em> or <em>Tell it</em>). Dictation is offered only on
           devices and languages where Apple's speech recognition runs entirely on
           the device; Eidos requires on-device recognition, so audio is never sent
           to Apple's or anyone's servers. Audio is not recorded or stored; only the
