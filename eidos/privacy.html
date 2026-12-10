@@ -170,7 +170,7 @@
 
       <h1>Eidos — Privacy Policy</h1>
       <p class="tag">
-        Last updated 10 December 2026 (covers Eidos 2.3). Separate sections cover the browser
+        Last updated 10 December 2026 (covers Eidos through 2.4). Separate sections cover the browser
         worksheet, the released Eidos app, and a planned update clearly marked
         below.
       </p>
@@ -215,9 +215,11 @@
         purpose you set for a summary, interview answers and the legacy model
         settings. PDFs you attach are chosen with the system file picker and
         copied into the app's container; Eidos never reads other files. Each
-        time you share a summary, Eidos keeps a private history of when it
-        happened, how many examples and which fields were included — never who
-        received it.
+        time you share a summary on older versions, Eidos keeps a private
+        history of when it happened, how many examples and which fields were
+        included. It never records who received it. Version 2.4 retains any
+        existing history and keeps an on-device undo copy when you restore an
+        archive over existing work.
       </p>
 
       <h2 id="planned-update">
@@ -266,8 +268,16 @@
           changes or deletes an event. The titles and times of the last 12 months are
           read and grouped on your device to suggest the work that took your time;
           nothing from your calendar is uploaded, shared or sent to any AI service.
-          Only the suggestions you keep (a title and a date range) are stored, in the
-          app's local storage.</li>
+          In version 2.4, after you grant access, Eidos refreshes the local
+          candidate list when the app returns to the foreground. It keeps the
+          candidate title, date range, event count and total time on the device,
+          before you decide which candidates to turn into wins.</li>
+          <li><strong>Reminders</strong> (2.4 and later) — only if you grant access
+          from <em>Find wins in Reminders</em>. Eidos reads completed reminders
+          and their completion dates to suggest wins. It may refresh those
+          candidates when you return to the app. The titles and dates are stored
+          in the local candidate list until you decide what to keep. Eidos never
+          creates or changes a reminder and does not transfer this data.</li>
           <li><strong>Microphone and Speech Recognition</strong> (Eidos 2.3 and later)
           — only when you tap the microphone (<em>Say a win</em> or <em>Tell it</em>). Dictation is offered only on
           devices and languages where Apple's speech recognition runs entirely on
@@ -278,11 +288,11 @@
           you turn on App Lock. The check is performed by iOS; Eidos never receives
           biometric data.</li>
           <li><strong>Photos (screenshot reading)</strong> (2.3 and later) — when you
-          tap <em>Read screenshot</em>, the system photo picker lets you choose one
-          image; Eidos gets access to that image only, without a library
-          permission. Text is recognised on the device with Apple's Vision
-          framework, person names can be masked on the device, and the image itself
-          is not stored.</li>
+          tap <em>Read screenshot</em>, the system photo picker grants access to
+          the images you choose, up to eight at once in version 2.4. Eidos
+          reads text with Apple's Vision framework on the device. Recognised
+          text can be kept locally as a candidate, with on-device masking for
+          person names. The source images are not retained.</li>
         </ul>
         <p>
           If you decline any permission, everything else works the same. Eidos has no
@@ -293,7 +303,7 @@
         <h2>System features on your device</h2>
         <ul>
           <li><strong>Widgets and Control Center</strong> — a small summary (win
-          count, review countdown, coverage and, unless App Lock is on, the title of
+          count, review countdown and, unless App Lock is on, the title of
           your latest win) is stored in your device's keychain so the widget can show
           it. It never leaves the device.</li>
           <li><strong>Siri and Shortcuts</strong> — a win you dictate to Siri is held
@@ -307,8 +317,8 @@
           server.</li>
         </ul>
         <p>
-          <em>Erase everything</em> in the Privacy tab deletes all records together
-          with pending Siri wins, Spotlight items, widget snapshots and undo backups.
+          <em>Erase everything</em> in Settings (Privacy on older versions) deletes all records together
+          with candidates, pending Siri wins, Spotlight items, widget snapshots and local undo backups.
         </p>
 
         <h2>The consent ledger</h2>
@@ -328,9 +338,9 @@
         when you send it through the iOS share sheet, to the app and person you
         choose. Eidos contains no analytics SDK, no crash reporter, no
         advertising identifier, and no code that contacts Norea Studio or any
-        third party. The composition and judging that the app performs run
-        on-device and deterministically; no model provider is contacted and no
-        API key exists.
+        third party. Composition runs on-device. On compatible devices, Apple's
+        on-device language model may help write a document. Eidos never calls
+        a cloud model.
       </p>
 
       <h2>What Norea Studio receives</h2>
@@ -346,7 +356,7 @@
         from Apple's signed transaction data checked on the device, whether Pro
         is active. Apple provides developers with sales reports that do not
         identify you. Manage or cancel the subscription in your Apple Account
-        settings. If Pro ends, nothing you saved is hidden, locked or deleted.
+        settings. Your recorded wins remain yours if Pro ends.
       </p>
 
       <p>
@@ -354,8 +364,9 @@
         one-time Lifetime purchase. The offer and price come from the App Store.
         Restore Purchases checks existing eligible purchases; erasing local work
         does not cancel a subscription or erase Apple's purchase history. If Pro
-        is no longer active, existing work remains readable, editable and
-        shareable; free limits apply when adding new items.
+        is no longer active, your wins remain readable, editable and shareable.
+        In version 2.4, a document's first section and the full 1:1 agenda are
+        free. Pro opens complete documents and their export.
       </p>
 
       <h2>Personas</h2>
