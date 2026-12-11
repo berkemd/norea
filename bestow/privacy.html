@@ -62,11 +62,10 @@ if any code that could read the whole address book appears in the app.</p>
 <p>The people you added, the noticings you wrote, the occasions, your gift
 lists (names, prices, stages and notes) and your budget ranges. They are held in
 one file inside the app&rsquo;s own container, encrypted by iOS with your device
-passcode (<code>completeFileProtectionUntilFirstUserAuthentication</code>):
-after the device restarts, the file cannot be read by anything until you unlock
-it for the first time. Bestow uses this class rather than the strictest one so
-that reminders can still be planned while the screen is locked. A copy of the
-last valid version is kept next to it so a damaged file can be recovered.</p>
+passcode. The app applies complete file protection to the notebook and its
+recovery copies. When iOS makes protected data unavailable after locking,
+Bestow waits for the device to be unlocked before reading or changing the
+notebook. A recovery copy keeps the last valid version.</p>
 <p>If you turn on the optional lock, opening Bestow also asks for Face ID, Touch
 ID or your passcode.</p>
 
@@ -89,11 +88,9 @@ gift ideas. This runs entirely on the device with Apple&rsquo;s on-device model;
 your notes are not sent to Apple, to us or to anyone else.</p>
 
 <h2>Purchases</h2>
-<p>Bestow Plus is offered as a one-time lifetime purchase or as a yearly
-auto-renewing subscription. Both are handled by Apple through StoreKit and
-verified cryptographically on the device. Payment, renewal and cancellation are
-managed in your Apple Account; Bestow receives no payment or personal data, only
-whether Plus is active.</p>
+<p>Bestow Plus is a one-time lifetime purchase. Apple handles payment through
+StoreKit. Bestow verifies the entitlement on the device. Earlier Bestow Unlimited
+purchases include Plus and can be restored in Settings.</p>
 
 <h2>Backup</h2>
 <p>The backup is a file you create and place yourself. It never passes through
