@@ -40,6 +40,35 @@ code{background:var(--kart);border:1px solid var(--cizgi);border-radius:5px;padd
 .mark{display:block;width:56px;height:56px;margin:0 0 18px}
 footer{margin-top:56px;color:var(--soluk);opacity:.7;font-size:.84rem}
 </style>
+<style>
+  a.store-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    min-height: 46px;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0.6em 1.1em;
+    margin: 1rem 0;
+    border-radius: 12px;
+    background: #143f42;
+    color: white;
+    border: 1px solid #87c8be;
+    font:
+      600 16px/1.4 system-ui,
+      sans-serif;
+    text-decoration: none;
+  }
+  a.store-return:hover {
+    background: #21585b;
+    color: white;
+    text-decoration: underline;
+  }
+  a.store-return:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -5px;
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -53,6 +82,11 @@ footer{margin-top:56px;color:var(--soluk);opacity:.7;font-size:.84rem}
 
 <h1>Cusp</h1>
 <p class="tag">Start, finish, or let go.</p>
+<a class="store-return" lang="en" href="https://apps.apple.com/app/id6804340506" aria-label="View on the App Store · Cusp">
+  View on the App Store
+  <span aria-hidden="true">↗</span>
+</a>
+
 
 <p>Most task apps give you two states: not done, and done. That is not how work
 actually ends. A great deal of it is neither finished nor forgotten — it just
