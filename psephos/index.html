@@ -18,9 +18,43 @@ td,th{border-bottom:1px solid #e2dfd6;padding:6px 14px 6px 0;text-align:left}
 .lead{font-size:1.02rem;color:#333}
 .note{border-left:3px solid #5c59a8;padding-left:14px;color:#3d3c37}
 figure{margin:22px 0}
-figcaption{font-size:.86rem;color:#6a695f;margin-top:6px}</style></head><body><div class="wrap">
+figcaption{font-size:.86rem;color:#6a695f;margin-top:6px}</style><style>
+  a.store-return {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65em;
+    min-height: 46px;
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0.6em 1.1em;
+    margin: 1rem 0;
+    border-radius: 12px;
+    background: #143f42;
+    color: white;
+    border: 1px solid #87c8be;
+    font:
+      600 16px/1.4 system-ui,
+      sans-serif;
+    text-decoration: none;
+  }
+  a.store-return:hover {
+    background: #21585b;
+    color: white;
+    text-decoration: underline;
+  }
+  a.store-return:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -5px;
+  }
+</style>
+</head><body><div class="wrap">
 <h1>Psephos</h1>
 <p class="lead">Count ranked ballots by first choices and the answer looks clear. Count the same ballots another way — just as reasonable, just as ordinary — and someone else wins. That is not a bug in the counting. It is a fact about voting, and this app is built around it.</p>
+<a class="store-return" lang="en" href="https://apps.apple.com/app/id6806310583" aria-label="View on the App Store · Psephos">
+  View on the App Store
+  <span aria-hidden="true">↗</span>
+</a>
+
 
 <h2>What it does differently</h2>
 
@@ -58,7 +92,7 @@ figcaption{font-size:.86rem;color:#6a695f;margin-top:6px}</style></head><body><d
 <p>One line: the verdict, and the winner’s name only when the rules agree. The watch performs no count of its own — the same ballots counted twice on two devices could show two answers, and that would end trust in both.</p>
 
 <h2>Nothing is collected</h2>
-<p>A secret ballot is only secret if nobody gathers it. There is no account, no room, no invite link and no server. There is no field that ties a ballot to a person, and there cannot be. No network code of any kind, no permissions requested, no analytics, no ads. Each of those lines is a build gate that fails the build if it stops being true — see <a href="/psephos/privacy">Privacy</a>.</p>
+<p>A secret ballot is only secret if nobody gathers it. There is no account, no room, no invite link and no server. There is no field that ties a ballot to a person, and there cannot be. No network code of any kind, no permissions requested, no analytics, no ads. Each of those lines is a build gate that fails the build if it stops being true — see <a href="privacy.html">Privacy</a>.</p>
 
 <h2>What it is for</h2>
 <p>A board election, a hiring shortlist, a book club, a classroom, or the study of a real ballot. It is not affiliated with any electoral body and does not conduct or certify any official election.</p>
@@ -71,5 +105,5 @@ figcaption{font-size:.86rem;color:#6a695f;margin-top:6px}</style></head><body><d
 
 <p class="lead" style="margin-top:34px">A <em>psephos</em> was the pebble an Athenian dropped in a jar. The pebble is the easy part. What you do with the jar is the whole argument.</p>
 
-<div class="lang"><a href="/">norea.studio</a> · <a href="/psephos/privacy">Privacy</a> · <a href="/psephos/support">Support</a></div>
+<div class="lang"><a href="../">norea.studio</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></div>
 </div></body></html>
