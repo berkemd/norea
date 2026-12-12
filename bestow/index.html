@@ -12,11 +12,8 @@
 <meta property="og:image" content="https://berkemd.github.io/norea/bestow/og.png">
 <meta property="og:url" content="https://berkemd.github.io/norea/bestow/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&display=swap">
 <style>
-body{background:#ECEAE3;color:#2B3040;font-family:Lora,Georgia,"Times New Roman",serif;line-height:1.72;margin:0}
+body{background:#ECEAE3;color:#2B3040;font-family:Georgia,"Times New Roman",serif;line-height:1.72;margin:0}
 .wrap{max-width:672px;margin:0 auto;padding:60px 24px 96px}
 h1{font-size:1.62rem;margin:0 0 8px;color:#2B3040;font-weight:600;line-height:1.3}
 h2{font-size:1.02rem;margin:40px 0 6px;color:#2B3040;font-weight:600;letter-spacing:.01em}
@@ -65,8 +62,99 @@ ul,ol{padding-left:20px}
     outline-offset: -5px;
   }
 </style>
+<style>
+[data-preview] {
+  --accent: #135646;
+  background: #f0f5ee;
+  color: #192e24;
+  padding: clamp(16px, 4vw, 30px);
+  margin: 28px 0;
+  border-radius: 20px;
+  border: 1px solid #cddbcc;
+  font: 1rem/1.5 system-ui;
+  overflow-wrap: anywhere;
+}
+[data-preview="bestow"] {
+  --accent: #753b38;
+  background: #fcf1ea;
+  color: #462322;
+  border-color: #e7cfc1;
+}
+[data-preview] h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font:
+    600 1.5rem/1.25 Georgia,
+    serif;
+  color: inherit;
+}
+[data-preview] p {
+  margin: 12px 0 18px;
+  color: inherit;
+}
+[data-preview] div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  align-items: end;
+  gap: 14px;
+}
+[data-preview] label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  min-width: 0;
+}
+[data-preview] input,
+[data-preview] button {
+  display: block;
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;
+  border: 1px solid #827c73;
+  border-radius: 10px;
+  padding: 10px;
+  min-height: 48px;
+  background: white;
+  color: #201f1e;
+  margin-top: 5px;
+}
+[data-preview] button {
+  margin: 18px 0 8px;
+  cursor: pointer;
+  font-weight: 650;
+  background: var(--accent);
+  color: white;
+  border: none;
+}
+[data-preview] :focus-visible {
+  outline: 3px solid #1761ad;
+  outline-offset: 3px;
+}
+[data-preview] small {
+  display: block;
+  font-size: 0.85rem;
+}
+[data-preview] output:not(:empty) {
+  display: block;
+  font-weight: 650;
+  font-size: 1.15rem;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
+[data-preview] a:not([hidden]) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--accent);
+  font-weight: 650;
+  text-decoration: underline;
+}
+</style>
+<script defer src="../decision-preview.js"></script>
 </head><body><div class="wrap">
-<img class="marka" src="/norea/bestow/marka.png" alt="Bestow" width="1266" height="300">
+<img class="marka" src="./marka.png" alt="Bestow" width="1266" height="300">
 <h1 class="gizli">Bestow</h1>
 
 <h1>A good gift is not a product. It is proof of attention.</h1>
@@ -103,6 +191,8 @@ it is an accusation. Bestow counts backwards from the acquisition:</p>
 </table>
 <p>If the occasion is too close for any of it, Bestow tells you that instead of
 suggesting something that cannot arrive in time.</p>
+
+<section hidden data-preview="bestow"></section>
 
 <h2>What was measured</h2>
 <p>Every rule is checked by a second implementation that shares no constants
