@@ -36,7 +36,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 <div class="wrap">
   <p class="back"><a href="https://berkemd.github.io/wristsuite/voxwhisper/index.html">← VoxWhisper</a></p>
   <h1>Privacy Policy / Gizlilik Politikası</h1>
-  <p class="lang"><em>Last updated / Son güncelleme: December 14, 2026 · 14 Aralık 2026</em><br>
+  <p class="lang"><em>Last updated / Son güncelleme: December 21, 2026 · 21 Aralık 2026</em><br>
   English below, Türkçesi aşağıda, Deutsch weiter unten, 日本語は最後にあります。
   All four versions say the same thing; if they ever differ, the English text is
   the reference. /
@@ -46,10 +46,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   4つの版は同じ内容です。相違が生じた場合は英語版を基準とします。</p>
 
   <h2 id="en" style="border-top:none;padding-top:0">English</h2>
-  <p>Version 2.3 and earlier can sync text notes through your personal iCloud account. Audio transfers directly between your paired devices. The storage and permission details below describe version 2.3.2. Earlier versions keep their own transcription limits.</p>
-  <h3>Recordings, text and legacy iCloud copies</h3>
-  <p>VoxWhisper records and saves audio locally. The paired Apple Watch can copy a recording directly to the iPhone over WatchConnectivity. The iPhone app uses Apple’s on-device Speech framework on compatible devices for free full transcription. iOS may download a speech model from Apple. Audio and transcripts stay on the device when the app processes them. watchOS handles system dictation under Apple’s privacy policy.</p>
-  <p>VoxWhisper stores recordings, transcripts, drafts and text notes locally and excludes their current storage folders from device backups. Upgraded installations can retain copies written by earlier versions, including copies in system preferences. Earlier versions automatically synced text notes through your Apple Account’s iCloud key-value store. This version preserves local notes and can import previously cached copies from the same account. Earlier copies in your Apple Account remain there.</p>
+  <p>VoxWhisper syncs text notes between your devices through your personal iCloud account (iCloud key-value store). Audio transfers directly between your paired devices. The storage and permission details below describe version 2.3.4.</p>
+  <h3>Recordings, text and iCloud note sync</h3>
+  <p>VoxWhisper records and saves audio locally. The paired Apple Watch can copy a recording directly to the iPhone over WatchConnectivity. The iPhone app uses Apple’s on-device Speech framework on compatible devices for free full transcription. iOS may download a speech model from Apple. Audio and transcripts stay on the device when the app processes them. watchOS handles system dictation under Apple’s privacy policy. If a compatible speech model is already installed, live captions are created on the device during recording. Live captions do not download a model during recording.</p>
+  <p>VoxWhisper stores recordings, transcripts and drafts locally and excludes their storage folders from device backups. Text notes are kept locally and also synced automatically through your Apple Account’s iCloud key-value store, so they appear on your other devices signed in to the same account. Deleted notes are removed from iCloud as well. Apple limits this store in size; notes over the limit stay on the device. Audio is never uploaded to iCloud by the app. Signing out or switching Apple Accounts stops sync for the previous account.</p>
   <h3>Permissions and sharing</h3>
   <ul>
     <li>Microphone access records audio. Speech Recognition permission enables transcription.</li>
@@ -83,7 +83,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     <li><strong>Speech Recognition permission</strong> (iPhone app 1.9 or later)
     — consent, granted and revocable the same way. Transcription runs on your
     iPhone; we do not receive or process the audio or the text.</li>
-    <li>Older iCloud copies of text notes are managed under your Apple Account by Apple.</li>
+    <li>iCloud copies of text notes are managed under your Apple Account by Apple.</li>
     <li><strong>If you email us</strong> — we process your address and whatever
     you write, in order to answer you. Legal basis: GDPR Art. 6(1)(b) (steps
     taken at your request) and Art. 6(1)(f) (our legitimate interest in
@@ -147,7 +147,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     and Türkiye has no EU adequacy decision. That transfer happens because you
     chose to contact us and is necessary to answer you (GDPR Art. 49(1)(b)). We
     use it for nothing else and pass it to nobody.</li>
-    <li>Older iCloud copies of text notes are managed under your Apple Account by Apple.</li>
+    <li>iCloud copies of text notes are managed under your Apple Account by Apple.</li>
   </ul>
 
   <h2 id="children-en">Children</h2>
@@ -164,10 +164,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
 
   <h2 id="tr">Türkçe</h2>
-  <p>2.3 ve önceki sürümler metin notlarını kişisel iCloud hesabınızla eşitleyebilir. Ses kayıtları eşlenmiş cihazlar arasında doğrudan aktarılır. Aşağıdaki saklama ve izin açıklamaları 2.3.2 sürümünü kapsar. Önceki sürümlerde kendi transkript sınırları geçerlidir.</p>
-  <h3>Kayıtlar, metin ve önceki iCloud kopyaları</h3>
-  <p>VoxWhisper sesi cihaza kaydeder. Eşlenmiş Apple Watch, ses kaydını WatchConnectivity ile doğrudan iPhone’a kopyalayabilir. iPhone uygulaması uyumlu cihazlarda Apple’ın cihaz içi Speech çerçevesiyle ücretsiz tam transkript oluşturur. iOS, konuşma modelini Apple’dan indirebilir. Uygulama işlerken ses ve metin cihazda kalır. Sistem diktesini Apple’ın gizlilik politikası kapsamında watchOS işler.</p>
-  <p>VoxWhisper kayıtları, transkriptleri, taslakları ve metin notlarını cihazda saklar. Güncel saklama klasörleri cihaz yedeği dışında kalır. Yükseltilen kurulumlarda önceki sürümlerin sistem tercihlerindeki kopyaları kalabilir. Önceki sürümler metin notlarını Apple Hesabındaki iCloud anahtar-değer deposuyla otomatik eşitliyordu. Bu sürüm cihazdaki notları korur ve aynı hesabın önceden önbelleğe alınmış kopyalarını içe aktarabilir. Apple Hesabındaki önceki kopyalar orada kalır.</p>
+  <p>VoxWhisper metin notlarını kişisel iCloud hesabınızla (iCloud anahtar-değer deposu) cihazlarınız arasında eşitler. Ses kayıtları eşlenmiş cihazlar arasında doğrudan aktarılır. Aşağıdaki saklama ve izin açıklamaları 2.3.4 sürümünü kapsar.</p>
+  <h3>Kayıtlar, metin ve iCloud not eşitleme</h3>
+  <p>VoxWhisper sesi cihaza kaydeder. Eşlenmiş Apple Watch, ses kaydını WatchConnectivity ile doğrudan iPhone’a kopyalayabilir. iPhone uygulaması uyumlu cihazlarda Apple’ın cihaz içi Speech çerçevesiyle ücretsiz tam transkript oluşturur. iOS, konuşma modelini Apple’dan indirebilir. Uygulama işlerken ses ve metin cihazda kalır. Sistem diktesini Apple’ın gizlilik politikası kapsamında watchOS işler. Uyumlu konuşma modeli önceden yüklüyse kayıt sırasında cihaz üzerinde canlı döküm görünür. Canlı döküm kayıt sırasında model indirmez.</p>
+  <p>VoxWhisper kayıtları, transkriptleri ve taslakları cihazda saklar; saklama klasörleri cihaz yedeği dışında kalır. Metin notları cihazda tutulur ve ayrıca Apple Hesabınızın iCloud anahtar-değer deposuyla otomatik eşitlenir; aynı hesapla giriş yapmış diğer cihazlarınızda görünür. Silinen notlar iCloud’dan da kaldırılır. Apple bu depoya boyut sınırı koyar; sınırı aşan notlar yalnızca cihazda kalır. Uygulama sesi iCloud’a yüklemez. Oturumu kapatmak veya Apple Hesabını değiştirmek önceki hesabın eşitlemesini durdurur.</p>
   <h3>İzinler ve paylaşım</h3>
   <ul>
     <li>Mikrofon izni ses kaydını sağlar. Konuşma Tanıma izni transkript oluşturmak için kullanılır.</li>
@@ -201,7 +201,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     <li><strong>Konuşma tanıma izni</strong> (iPhone uygulaması 1.9 ve sonrası)
     — aynı şekilde verilen ve geri alınabilen rıza. Yazıya çevirme iPhone'unda
     yapılır; sesi de metni de biz almayız, işlemeyiz.</li>
-    <li>Metin notlarının eski iCloud kopyalarını Apple, Apple Hesabın kapsamında yönetir.</li>
+    <li>Metin notlarının iCloud kopyalarını Apple, Apple Hesabın kapsamında yönetir.</li>
     <li><strong>Bize e-posta yazarsan</strong> — sana yanıt verebilmek için
     adresini ve yazdıklarını işleriz. Dayanak: KVKK m.5/2-(c) (sözleşmenin
     kurulması veya ifasıyla doğrudan ilgili olma) ve m.5/2-(f) (meşru menfaat);
@@ -269,7 +269,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     için gerçekleşir ve sana yanıt verebilmek için gereklidir (GDPR m.49(1)(b);
     KVKK m.9 kapsamında açık rızana dayanan aktarım). Başka hiçbir amaçla
     kullanılmaz, kimseye verilmez.</li>
-    <li>Metin notlarının eski iCloud kopyalarını Apple, Apple Hesabın kapsamında yönetir.</li>
+    <li>Metin notlarının iCloud kopyalarını Apple, Apple Hesabın kapsamında yönetir.</li>
   </ul>
 
   <h2 id="children-tr">Çocuklar</h2>
@@ -286,10 +286,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
 
   <h2 id="de">Deutsch</h2>
-  <p>Version 2.3 und ältere Versionen können Textnotizen über Ihren persönlichen iCloud-Account synchronisieren. Audioaufnahmen werden direkt zwischen den gekoppelten Geräten übertragen. Die folgenden Angaben zur Speicherung und zu Berechtigungen gelten für Version 2.3.2. Für ältere Versionen gelten deren Transkriptionsgrenzen.</p>
-  <h3>Aufnahmen, Text und frühere iCloud-Kopien</h3>
-  <p>VoxWhisper speichert Audio lokal. Die gekoppelte Apple Watch kann eine Aufnahme über WatchConnectivity direkt auf das iPhone kopieren. Auf kompatiblen Geräten erstellt die iPhone-App vollständige Transkripte kostenlos mit Apples lokalem Speech-Framework. iOS kann das Sprachmodell von Apple laden. Audio und Text bleiben bei der Verarbeitung auf dem Gerät. Für die Systemdiktierfunktion von watchOS gilt Apples Datenschutzrichtlinie.</p>
-  <p>Aufnahmen, Transkripte, Entwürfe und Textnotizen werden lokal gespeichert. Die aktuellen Speicherordner sind von Gerätesicherungen ausgeschlossen. Bei aktualisierten Installationen können alte Kopien in den Systemeinstellungen verbleiben. Frühere Versionen synchronisierten Textnotizen über den iCloud-Schlüssel-Wert-Speicher Ihres Apple Accounts. Diese Version behält lokale Notizen und kann zwischengespeicherte Kopien desselben Accounts übernehmen. Frühere Kopien in Ihrem Apple Account bleiben dort.</p>
+  <p>VoxWhisper synchronisiert Textnotizen über Ihren persönlichen iCloud-Account (iCloud-Schlüssel-Wert-Speicher) zwischen Ihren Geräten. Audioaufnahmen werden direkt zwischen den gekoppelten Geräten übertragen. Die folgenden Angaben zur Speicherung und zu Berechtigungen gelten für Version 2.3.4.</p>
+  <h3>Aufnahmen, Text und iCloud-Notizsynchronisierung</h3>
+  <p>VoxWhisper speichert Audio lokal. Die gekoppelte Apple Watch kann eine Aufnahme über WatchConnectivity direkt auf das iPhone kopieren. Auf kompatiblen Geräten erstellt die iPhone-App vollständige Transkripte kostenlos mit Apples lokalem Speech-Framework. iOS kann das Sprachmodell von Apple laden. Audio und Text bleiben bei der Verarbeitung auf dem Gerät. Für die Systemdiktierfunktion von watchOS gilt Apples Datenschutzrichtlinie. Ist ein kompatibles Sprachmodell bereits installiert, zeigt die App während der Aufnahme Live-Untertitel auf dem Gerät an. Während der Aufnahme wird dafür kein Modell heruntergeladen.</p>
+  <p>Aufnahmen, Transkripte und Entwürfe werden lokal gespeichert; ihre Speicherordner sind von Gerätesicherungen ausgeschlossen. Textnotizen bleiben lokal und werden zusätzlich automatisch über den iCloud-Schlüssel-Wert-Speicher Ihres Apple Accounts synchronisiert, sodass sie auf Ihren anderen Geräten mit demselben Account erscheinen. Gelöschte Notizen werden auch aus iCloud entfernt. Apple begrenzt die Größe dieses Speichers; Notizen über dem Limit bleiben nur auf dem Gerät. Audio lädt die App nicht in iCloud hoch. Abmelden oder ein Accountwechsel beendet die Synchronisierung für den früheren Account.</p>
   <h3>Berechtigungen und Teilen</h3>
   <ul>
     <li>Der Mikrofonzugriff dient der Audioaufnahme. Die Freigabe der Spracherkennung ermöglicht Transkripte.</li>
@@ -327,7 +327,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     <li><strong>Berechtigung zur Spracherkennung</strong> (iPhone-App ab 1.9) —
     Einwilligung, ebenso erteilt und widerrufbar. Die Transkription läuft auf
     Ihrem iPhone; wir erhalten und verarbeiten weder Audio noch Text.</li>
-    <li>Frühere iCloud-Kopien von Textnotizen werden von Apple im Rahmen Ihres Apple Accounts verwaltet.</li>
+    <li>iCloud-Kopien von Textnotizen werden von Apple im Rahmen Ihres Apple Accounts verwaltet.</li>
     <li><strong>Wenn Sie uns schreiben</strong> — dann verarbeiten wir Ihre
     Adresse und das, was Sie schreiben, um Ihnen zu antworten. Rechtsgrundlage:
     Art. 6 Abs. 1 lit. b DSGVO (Maßnahmen auf Ihre Anfrage hin) und
@@ -403,7 +403,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     Sie sich entschieden haben, uns zu kontaktieren, und sie ist erforderlich,
     um Ihnen zu antworten (Art. 49 Abs. 1 lit. b DSGVO). Wir verwenden sie für
     nichts anderes und geben sie an niemanden weiter.</li>
-    <li>Frühere iCloud-Kopien von Textnotizen werden von Apple im Rahmen Ihres Apple Accounts verwaltet.</li>
+    <li>iCloud-Kopien von Textnotizen werden von Apple im Rahmen Ihres Apple Accounts verwaltet.</li>
   </ul>
 
   <h2 id="children-de">Kinder</h2>
@@ -421,10 +421,10 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
   <p class="addr">Berke Kahraman<br>Ayvalı Mah. Afra Cad. No: 3F, İç Kapı No: 104<br>06010 Keçiören / Ankara, Türkiye<br><a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a></p>
 
     <h2 id="ja">日本語</h2>
-  <p>バージョン2.3以前では、テキストメモが個人のiCloudアカウントを通じて同期されることがあります。録音はペアリングしたデバイス間で直接転送されます。以下の保存方法とアクセス許可の説明はバージョン2.3.2に適用されます。以前のバージョンには、それぞれの文字起こしの利用制限が適用されます。</p>
-  <h3>録音、テキスト、以前のiCloudコピー</h3>
-  <p>VoxWhisperは音声を端末内に保存します。ペアリングしたApple Watchから、WatchConnectivityで録音をiPhoneに直接コピーできます。対応するiPhoneでは、Appleの端末上のSpeechフレームワークで録音全体を無料で文字起こしできます。iOSがAppleから音声認識モデルをダウンロードする場合があります。処理中の音声とテキストは端末に残ります。watchOSのシステム音声入力にはAppleのプライバシーポリシーが適用されます。</p>
-  <p>録音、文字起こし、下書き、テキストメモは端末に保存され、現在の保存フォルダは端末のバックアップから除外されます。アップデート後も以前のバージョンがシステム設定に保存したコピーが残ることがあります。旧バージョンはApple AccountのiCloudキー値ストアでテキストメモを同期していました。このバージョンは端末のメモを保持し、同じアカウントのキャッシュ済みコピーを取り込めます。Apple Accountにある以前のコピーはそのまま残ります。</p>
+  <p>VoxWhisperはテキストメモを個人のiCloudアカウント（iCloudキー値ストア）を通じてお使いのデバイス間で同期します。録音はペアリングしたデバイス間で直接転送されます。以下の保存方法とアクセス許可の説明はバージョン2.3.4に適用されます。</p>
+  <h3>録音、テキスト、iCloudメモ同期</h3>
+  <p>VoxWhisperは音声を端末内に保存します。ペアリングしたApple Watchから、WatchConnectivityで録音をiPhoneに直接コピーできます。対応するiPhoneでは、Appleの端末上のSpeechフレームワークで録音全体を無料で文字起こしできます。iOSがAppleから音声認識モデルをダウンロードする場合があります。処理中の音声とテキストは端末に残ります。watchOSのシステム音声入力にはAppleのプライバシーポリシーが適用されます。 対応する音声モデルがインストール済みの場合、録音中に端末上でリアルタイムの文字起こしを表示します。この機能は録音中にモデルをダウンロードしません。</p>
+  <p>録音、文字起こし、下書きは端末に保存され、保存フォルダは端末のバックアップから除外されます。テキストメモは端末に保存され、Apple AccountのiCloudキー値ストアで自動的に同期されるため、同じアカウントの他のデバイスにも表示されます。削除したメモはiCloudからも削除されます。このストアにはAppleによる容量制限があり、上限を超えたメモは端末内にのみ残ります。アプリが音声をiCloudにアップロードすることはありません。サインアウトやApple Accountの切り替えで、以前のアカウントの同期は停止します。</p>
   <h3>権限と共有</h3>
   <ul>
     <li>マイクの許可は録音に、音声認識の許可は文字起こしに使用します。</li>
@@ -461,7 +461,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     <li><strong>音声認識の許可</strong>（iPhoneアプリ1.9以降） — 同じようにお客様が与え、
     いつでも取り消せる同意です。文字起こしはお客様のiPhone上で行われ、当方は音声もテキストも
     受け取らず、取り扱いません。</li>
-    <li>以前のテキストメモのiCloudコピーは、Apple AccountのもとでAppleが管理します。</li>
+    <li>テキストメモのiCloudコピーは、Apple AccountのもとでAppleが管理します。</li>
     <li><strong>当方にメールをお送りいただいた場合</strong> — 返信するために、お客様の
     アドレスとお書きになった内容を取り扱います。利用目的はお問い合わせへの対応のみです。
     法的根拠：GDPR第6条1項(b)（お客様の求めに応じた措置）および第6条1項(f)（アプリを
@@ -513,7 +513,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
 
   <h2 id="retention-ja">保有期間</h2>
   <ul>
-    <li><strong>iPhoneとApple Watch：</strong>端末内のコンテンツはお客様が削除するまで保持されます。「最近削除した項目」の録音と文字起こしは復元または完全に削除するまで保持されます。アプリを削除すると、その端末のアプリの保存領域が削除されます。共有したコピーや以前のiCloudコピーは別に管理されます。</li>
+    <li><strong>iPhoneとApple Watch：</strong>端末内のコンテンツはお客様が削除するまで保持されます。「最近削除した項目」の録音と文字起こしは復元または完全に削除するまで保持されます。アプリを削除すると、その端末のアプリの保存領域が削除されます。共有したコピーやiCloud上のメモのコピーは別に管理されます。</li>
     <li><strong>サポートのメール：</strong>お客様のご連絡に対応するために必要な期間だけ
     保管し、遅くとも<strong>12か月</strong>以内に削除します。ただし、特定の記録をより長く
     保存することを法令が求める場合を除きます（たとえば、ご連絡が購入に関するものである
@@ -531,7 +531,7 @@ code{background:#1b1a29;padding:1px 5px;border-radius:5px;font-size:.85em;color:
     なお日本の個人情報保護法との関係では、これは「外国にある<em>第三者</em>への提供」
     （第28条）ではありません。トルコに所在する当方自身が個人情報取扱事業者であり、
     受け取っているのが当方自身だからです。</li>
-    <li>以前のテキストメモのiCloudコピーは、Apple AccountのもとでAppleが管理します。</li>
+    <li>テキストメモのiCloudコピーは、Apple AccountのもとでAppleが管理します。</li>
   </ul>
 
   <h2 id="children-ja">お子様について</h2>
