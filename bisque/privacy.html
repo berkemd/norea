@@ -136,8 +136,8 @@
       </p>
       <h2>The daily creature and the shelf</h2>
       <p>
-        Each day Bisque generates a new creature on the device. When a new day
-        begins, the previous day’s painted creature moves to the shelf (the
+        Each day Bisque picks a new clay friend on the device from its built-in
+        shapes and families. When a new day begins, the previous day’s painted creature moves to the shelf (the
         stacked-cards button), where it can be reopened. For each shelf
         creature, Bisque stores a compressed copy of its artwork and a small
         thumbnail picture in its own app storage. Shelf entries contain no
@@ -189,11 +189,44 @@
         not upload them anywhere itself, and it does not request photo-library
         access to make them.
       </p>
-      <h2>No tracking or requested sensitive permissions</h2>
+      <h2>Widget, Spotlight and the six-second video</h2>
+      <p>
+        The Home Screen widget shows a small portrait of the most recently
+        painted friend. To share it with the widget, Bisque stores that one
+        picture in a device-only Keychain entry of its own app group; it is not
+        synced through iCloud Keychain and is not sent anywhere. Bisque adds one
+        fixed entry (“Today’s Bisque Creature”) to the on-device Spotlight
+        index so the studio can be found by name; no artwork, names or creature
+        details are indexed.
+        In the grown-ups’ section, a grown-up can make a six-second video of the
+        clay friend with bundled music. It is made on the device from the clay
+        model, without the camera or microphone, and leaves the app only through
+        the system share sheet.
+      </p>
+      <h2>Album, archive and saved copies</h2>
+      <p>
+        Posters made in the album are kept in the app’s own storage with the
+        short album code printed on the poster, so the artwork can be reopened
+        from that code. In the grown-ups’ section, a grown-up can export an
+        offline archive file
+        of the shelf, album, room and care progress and restore it later; the
+        file goes only where the grown-up chooses in the share sheet or Files.
+        If a saved record cannot be read, Bisque keeps a copy of it in its own
+        storage instead of overwriting it, and the archive receipt shows how
+        many items were skipped.
+      </p>
+      <h2>Notifications, tracking and permissions</h2>
+      <p>
+        Bisque asks for notification permission only if a grown-up turns on the
+        optional trial reminder in the grown-ups’ section. The reminder is a
+        local notification scheduled on the device 48 hours before a Bisque
+        Family free trial ends; turning the switch off removes it. No push notifications are
+        sent and no notification data leaves the device.
+      </p>
       <p>
         Bisque contains no advertising or analytics services. It does not
-        request camera, microphone, location, contacts, photo-library,
-        notification or tracking access. Its privacy manifest declares no
+        request camera, microphone, location, contacts, photo-library or
+        tracking access. Its privacy manifest declares no
         tracking and no collected data, and lists only UserDefaults and
         file-timestamp access within the app’s own storage. No personal
         information is requested by the app.
@@ -223,7 +256,7 @@
         For privacy questions or a request about support correspondence, email
         <a href="mailto:brkekahraman@icloud.com">brkekahraman@icloud.com</a>.
       </p>
-      <p>Updated 19 October 2026 (version 1.2).</p>
+      <p>Updated 25 December 2026 (version 1.11.1).</p>
       <nav class="lang" aria-label="Bisque information">
         <a href="../">Norea</a> · <a href="./">Bisque</a> ·
         <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a>
